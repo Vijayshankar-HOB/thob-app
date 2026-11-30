@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1D1812"/>
+      <stop offset="65%" stop-color="#0E0E10"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D59B"/>
+      <stop offset="50%" stop-color="#C59B60"/>
+      <stop offset="100%" stop-color="#9A723B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)"/>
+  <rect x="26" y="26" width="460" height="460" rx="86" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-opacity="0.75"/>
+  <rect x="42" y="42" width="428" height="428" rx="72" fill="none" stroke="#C59B60" stroke-width="1.5" stroke-opacity="0.28"/>
+
+  <!-- Minimalist Scissors / Barber Crest -->
+  <g transform="translate(256 154)" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="-38" cy="36" r="16"/>
+    <circle cx="38" cy="36" r="16"/>
+    <line x1="-26" y1="24" x2="32" y2="-34"/>
+    <line x1="26" y1="24" x2="-32" y2="-34"/>
+    <circle cx="0" cy="-2" r="4.5" fill="#F3D59B" stroke="none"/>
+  </g>
+
+  <!-- Brand Monogram -->
+  <text x="256" y="308" text-anchor="middle" fill="url(#goldGrad)" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" letter-spacing="8">THOB</text>
+
+  <!-- Accent Divider & Tagline -->
+  <line x1="138" y1="338" x2="374" y2="338" stroke="url(#goldGrad)" stroke-width="2.5" stroke-opacity="0.65"/>
+  <text x="256" y="378" text-anchor="middle" fill="#E4E4E7" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="6">THE HOUSE OF BARBER</text>
+</svg>
