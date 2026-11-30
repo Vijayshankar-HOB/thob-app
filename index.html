@@ -4639,6 +4639,43 @@
       color: var(--text-secondary);
     }
 
+    /* ==========================================
+       BILL SUMMARY INTERACTIVE WAKE & POP HOVER
+    ========================================== */
+    #billSummaryPage .welcome,
+    #billSummaryPage .panel,
+    #billSummaryPage .thob-report-kpi-box {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease;
+    }
+    #billSummaryPage .welcome:hover,
+    #billSummaryPage .panel:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.7), 0 0 16px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    #billSummaryKpiAndPaymentWrap section[style*="grid-template-columns"] .panel:hover,
+    #billSummaryPage .thob-report-kpi-box:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 10px 26px -4px rgba(0, 0, 0, 0.72), 0 0 18px var(--accent-glow);
+      transform: translateY(-3px);
+    }
+    #billSummaryPage .thob-report-kpi-box:hover .thob-report-kpi-lbl,
+    #billSummaryKpiAndPaymentWrap section[style*="grid-template-columns"] .panel:hover p {
+      color: var(--text-primary);
+    }
+    #billSummaryPage tbody tr {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    #billSummaryPage tbody tr:hover {
+      background: var(--accent-subtle);
+    }
+    #billSummaryPage tbody tr:hover td {
+      color: var(--text-primary);
+    }
+
   </style>
 <script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
 
