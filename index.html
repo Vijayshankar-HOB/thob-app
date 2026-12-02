@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/pwa-192x192.png">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
-  <script>window.THOB_PWA_MODE = true; window.THOB_APP_BUILD_VERSION = "1.5.1";</script>
+  <script>window.THOB_PWA_MODE = true; window.THOB_APP_BUILD_VERSION = "1.5.2";</script>
   <script src="./pwa-config.js"></script>
 
     <style>
@@ -3795,14 +3795,164 @@
         white-space: nowrap;
       }
 
+      /* Bill Summary Mobile Alignment Fix */
+      #billSummaryPage {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      #billSummaryPage .thob-report-panel {
+        padding: 16px 14px !important;
+      }
+
+      #billSummaryPeriodPanel > div:first-of-type {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+
+      #billSummaryPeriodPanel > div:first-of-type > select,
+      #billSummaryPeriodPanel > div:first-of-type > button,
+      #billSummaryPeriodPanel > div:first-of-type > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      #billSummaryPage .thob-report-header {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+
+      #billSummaryPage .thob-report-header > div {
+        width: 100% !important;
+        min-width: 0;
+      }
+
+      #billSummaryPage .thob-report-controls > *,
+      #billSummaryPage .thob-pie-controls > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+        box-sizing: border-box !important;
+      }
+
+      #summaryCustomDateRange input[type="date"],
+      #staffReportCustomDateRange input[type="date"],
+      #serviceReportCustomDateRange input[type="date"],
+      #pieChartCustomDateRange input[type="date"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      #billSummaryPage div[style*="overflow-x:auto"] {
+        width: 100%;
+        max-width: 100%;
+        margin: 10px 0 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+      }
+
+      #billSummaryPage table th,
+      #billSummaryPage table td {
+        padding: 10px 10px !important;
+        font-size: 12.5px !important;
+      }
+
       /* Bill Summary 2-col KPI cards on mobile */
       #billSummaryPage section[style*="grid-template-columns"] {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
+        gap: 10px !important;
+        margin: 14px 0 !important;
+      }
+
+      #billSummaryKpiAndPaymentWrap section[style*="grid-template-columns"] > .panel {
+        margin-bottom: 0 !important;
+        padding: 14px 12px !important;
+        min-width: 0;
+      }
+
+      #billSummaryPage section[style*="grid-template-columns"] p {
+        font-size: 11.5px;
+        margin-bottom: 4px;
       }
 
       #billSummaryPage section[style*="grid-template-columns"] h2 {
-        font-size: 20px;
+        font-size: clamp(16px, 4.4vw, 20px);
+        line-height: 1.25;
+        word-break: break-word;
+      }
+
+      #billSummaryExecKpis,
+      .thob-exec-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin: 0 0 14px !important;
+      }
+
+      #billSummaryExecKpis .thob-report-kpi-box {
+        min-width: 0 !important;
+        padding: 12px !important;
+      }
+
+      #summaryPendingKpiBox {
+        grid-column: 1 / -1;
+      }
+
+      #billSummaryPage .thob-report-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin: 12px 0 !important;
+      }
+
+      #billSummaryPage .thob-report-kpi-box {
+        min-width: 0 !important;
+        padding: 12px !important;
+      }
+
+      #billSummaryPage .thob-report-kpi-val {
+        font-size: clamp(15px, 4.2vw, 19px) !important;
+      }
+
+      #billSummaryPage .thob-pie-layout {
+        justify-items: center;
+      }
+
+      #billSummaryPage .thob-pie-canvas-wrap {
+        width: 210px !important;
+        height: 210px !important;
+      }
+
+      #billSummaryPage #thobSummaryPieSvg {
+        width: 204px !important;
+        height: 204px !important;
+      }
+
+      #billSummaryPage .thob-pie-legend {
+        width: 100% !important;
+        max-height: none !important;
+      }
+
+      #billSummaryPage .thob-pie-legend-top {
+        grid-template-columns: 10px minmax(0, 1fr) auto auto !important;
+        gap: 6px !important;
+      }
+
+      #billSummaryPage .thob-pie-lbl {
+        font-size: 12px !important;
+      }
+
+      #billSummaryPage .thob-pie-val {
+        font-size: 11.5px !important;
+      }
+
+      #billSummaryPage .thob-pie-pct {
+        font-size: 11px !important;
+        min-width: 42px !important;
+        padding: 2px 5px !important;
       }
 
       /* Staff & Services grids on mobile */
@@ -4147,7 +4297,8 @@
       .thob-report-controls > select,
       .thob-report-controls > button,
       .thob-pie-controls #pieChartCustomDateRange > button {
-        flex: 1 1 140px;
+        width: 100%;
+        flex: none;
         min-height: 44px;
       }
       .thob-report-kpi-strip {
@@ -7127,7 +7278,7 @@
       </div>
       <div>
         <h3>Mobile App &amp; Updates</h3>
-        <p>Installed Version: <strong id="thobPwaSettingsVersionLabel" style="color:var(--accent-primary);">v1.5.1</strong> · Check for new GitHub releases or manage backend URL.</p>
+        <p>Installed Version: <strong id="thobPwaSettingsVersionLabel" style="color:var(--accent-primary);">v1.5.2</strong> · Check for new GitHub releases or manage backend URL.</p>
       </div>
     </div>
     <div id="thobPwaUpdateSettingsStatus" class="status" style="display:none; margin-bottom:12px;"></div>
@@ -7678,7 +7829,7 @@
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const isIosDevice = /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
 
-  window.THOB_APP_BUILD_VERSION = window.THOB_APP_BUILD_VERSION || '1.5.1';
+  window.THOB_APP_BUILD_VERSION = window.THOB_APP_BUILD_VERSION || '1.5.2';
   const DISMISSED_UPDATE_KEY = 'thob_dismissed_pwa_ver';
   let pendingSwRegistration = null;
   let pendingRemoteVersionInfo = null;
@@ -14644,6 +14795,51 @@ function deleteCustomerRecord(customerId, customerName) {
   });
 }
 
+function parseApptTimeMinutes_(timeStr) {
+  const raw = String(timeStr || '').trim().toUpperCase();
+  if (!raw) return 9999;
+  const ampmMatch = raw.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  if (ampmMatch) {
+    let hh = parseInt(ampmMatch[1], 10);
+    const mm = parseInt(ampmMatch[2], 10);
+    const ap = ampmMatch[3];
+    if (ap === 'PM' && hh < 12) hh += 12;
+    if (ap === 'AM' && hh === 12) hh = 0;
+    return hh * 60 + mm;
+  }
+  const h24Match = raw.match(/^(\d{1,2}):(\d{2})/);
+  if (h24Match) {
+    return parseInt(h24Match[1], 10) * 60 + parseInt(h24Match[2], 10);
+  }
+  return 9999;
+}
+
+function sortAppointmentsByTiming_(list) {
+  const todayIso = getTodayKolkataIso_();
+  return (Array.isArray(list) ? list.slice() : []).sort(function(a, b) {
+    const stA = String(a.status || '').trim().toLowerCase();
+    const stB = String(b.status || '').trim().toLowerCase();
+    const doneA = (stA === 'completed' || stA === 'cancelled') ? 1 : 0;
+    const doneB = (stB === 'completed' || stB === 'cancelled') ? 1 : 0;
+    if (doneA !== doneB) return doneA - doneB;
+
+    const dA = normalizeApptIsoDate_(a.appointmentDate) || String(a.appointmentDate || '');
+    const dB = normalizeApptIsoDate_(b.appointmentDate) || String(b.appointmentDate || '');
+    if (doneA === 0) {
+      const upA = dA >= todayIso ? 0 : 1;
+      const upB = dB >= todayIso ? 0 : 1;
+      if (upA !== upB) return upA - upB;
+      if (dA !== dB) {
+        return upA === 0 ? (dA < dB ? -1 : 1) : (dA > dB ? -1 : 1);
+      }
+      return parseApptTimeMinutes_(a.appointmentTime) - parseApptTimeMinutes_(b.appointmentTime);
+    }
+
+    if (dA !== dB) return dA > dB ? -1 : 1;
+    return parseApptTimeMinutes_(a.appointmentTime) - parseApptTimeMinutes_(b.appointmentTime);
+  });
+}
+
 function renderAppointmentsTable() {
   const tbody = document.getElementById('appointmentsTableBody');
   const filterEl = document.getElementById('appointmentDateFilter');
@@ -14652,7 +14848,7 @@ function renderAppointmentsTable() {
   const query = searchInput ? String(searchInput.value || '').trim().toLowerCase() : '';
   syncAppointmentQuickBtns_();
 
-  const filtered = appointmentsData.filter(function(appointment) {
+  const filtered = sortAppointmentsByTiming_(appointmentsData.filter(function(appointment) {
     const apptIso = normalizeApptIsoDate_(appointment.appointmentDate);
     if (dateFilter && apptIso !== dateFilter) return false;
     if (query) {
@@ -14664,7 +14860,7 @@ function renderAppointmentsTable() {
       if (!hay.includes(query)) return false;
     }
     return true;
-  });
+  }));
 
   if (filtered.length === 0) {
     tbody.innerHTML =

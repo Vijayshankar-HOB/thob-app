@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.5.2",
   "updatedAt": "2026-12-02",
-  "notes": "Pay Due history stored & shown in Bill Summary + Owner permission checkboxes for Collect Balance Due & Payment History."
+  "notes": "Appointments sorted by upcoming timing priority (next slot first) + Bill Summary phone alignment fixes."
 }
