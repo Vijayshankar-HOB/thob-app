@@ -5563,8 +5563,15 @@
     }
 
     /* ==========================================
-       BILL SUMMARY INTERACTIVE WAKE & POP HOVER
+       DASHBOARD & BILL SUMMARY INTERACTIVE WAKE & POP HOVER
     ========================================== */
+    #dashboardPage .banner-luxury,
+    #dashboardPage .thob-dash-chart-panel,
+    #dashboardPage .panel,
+    #dashboardPage .card,
+    #dashboardPage .thob-cash-box,
+    #dashboardPage .thob-cash-meta-item,
+    #dashboardPage .thob-chart-kpi-item,
     #billSummaryPage .welcome,
     #billSummaryPage .panel,
     #billSummaryPage .thob-report-kpi-box {
@@ -5573,28 +5580,51 @@
                   box-shadow 0.25s ease,
                   background-color 0.25s ease;
     }
+    #dashboardPage .thob-chart-kpi-item {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+    }
+    #dashboardPage .banner-luxury:hover,
+    #dashboardPage .thob-dash-chart-panel:hover,
+    #dashboardPage .panel:hover,
     #billSummaryPage .welcome:hover,
     #billSummaryPage .panel:hover {
       border-color: var(--accent-border);
       box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.7), 0 0 16px var(--accent-glow);
       transform: translateY(-2px);
     }
+    #dashboardPage .card:hover,
+    #dashboardPage .thob-cash-box:hover,
+    #dashboardPage .thob-cash-meta-item:hover,
     #billSummaryKpiAndPaymentWrap section[style*="grid-template-columns"] .panel:hover,
     #billSummaryPage .thob-report-kpi-box:hover {
       border-color: var(--accent-border);
       box-shadow: 0 10px 26px -4px rgba(0, 0, 0, 0.72), 0 0 18px var(--accent-glow);
       transform: translateY(-3px);
     }
+    #dashboardPage .thob-chart-kpi-item:hover {
+      background: var(--bg-card);
+      border-color: var(--accent-border);
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.65), 0 0 14px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    #dashboardPage .thob-cash-box:hover .thob-cash-box-label,
+    #dashboardPage .thob-cash-meta-item:hover .thob-cash-meta-lbl,
+    #dashboardPage .thob-chart-kpi-item:hover .thob-chart-kpi-label,
     #billSummaryPage .thob-report-kpi-box:hover .thob-report-kpi-lbl,
     #billSummaryKpiAndPaymentWrap section[style*="grid-template-columns"] .panel:hover p {
       color: var(--text-primary);
     }
+    #dashboardPage .thob-cash-exp-table tr,
     #billSummaryPage tbody tr {
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+    #dashboardPage .thob-cash-exp-table tr:hover td,
     #billSummaryPage tbody tr:hover {
       background: var(--accent-subtle);
     }
+    #dashboardPage .thob-cash-exp-table tr:hover td,
     #billSummaryPage tbody tr:hover td {
       color: var(--text-primary);
     }
