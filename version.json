@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.1",
   "updatedAt": "2026-12-02",
-  "notes": "Quick WhatsApp share right after Save Bill and Completed appointment lock for non-Admin."
+  "notes": "Pay Due history stored & shown in Bill Summary + Owner permission checkboxes for Collect Balance Due & Payment History."
 }

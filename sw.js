@@ -1,4 +1,4 @@
-const THOB_SW_CACHE = 'thob-pwa-shell-v6';
+const THOB_SW_CACHE = 'thob-pwa-shell-v8';
 const THOB_PRECACHE_URLS = [
   './',
   './index.html',

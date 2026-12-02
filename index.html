@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/pwa-192x192.png">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
-  <script>window.THOB_PWA_MODE = true; window.THOB_APP_BUILD_VERSION = "1.4.0";</script>
+  <script>window.THOB_PWA_MODE = true; window.THOB_APP_BUILD_VERSION = "1.5.1";</script>
   <script src="./pwa-config.js"></script>
 
     <style>
@@ -4345,6 +4345,123 @@
       cursor: not-allowed;
       pointer-events: none;
     }
+    .btn-action-pay-due {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      color: #4ADE80;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-action-pay-due:hover {
+      background: rgba(34, 197, 94, 0.24);
+      border-color: #4ADE80;
+      transform: translateY(-1px);
+    }
+    .thob-inv-btn-pay-due {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #FBBF24;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .thob-inv-btn-pay-due:hover {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: #FBBF24;
+      transform: translateY(-1px);
+    }
+    #collectDueModal {
+      z-index: 10050;
+    }
+    #collectDueModal .thob-confirm-card {
+      max-width: 440px;
+    }
+    .thob-due-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .thob-due-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+    .thob-due-box span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .thob-due-box strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .thob-due-form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .thob-due-form-fields label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+    .thob-due-form-fields input,
+    .thob-due-form-fields select {
+      width: 100%;
+    }
+    .thob-pay-type-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(148, 163, 184, 0.10);
+      color: var(--text-secondary);
+    }
+    .thob-pay-type-badge.is-balance {
+      border-color: rgba(16, 185, 129, 0.42);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+    }
+    .thob-pay-hist-note {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
     /* SALON ROTATING RAZOR BLADE LOADER */
     @keyframes thobBladeSpin {
@@ -5972,6 +6089,35 @@
       </div>
     </section>
 
+    <!-- PAYMENT & BALANCE SETTLEMENT HISTORY -->
+    <section class="panel thob-report-panel" id="billSummaryPaymentHistorySection">
+      <div class="thob-report-header">
+        <div>
+          <h3>Payment &amp; Balance Settlement History</h3>
+          <p class="thob-report-sub">Exact date, time, method, note &amp; staff who collected each payment or balance settlement in this period.</p>
+        </div>
+      </div>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th>Paid Date &amp; Time</th>
+              <th>Bill No</th>
+              <th>Customer</th>
+              <th>Type</th>
+              <th>Method</th>
+              <th class="thob-th-num">Amount (₹)</th>
+              <th>Note / Reference</th>
+              <th>Received By</th>
+            </tr>
+          </thead>
+          <tbody id="summaryPaymentHistoryBody">
+            <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No payment transactions recorded in this selected period.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- DAY-BY-DAY SALES & COLLECTION BREAKDOWN -->
     <section class="panel thob-report-panel" id="billSummaryDailySection">
       <div class="thob-report-header">
@@ -6402,6 +6548,13 @@
               <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Bills.Edit" aria-label="Bills Edit"></label></td>
               <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Bills.Delete" aria-label="Bills Delete"></label></td>
             </tr>
+            <tr class="thob-perm-subrow">
+              <td>↳ Collect Balance Due (Pay Due)</td>
+              <td><label class="thob-perm-circle-check"><input type="checkbox" id="ownerCollectDueCheckbox" data-permission="Bills.CollectDue" aria-label="Collect Balance Due"></label></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
             <tr>
               <td>Appointments</td>
               <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Appointments.View" aria-label="Appointments View"></label></td>
@@ -6495,6 +6648,11 @@
             <tr class="thob-perm-subrow thob-perm-submatrix-row" data-report-name="bill summary pending due balance bills">
               <td>Bill Summary — Pending Due KPI &amp; List</td>
               <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Reports.BillSummary.PendingDue" aria-label="Bill Summary Pending Due"></label></td>
+              <td></td><td></td><td></td>
+            </tr>
+            <tr class="thob-perm-subrow thob-perm-submatrix-row" data-report-name="bill summary payment balance settlement history collected due">
+              <td>Bill Summary — Payment &amp; Balance History</td>
+              <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Reports.BillSummary.PaymentHistory" aria-label="Bill Summary Payment History"></label></td>
               <td></td><td></td><td></td>
             </tr>
             <tr class="thob-perm-subrow thob-perm-submatrix-row" data-report-name="bill summary day by day daily breakdown">
@@ -6969,7 +7127,7 @@
       </div>
       <div>
         <h3>Mobile App &amp; Updates</h3>
-        <p>Installed Version: <strong id="thobPwaSettingsVersionLabel" style="color:var(--accent-primary);">v1.4.0</strong> · Check for new GitHub releases or manage backend URL.</p>
+        <p>Installed Version: <strong id="thobPwaSettingsVersionLabel" style="color:var(--accent-primary);">v1.5.1</strong> · Check for new GitHub releases or manage backend URL.</p>
       </div>
     </div>
     <div id="thobPwaUpdateSettingsStatus" class="status" style="display:none; margin-bottom:12px;"></div>
@@ -7262,6 +7420,57 @@
   </div>
 </div>
 <!-- END CONFIRM MODAL -->
+
+<!-- COLLECT BALANCE DUE MODAL -->
+<div id="collectDueModal" class="thob-confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="collectDueTitle" onclick="if(event.target===this) closeCollectDueModal();">
+  <div class="thob-confirm-card">
+    <div id="collectDueTitle" class="thob-confirm-title">Collect Balance Payment</div>
+    <div id="collectDueSub" style="font-size:13px; color:var(--text-secondary);"></div>
+
+    <div class="thob-due-summary-grid">
+      <div class="thob-due-box">
+        <span>Bill Total</span>
+        <strong id="collectDueGrandTotal">₹0.00</strong>
+      </div>
+      <div class="thob-due-box">
+        <span>Already Paid</span>
+        <strong id="collectDueAlreadyPaid" style="color:#4ADE80;">₹0.00</strong>
+      </div>
+      <div class="thob-due-box">
+        <span>Balance Due</span>
+        <strong id="collectDueBalance" style="color:#FBBF24;">₹0.00</strong>
+      </div>
+    </div>
+
+    <div class="thob-due-form-fields">
+      <div>
+        <label for="collectDueAmountInput">Amount Paying Now (₹) *</label>
+        <input type="number" id="collectDueAmountInput" min="1" step="0.01" placeholder="Enter balance amount">
+      </div>
+      <div>
+        <label for="collectDueMethodSelect">Payment Method *</label>
+        <select id="collectDueMethodSelect">
+          <option value="Cash">Cash</option>
+          <option value="UPI">UPI / GPay</option>
+          <option value="Card">Card</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="collectDueRefInput">Note / Reference (Optional)</label>
+        <input type="text" id="collectDueRefInput" maxlength="120" placeholder="e.g. Evening full settlement">
+      </div>
+    </div>
+
+    <div id="collectDueStatus" class="status" style="display:none; margin-bottom:14px;"></div>
+
+    <div class="thob-confirm-actions">
+      <button type="button" id="collectDueCancelBtn" class="thob-confirm-cancel" onclick="closeCollectDueModal()">Cancel</button>
+      <button type="button" id="collectDueSubmitBtn" class="thob-confirm-gold" onclick="submitCollectBillBalance()">Collect Payment</button>
+    </div>
+  </div>
+</div>
+<!-- END COLLECT BALANCE DUE MODAL -->
     </main>
 
     <!-- MOBILE BOTTOM QUICK NAVIGATION -->
@@ -7370,7 +7579,7 @@
   const ALLOWLIST_METHODS = [
     'getPublicThemeSettings', 'loginUser', 'logoutUser', 'getSession',
     'getInitialAppBundle', 'getAuthenticatedAppData', 'getDashboardData',
-    'getNewBillFormData', 'saveNewBill', 'getBillsList', 'getBillDetails', 'deleteBill',
+    'getNewBillFormData', 'saveNewBill', 'getBillsList', 'getBillDetails', 'collectBillBalance', 'deleteBill',
     'getCustomers', 'getCustomerServiceHistory', 'addCustomer', 'updateCustomer', 'deleteCustomer',
     'getAppointments', 'getAppointmentServices', 'saveAppointment', 'updateAppointment', 'updateAppointmentStatus',
     'getStaffList', 'addStaff', 'updateStaff', 'saveStaff', 'deleteStaff',
@@ -7469,7 +7678,7 @@
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const isIosDevice = /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
 
-  window.THOB_APP_BUILD_VERSION = window.THOB_APP_BUILD_VERSION || '1.4.0';
+  window.THOB_APP_BUILD_VERSION = window.THOB_APP_BUILD_VERSION || '1.5.1';
   const DISMISSED_UPDATE_KEY = 'thob_dismissed_pwa_ver';
   let pendingSwRegistration = null;
   let pendingRemoteVersionInfo = null;
@@ -7837,6 +8046,13 @@ function canDeleteModule(moduleName) {
   if (role === 'Admin') return true;
   const perm = currentLoggedPermissions && currentLoggedPermissions[moduleName];
   return Boolean(perm && perm.canDelete === true);
+}
+
+function canCollectBillBalance() {
+  const role = String((currentLoggedUser && currentLoggedUser.role) || '').trim();
+  if (role === 'Admin') return true;
+  const perm = currentLoggedPermissions && currentLoggedPermissions['Bills & Invoices'];
+  return Boolean(perm && perm.canCollectDue === true);
 }
 
 const THOB_DELETE_SVG = '<svg class="action-icon thob-delete-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">' +
@@ -8766,6 +8982,7 @@ function handleAppointmentMobileInput(mobileNum) {
       canBillSummaryKPIs: true,
       canBillSummaryExcel: true,
       canBillSummaryPendingDue: true,
+      canBillSummaryPaymentHistory: true,
       canBillSummaryDayBreakdown: true,
       canBillSummaryTopCustomers: true,
       canBillSummaryAnyDate: true,
@@ -11167,6 +11384,7 @@ function applyBillSummaryPermissionsUI_(permissions, role) {
       canBillSummaryKPIs: true,
       canBillSummaryExcel: true,
       canBillSummaryPendingDue: true,
+      canBillSummaryPaymentHistory: true,
       canBillSummaryDayBreakdown: true,
       canBillSummaryTopCustomers: true,
       canBillSummaryAnyDate: true,
@@ -11187,6 +11405,7 @@ function applyBillSummaryPermissionsUI_(permissions, role) {
       canBillSummaryKPIs: Boolean(reportsPerm.canView && anyBsDate && bsPerm.KPIs !== false),
       canBillSummaryExcel: Boolean(reportsPerm.canView && anyBsDate && bsPerm.Excel === true),
       canBillSummaryPendingDue: Boolean(reportsPerm.canView && anyBsDate && bsPerm.PendingDue === true),
+      canBillSummaryPaymentHistory: Boolean(reportsPerm.canView && anyBsDate && bsPerm.PaymentHistory === true),
       canBillSummaryDayBreakdown: Boolean(reportsPerm.canView && anyBsDate && bsPerm.DayBreakdown === true),
       canBillSummaryTopCustomers: Boolean(reportsPerm.canView && anyBsDate && bsPerm.TopCustomers === true),
       canBillSummaryAnyDate: anyBsDate,
@@ -11209,6 +11428,7 @@ function applyBillSummaryPermissionsUI_(permissions, role) {
   const bsExportBtn = document.getElementById('billSummaryExportBtn');
   const bsPendingKpiBox = document.getElementById('summaryPendingKpiBox');
   const bsPendingSec = document.getElementById('billSummaryPendingSection');
+  const bsPayHistSec = document.getElementById('billSummaryPaymentHistorySection');
   const bsDailySec = document.getElementById('billSummaryDailySection');
   const bsTopCustSec = document.getElementById('billSummaryTopCustomersSection');
   const staffSec = document.getElementById('billSummaryStaffReportSection');
@@ -11222,6 +11442,7 @@ function applyBillSummaryPermissionsUI_(permissions, role) {
   if (bsExportBtn) bsExportBtn.style.display = thobSummaryPermState.canBillSummaryExcel ? 'inline-flex' : 'none';
   if (bsPendingKpiBox) bsPendingKpiBox.style.display = thobSummaryPermState.canBillSummaryPendingDue ? 'block' : 'none';
   if (bsPendingSec) bsPendingSec.style.display = (thobSummaryPermState.canBillSummaryOverview && thobSummaryPermState.canBillSummaryPendingDue) ? 'block' : 'none';
+  if (bsPayHistSec) bsPayHistSec.style.display = (thobSummaryPermState.canBillSummaryOverview && thobSummaryPermState.canBillSummaryPaymentHistory) ? 'block' : 'none';
   if (bsDailySec) bsDailySec.style.display = (thobSummaryPermState.canBillSummaryOverview && thobSummaryPermState.canBillSummaryDayBreakdown) ? 'block' : 'none';
   if (bsTopCustSec) bsTopCustSec.style.display = (thobSummaryPermState.canBillSummaryOverview && thobSummaryPermState.canBillSummaryTopCustomers) ? 'block' : 'none';
 
@@ -11815,6 +12036,33 @@ function renderBillSummaryResult_(result) {
     }
   }
 
+  // Payment & Balance Settlement History table
+  const payHistTbody = document.getElementById('summaryPaymentHistoryBody');
+  if (payHistTbody) {
+    const phRows = Array.isArray(result.paymentHistory) ? result.paymentHistory : [];
+    if (!phRows.length) {
+      payHistTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No payment transactions recorded in this selected period.</td></tr>';
+    } else {
+      payHistTbody.innerHTML = phRows.map(function(ph) {
+        const isBal = String(ph.paymentType || '').toLowerCase().indexOf('balance') !== -1;
+        const typeCls = isBal ? 'thob-pay-type-badge is-balance' : 'thob-pay-type-badge';
+        const noteText = ph.reference ? escapeHTML(ph.reference) : '<span style="color:var(--text-muted);">-</span>';
+        return (
+          '<tr>' +
+            '<td><strong>' + escapeHTML(ph.paymentDate || '-') + '</strong></td>' +
+            '<td>' + escapeHTML(ph.billNumber || ph.billId || '-') + '</td>' +
+            '<td>' + escapeHTML(ph.customerName || '-') + '</td>' +
+            '<td><span class="' + typeCls + '">' + escapeHTML(ph.paymentType || 'Bill Payment') + '</span></td>' +
+            '<td>' + escapeHTML(ph.method || '-') + '</td>' +
+            '<td class="thob-td-num"><strong style="color:' + (isBal ? '#6EE7B7' : 'var(--accent-primary)') + ';">' + formatSummaryCurrency_(ph.amount) + '</strong></td>' +
+            '<td>' + noteText + '</td>' +
+            '<td>' + escapeHTML(ph.receivedBy || '-') + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+  }
+
   // Day-by-Day Sales & Collection Breakdown table
   const dailyTbody = document.getElementById('summaryDailyTableBody');
   if (dailyTbody) {
@@ -12182,6 +12430,7 @@ function renderBillsTable() {
   }
 
   const showDelete = canDeleteModule('Bills & Invoices');
+  const showCollectDue = canCollectBillBalance();
   let rowsHtml = '';
 
   filteredBills.forEach(function(bill) {
@@ -12189,6 +12438,12 @@ function renderBillsTable() {
     const date = bill.billDate || '-';
     const status = bill.paymentStatus || 'Pending';
     const rowId = bill.billId || bill.billNumber || '';
+    const hasBalance = Number(bill.balance || 0) > 0;
+    const payDueBtn = (hasBalance && showCollectDue)
+      ? '<button type="button" class="btn-action-pay-due" onclick="openCollectDueModal(\'' + escapeHTML(rowId) + '\')" title="Collect Pending Balance">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>' +
+          ' Pay Due</button>'
+      : '';
     const deleteBtn = showDelete
       ? '<button type="button" class="btn-action-delete" data-delete-id="' +
         escapeHTML(rowId) + '" data-delete-name="' + escapeHTML(bill.billNumber || rowId) +
@@ -12209,6 +12464,7 @@ function renderBillsTable() {
         '<button type="button" class="btn-action-view" onclick="viewBill(\'' +
         escapeHTML(rowId) +
         '\')"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> View</button>' +
+        payDueBtn +
         deleteBtn +
       '</div></td>' +
       '</tr>';
@@ -12419,10 +12675,14 @@ function renderBillDetails(bill) {
 
     bill.payments.forEach(function(payment) {
 
+      const refNote = payment.reference
+        ? ('<span class="thob-pay-hist-note">' + escapeHTML(payment.reference) + (payment.receivedBy ? (' · By ' + escapeHTML(payment.receivedBy)) : '') + '</span>')
+        : (payment.receivedBy ? ('<span class="thob-pay-hist-note">By ' + escapeHTML(payment.receivedBy) + '</span>') : '');
+
       paymentsHTML +=
         '<tr>' +
         '<td>' + escapeHTML(payment.date || '-') + '</td>' +
-        '<td>' + escapeHTML(payment.method || '-') + '</td>' +
+        '<td>' + escapeHTML(payment.method || '-') + refNote + '</td>' +
         '<td class="thob-inv-num"><strong>' + money(payment.amount) + '</strong></td>' +
         '<td class="thob-inv-center">' + escapeHTML(payment.status || '-') + '</td>' +
         '</tr>';
@@ -12543,6 +12803,12 @@ function renderBillDetails(bill) {
     '<div class="thob-inv-modal-actions">' +
       '<button type="button" class="thob-inv-btn-secondary" onclick="closeBillModal()">Close</button>' +
       '<button type="button" class="thob-inv-btn-secondary" onclick="copyBillText(this)">Copy Text</button>' +
+      (balanceVal > 0 && canCollectBillBalance()
+        ? ('<button type="button" class="thob-inv-btn-pay-due" onclick="openCollectDueModal(\'' + escapeHTML(bill.billId || bill.billNumber || '') + '\', true)">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>' +
+            '<span>Pay Due (₹' + balanceVal.toFixed(2) + ')</span>' +
+          '</button>')
+        : '') +
       '<a id="whatsappBillLink" class="thob-inv-btn-whatsapp" href="' + escapeHTML(waUrl) + '" target="_blank" rel="noopener noreferrer">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
         '<span>Send WhatsApp</span>' +
@@ -12553,6 +12819,197 @@ function renderBillDetails(bill) {
       '</button>' +
     '</div>';
 
+}
+
+let activeCollectDueState = null;
+
+function openCollectDueModal(billIdOrNum, fromInvoiceModal) {
+  if (!canCollectBillBalance()) {
+    openThobNotice('Permission Required', 'You do not have permission to collect pending balance payments.');
+    return;
+  }
+  const key = String(billIdOrNum || '').trim();
+  let target = null;
+  if (fromInvoiceModal && currentViewedBill && (String(currentViewedBill.billId) === key || String(currentViewedBill.billNumber) === key)) {
+    target = {
+      billId: currentViewedBill.billId || key,
+      billNumber: currentViewedBill.billNumber || key,
+      customerName: currentViewedBill.customerName || 'Customer',
+      grandTotal: Number(currentViewedBill.grandTotal || 0),
+      received: Number(currentViewedBill.totalReceived || 0),
+      balance: Number(currentViewedBill.balance || 0)
+    };
+  } else if (Array.isArray(allBills)) {
+    target = allBills.find(function(b) {
+      return String(b.billId || '') === key || String(b.billNumber || '') === key;
+    }) || null;
+  }
+
+  if (!target) {
+    openThobNotice('Bill Not Found', 'Unable to find details for this bill.');
+    return;
+  }
+
+  const balanceVal = Math.max(0, Math.round(Number(target.balance || 0) * 100) / 100);
+  if (balanceVal <= 0) {
+    openThobNotice('Already Paid', 'This bill has no pending balance.');
+    return;
+  }
+
+  activeCollectDueState = {
+    billId: target.billId || key,
+    billNumber: target.billNumber || key,
+    balance: balanceVal,
+    reopenPreview: Boolean(fromInvoiceModal)
+  };
+
+  document.getElementById('collectDueTitle').textContent = 'Collect Balance — ' + (target.billNumber || key);
+  document.getElementById('collectDueSub').textContent = 'Customer: ' + (target.customerName || '-');
+  document.getElementById('collectDueGrandTotal').textContent = '₹' + Number(target.grandTotal || 0).toFixed(2);
+  document.getElementById('collectDueAlreadyPaid').textContent = '₹' + Number(target.received || 0).toFixed(2);
+  document.getElementById('collectDueBalance').textContent = '₹' + balanceVal.toFixed(2);
+
+  const amtInput = document.getElementById('collectDueAmountInput');
+  amtInput.value = balanceVal.toFixed(2);
+  amtInput.max = String(balanceVal);
+  document.getElementById('collectDueMethodSelect').value = 'UPI';
+  document.getElementById('collectDueRefInput').value = '';
+
+  const statusEl = document.getElementById('collectDueStatus');
+  statusEl.style.display = 'none';
+  statusEl.textContent = '';
+
+  const submitBtn = document.getElementById('collectDueSubmitBtn');
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Collect Payment';
+
+  document.getElementById('collectDueModal').classList.add('visible');
+}
+
+function closeCollectDueModal() {
+  const modal = document.getElementById('collectDueModal');
+  if (modal) modal.classList.remove('visible');
+  activeCollectDueState = null;
+}
+
+function submitCollectBillBalance() {
+  if (!activeCollectDueState) return;
+  const token = sessionStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    closeCollectDueModal();
+    showLogin('Session expired. Please login again.');
+    return;
+  }
+
+  const amtVal = Math.round(Number(document.getElementById('collectDueAmountInput').value || 0) * 100) / 100;
+  const methodVal = String(document.getElementById('collectDueMethodSelect').value || '').trim();
+  const refVal = String(document.getElementById('collectDueRefInput').value || '').trim();
+  const statusEl = document.getElementById('collectDueStatus');
+  const submitBtn = document.getElementById('collectDueSubmitBtn');
+
+  if (!Number.isFinite(amtVal) || amtVal <= 0) {
+    statusEl.textContent = 'Please enter a valid amount greater than ₹0.';
+    statusEl.className = 'status error';
+    statusEl.style.display = 'block';
+    return;
+  }
+  if (amtVal > activeCollectDueState.balance + 0.01) {
+    statusEl.textContent = 'Amount cannot exceed pending balance of ₹' + activeCollectDueState.balance.toFixed(2) + '.';
+    statusEl.className = 'status error';
+    statusEl.style.display = 'block';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Saving...';
+  statusEl.textContent = 'Recording payment...';
+  statusEl.className = 'status';
+  statusEl.style.display = 'block';
+
+  const targetBillId = activeCollectDueState.billId;
+  const reopenPreview = activeCollectDueState.reopenPreview;
+
+  google.script.run
+    .withSuccessHandler(function(res) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Collect Payment';
+      if (!res || !res.success) {
+        statusEl.textContent = (res && res.message) || 'Unable to record payment.';
+        statusEl.className = 'status error';
+        statusEl.style.display = 'block';
+        return;
+      }
+
+      const prevBill = Array.isArray(allBills)
+        ? allBills.find(function(b) { return String(b.billId || '') === String(res.billId || targetBillId); })
+        : null;
+      const collectedDelta = prevBill
+        ? Math.max(0, Math.round((Number(res.totalReceived || 0) - Number(prevBill.received || 0)) * 100) / 100)
+        : amtVal;
+
+      if (Array.isArray(allBills)) {
+        allBills = allBills.map(function(b) {
+          if (String(b.billId || '') === String(res.billId || targetBillId)) {
+            return Object.assign({}, b, {
+              received: Number(res.totalReceived || 0),
+              balance: Number(res.balance || 0),
+              paymentStatus: res.paymentStatus || (Number(res.balance || 0) === 0 ? 'Paid' : 'Pending'),
+              paymentMode: res.paymentMethod || b.paymentMode
+            });
+          }
+          return b;
+        });
+        if (typeof thobWriteModCache_ === 'function') {
+          thobWriteModCache_('bills', allBills);
+        }
+        renderBillsTable();
+      }
+
+      if (typeof thobRemoveModCache_ === 'function') {
+        thobRemoveModCache_('billSummary');
+        thobRemoveModCache_('dashboard');
+      }
+      if (typeof customerHistoryCache === 'object' && customerHistoryCache) {
+        Object.keys(customerHistoryCache).forEach(function(k) { delete customerHistoryCache[k]; });
+      }
+
+      if (collectedDelta > 0) {
+        const nextRev = Number(dashboardChartState.todayRevenue || 0) + collectedDelta;
+        dashboardChartState.todayRevenue = nextRev;
+        const todayRevEl = document.getElementById('todayRevenue');
+        if (todayRevEl) {
+          todayRevEl.textContent = '₹' + nextRev.toLocaleString('en-IN', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+        }
+        if (typeof computeDashboardBucketsFromBills === 'function' && Array.isArray(dashboardBillsCache)) {
+          computeDashboardBucketsFromBills(dashboardBillsCache);
+          if (typeof renderDashboardChart === 'function') renderDashboardChart();
+        }
+      }
+
+      closeCollectDueModal();
+
+      const summaryPage = document.getElementById('billSummaryPage');
+      if (summaryPage && summaryPage.style.display !== 'none' && typeof loadBillSummary === 'function') {
+        loadBillSummary();
+      }
+
+      if (reopenPreview && typeof viewBill === 'function') {
+        viewBill(res.billId || targetBillId);
+      } else {
+        openThobNotice('Payment Collected', res.message || 'Balance payment recorded successfully.');
+      }
+    })
+    .withFailureHandler(function(err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Collect Payment';
+      statusEl.textContent = (err && err.message) || 'Failed to record payment.';
+      statusEl.className = 'status error';
+      statusEl.style.display = 'block';
+    })
+    .collectBillBalance(token, targetBillId, amtVal, methodVal, refVal);
 }
 
 
@@ -12879,6 +13336,24 @@ function exportBillSummaryToExcel() {
         ]);
       });
     }
+  }
+
+  if (thobSummaryPermState.canBillSummaryPaymentHistory && Array.isArray(data.paymentHistory) && data.paymentHistory.length) {
+    rows.push([]);
+    rows.push(['PAYMENT & BALANCE SETTLEMENT HISTORY']);
+    rows.push(['Paid Date & Time', 'Bill No', 'Customer', 'Type', 'Method', 'Amount (₹)', 'Note / Reference', 'Received By']);
+    data.paymentHistory.forEach(function(ph) {
+      rows.push([
+        ph.paymentDate || '-',
+        ph.billNumber || ph.billId || '-',
+        ph.customerName || '-',
+        ph.paymentType || 'Bill Payment',
+        ph.method || '-',
+        Number(ph.amount || 0),
+        ph.reference || '-',
+        ph.receivedBy || '-'
+      ]);
+    });
   }
 
   if (thobSummaryPermState.canBillSummaryDayBreakdown && Array.isArray(data.dailyBreakdown) && data.dailyBreakdown.length) {
