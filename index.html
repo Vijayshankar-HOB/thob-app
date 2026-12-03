@@ -1555,7 +1555,7 @@
 
     .thob-dash-chart-kpis {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
       gap: 14px;
       padding: 12px 16px;
       background: var(--bg-main);
@@ -1577,12 +1577,22 @@
       letter-spacing: 0.06em;
       color: var(--text-muted);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .thob-chart-kpi-val {
-      font-size: 15px;
+      font-size: clamp(12.5px, 1.3vw, 15.5px);
       font-weight: 700;
       color: var(--accent-primary);
+      white-space: nowrap;
+      word-break: normal;
+      overflow-wrap: normal;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
     }
 
     .thob-chart-svg-wrap {
@@ -1732,7 +1742,7 @@
     }
 
     /* ==========================================================
-       CLEAN ALIGNED PERMISSIONS MATRIX (SCROLLABLE TOP-TO-BOTTOM & LEFT-TO-RIGHT)
+       CLEAN ALIGNED PERMISSIONS MATRIX (ALL SIDEBAR PAGES & OPTIONS)
     ========================================================== */
     .thob-perm-toolbar {
       display: flex;
@@ -1771,8 +1781,9 @@
 
     .thob-perm-scroll-shell {
       width: 100%;
-      max-height: 540px;
-      overflow: auto;
+      max-height: 580px;
+      overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border-card);
       border-radius: var(--radius-md);
@@ -1780,7 +1791,7 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       scrollbar-width: thin;
       scrollbar-color: var(--accent-border) transparent;
     }
@@ -1799,195 +1810,31 @@
       background: transparent;
     }
 
-    .thob-perm-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.015);
-    }
-
-    .thob-perm-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: none !important;
-      background: transparent !important;
-      min-width: 600px;
-      table-layout: fixed;
-    }
-
-    .thob-perm-table thead th {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: var(--bg-secondary) !important;
-      color: var(--accent-primary) !important;
-      font-size: 11.5px !important;
-      font-weight: 700 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.05em;
-      padding: 11px 10px !important;
-      border: none !important;
-      border-bottom: 1px solid var(--border-card) !important;
-      text-align: center;
-    }
-
-    .thob-perm-table thead th:first-child {
-      text-align: left;
-      padding-left: 14px !important;
-      width: 28%;
-    }
-
-    .thob-perm-table thead th:last-child {
-      width: 22%;
-    }
-
-    .thob-perm-table tbody td {
-      background: transparent !important;
-      border: none !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
-      padding: 11px 10px !important;
-      font-size: 13px;
-      color: var(--text-primary);
-      text-align: center;
-      vertical-align: middle;
-    }
-
-    .thob-perm-table tbody td:first-child {
-      text-align: left;
-      padding-left: 14px !important;
-      font-weight: 600;
-    }
-
-    .thob-perm-table tbody tr:last-child td {
-      border-bottom: none !important;
-    }
-
-    .thob-perm-table tbody tr:hover td {
-      background: var(--accent-subtle) !important;
-    }
-
-    .thob-perm-dash {
-      color: var(--text-muted);
-      font-size: 13px;
-      opacity: 0.45;
-      user-select: none;
-    }
-
-    .thob-perm-extra-label {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-      white-space: nowrap;
-      margin: 0 !important;
-    }
-
-    .thob-perm-circle-check {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 !important;
-      cursor: pointer;
-    }
-
-    .thob-perm-circle-check input[type="checkbox"],
-    .thob-perm-extra-label input[type="checkbox"],
-    .thob-perm-option-item input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 17px !important;
-      height: 17px !important;
-      min-width: 17px;
+    .thob-perm-section-divider {
       flex-shrink: 0;
-      padding: 0 !important;
-      margin: 0 !important;
-      border-radius: 50%;
-      border: 1.5px solid #52525B;
-      background: transparent;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      position: relative;
-      display: inline-block;
-      box-shadow: none !important;
-    }
-
-    .thob-perm-circle-check input[type="checkbox"]:hover,
-    .thob-perm-extra-label input[type="checkbox"]:hover,
-    .thob-perm-option-item input[type="checkbox"]:hover {
-      border-color: var(--accent-primary);
-    }
-
-    .thob-perm-circle-check input[type="checkbox"]:checked,
-    .thob-perm-extra-label input[type="checkbox"]:checked,
-    .thob-perm-option-item input[type="checkbox"]:checked {
-      background: var(--accent-primary);
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 8px var(--accent-glow-strong) !important;
-    }
-
-    .thob-perm-circle-check input[type="checkbox"]:checked::after,
-    .thob-perm-extra-label input[type="checkbox"]:checked::after,
-    .thob-perm-option-item input[type="checkbox"]:checked::after {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border-radius: 50%;
-      background: var(--accent-light);
-      opacity: 0.45;
-    }
-
-    .thob-perm-group-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .thob-perm-group-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      background: transparent !important;
-      border: none !important;
-      color: var(--accent-primary) !important;
-      font-size: 13px;
+      padding: 4px 2px 0;
+      font-size: 11px;
       font-weight: 700;
-      padding: 0 !important;
-      cursor: pointer;
-      text-align: left;
-      box-shadow: none !important;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
     }
 
-    .thob-perm-group-chevron {
-      color: var(--accent-primary);
-      transition: transform 0.2s ease;
-    }
-
-    .thob-perm-group-chevron.collapsed {
-      transform: rotate(180deg);
-    }
-
-    .thob-perm-submatrix-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .thob-perm-section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .thob-perm-group-card {
+      flex-shrink: 0;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.015);
+      background: rgba(255, 255, 255, 0.02);
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
@@ -2005,7 +1852,7 @@
     }
 
     .thob-perm-group-title {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--accent-primary);
       letter-spacing: 0.02em;
@@ -2027,6 +1874,7 @@
       border: 1px solid var(--border-subtle) !important;
       border-radius: 6px !important;
       box-shadow: none !important;
+      cursor: pointer;
     }
 
     .thob-perm-group-quick button:hover {
@@ -2036,7 +1884,7 @@
 
     .thob-perm-options-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -2054,8 +1902,14 @@
       line-height: 1.3;
       cursor: pointer;
       min-height: 40px;
+      min-width: 0;
       margin: 0 !important;
       transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .thob-perm-option-item span {
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .thob-perm-option-item:hover {
@@ -2063,10 +1917,51 @@
       background: var(--accent-subtle);
     }
 
+    .thob-perm-option-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px !important;
+      height: 18px !important;
+      min-width: 18px;
+      flex-shrink: 0;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 5px;
+      border: 1.5px solid #63636E;
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+      display: inline-block;
+      box-shadow: none !important;
+    }
+
+    .thob-perm-option-item input[type="checkbox"]:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .thob-perm-option-item input[type="checkbox"]:checked {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 8px var(--accent-glow-strong) !important;
+    }
+
+    .thob-perm-option-item input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 5px;
+      height: 9px;
+      border-right: 2.2px solid #0B0B0D;
+      border-bottom: 2.2px solid #0B0B0D;
+      transform: rotate(45deg);
+    }
+
     .thob-perm-search-wrap {
       display: flex;
       align-items: center;
-      width: 280px;
+      width: 300px;
       max-width: 100%;
       background: var(--bg-tertiary);
       border: 1px solid var(--border-subtle);
@@ -2097,6 +1992,12 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
+    }
+
+    @media (max-width: 1120px) {
+      .thob-perm-options-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     /* RESPONSIVE DESIGN */
@@ -4176,22 +4077,42 @@
 
       .thob-dash-chart-kpis {
         display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 8px !important;
         padding: 10px !important;
       }
 
       .thob-chart-kpi-item {
         min-width: 0 !important;
+        padding: 10px 12px !important;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-radius: var(--radius-sm);
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4px !important;
+      }
+
+      .thob-chart-kpi-item:first-child {
+        grid-column: 1 / -1;
       }
 
       .thob-chart-kpi-label {
-        font-size: 9.5px !important;
+        font-size: 10px !important;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
       }
 
       .thob-chart-kpi-val {
-        font-size: 13px !important;
-        word-break: break-word;
+        font-size: 15px;
+        white-space: nowrap !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+        letter-spacing: -0.01em;
+      }
+
+      .thob-chart-kpi-item:first-child .thob-chart-kpi-val {
+        font-size: 17px;
       }
 
       .thob-chart-bars-grid {
@@ -4275,23 +4196,8 @@
 
       /* Settings Permission Panel & Clean Scrollable Grid mobile fit */
       .thob-perm-scroll-shell {
-        max-height: 460px;
+        max-height: 480px;
         padding: 10px;
-      }
-
-      .thob-perm-table-wrap {
-        overflow-x: auto !important;
-      }
-
-      .thob-perm-table {
-        min-width: 520px !important;
-        width: 100% !important;
-      }
-
-      .thob-perm-table thead th,
-      .thob-perm-table tbody td {
-        padding: 9px 6px !important;
-        font-size: 11.5px !important;
       }
 
       .thob-perm-options-grid {
@@ -4305,12 +4211,6 @@
 
       .thob-perm-actions-bar button {
         width: 100%;
-      }
-
-      @media (max-width: 520px) {
-        .thob-perm-options-grid {
-          grid-template-columns: 1fr !important;
-        }
       }
 
       #settingsPage div[style*="margin:15px 0 0 20px"] {
@@ -4441,6 +4341,12 @@
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
         width: min(330px, calc(100vw - 24px)) !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .thob-perm-options-grid {
+        grid-template-columns: 1fr !important;
       }
     }
 
@@ -5824,7 +5730,7 @@
     }
 
   </style>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 
 <body>
 
@@ -7273,11 +7179,11 @@
     <div id="ownerPermissionTab" style="display:none;">
 
       <h3>Assign Owner Permissions</h3>
-      <p style="margin-bottom:6px;">Choose module access and individual app options cleanly from top to bottom &amp; left to right.</p>
+      <p style="margin-bottom:6px;">Choose permissions for every sidebar page and feature option cleanly from top to bottom &amp; left to right.</p>
 
       <div class="thob-perm-toolbar">
         <div class="thob-perm-search-wrap">
-          <input type="text" id="ownerReportPermSearch" placeholder="Search module or option..." oninput="filterOwnerReportPerms(this.value)">
+          <input type="text" id="ownerReportPermSearch" placeholder="Search sidebar page or option..." oninput="filterOwnerReportPerms(this.value)">
           <span class="thob-perm-search-icon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </span>
@@ -7290,290 +7196,464 @@
 
       <div class="thob-perm-scroll-shell">
 
-        <div class="thob-perm-table-wrap">
-          <table class="thob-perm-table">
-            <thead>
-              <tr>
-                <th>Module</th>
-                <th>View</th>
-                <th>Create</th>
-                <th>Edit</th>
-                <th>Delete</th>
-                <th>Special Option</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="thob-perm-module-row" data-perm-search="dashboard home kpi revenue chart">
-                <td>Dashboard</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Dashboard.View" aria-label="Dashboard View"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-                <td><span class="thob-perm-dash">—</span></td>
-                <td><span class="thob-perm-dash">—</span></td>
-                <td>
-                  <label class="thob-perm-extra-label">
-                    <input type="checkbox" id="ownerDashboardChartCheckbox" data-permission="Dashboard.Chart" aria-label="Dashboard Chart Visibility">
-                    <span>Revenue Chart</span>
-                  </label>
-                </td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="new bill invoice pos">
-                <td>New Bill</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="NewBill.View" aria-label="New Bill View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="NewBill.Create" aria-label="New Bill Create"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-                <td><span class="thob-perm-dash">—</span></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="bills invoices collect balance due pay due">
-                <td>Bills &amp; Invoices</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Bills.View" aria-label="Bills View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Bills.Create" aria-label="Bills Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Bills.Edit" aria-label="Bills Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Bills.Delete" aria-label="Bills Delete"></label></td>
-                <td>
-                  <label class="thob-perm-extra-label">
-                    <input type="checkbox" id="ownerCollectDueCheckbox" data-permission="Bills.CollectDue" aria-label="Collect Balance Due">
-                    <span>Collect Due</span>
-                  </label>
-                </td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="appointments booking schedule">
-                <td>Appointments</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Appointments.View" aria-label="Appointments View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Appointments.Create" aria-label="Appointments Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Appointments.Edit" aria-label="Appointments Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Appointments.Delete" aria-label="Appointments Delete"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="customers clients history">
-                <td>Customers</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Customers.View" aria-label="Customers View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Customers.Create" aria-label="Customers Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Customers.Edit" aria-label="Customers Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Customers.Delete" aria-label="Customers Delete"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="staff barbers stylists">
-                <td>Staff</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Staff.View" aria-label="Staff View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Staff.Create" aria-label="Staff Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Staff.Edit" aria-label="Staff Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Staff.Delete" aria-label="Staff Delete"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="services menu pricing">
-                <td>Services</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Services.View" aria-label="Services View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Services.Create" aria-label="Services Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Services.Edit" aria-label="Services Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Services.Delete" aria-label="Services Delete"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="expenses cash spend">
-                <td>Expenses</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Expenses.View" aria-label="Expenses View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Expenses.Create" aria-label="Expenses Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Expenses.Edit" aria-label="Expenses Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Expenses.Delete" aria-label="Expenses Delete"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="staff performance analytics">
-                <td>Staff Performance</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="StaffPerformance.View" aria-label="Staff Performance View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="StaffPerformance.Create" aria-label="Staff Performance Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="StaffPerformance.Edit" aria-label="Staff Performance Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="StaffPerformance.Delete" aria-label="Staff Performance Delete"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="settings pin preferences">
-                <td>Settings</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Settings.View" aria-label="Settings View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Settings.Create" aria-label="Settings Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Settings.Edit" aria-label="Settings Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Settings.Delete" aria-label="Settings Delete"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-              <tr class="thob-perm-module-row" data-perm-search="reports bill summary master">
-                <td>Reports (Bill Summary)</td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Reports.View" aria-label="Reports View"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Reports.Create" aria-label="Reports Create"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Reports.Edit" aria-label="Reports Edit"></label></td>
-                <td><label class="thob-perm-circle-check"><input type="checkbox" data-permission="Reports.Delete" aria-label="Reports Delete"></label></td>
-                <td><span class="thob-perm-dash">—</span></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="thob-perm-section-divider">Sidebar Pages &amp; Core Modules</div>
+
+        <div class="thob-perm-group-card" data-perm-group="mod-dashboard" data-perm-module="dashboard home kpi revenue chart">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">1. Dashboard</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-dashboard', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-dashboard', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="dashboard view home page">
+              <input type="checkbox" data-permission="Dashboard.View" aria-label="Dashboard View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="dashboard revenue chart business overview">
+              <input type="checkbox" id="ownerDashboardChartCheckbox" data-permission="Dashboard.Chart" aria-label="Dashboard Chart Visibility">
+              <span>Business Overview Chart</span>
+            </label>
+          </div>
         </div>
 
-        <div class="thob-perm-group-bar">
-          <button type="button" class="thob-perm-group-btn" onclick="toggleReportSubMatrix()">
-            <span>Detailed Report Sections, Filters, Exports &amp; Charts</span>
-            <svg id="reportSubMatrixChevron" class="thob-perm-group-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
-          </button>
+        <div class="thob-perm-group-card" data-perm-group="mod-newbill" data-perm-module="new bill invoice pos billing">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">2. New Bill</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-newbill', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-newbill', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="new bill view page">
+              <input type="checkbox" data-permission="NewBill.View" aria-label="New Bill View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="new bill create generate save">
+              <input type="checkbox" data-permission="NewBill.Create" aria-label="New Bill Create">
+              <span>Create Bill</span>
+            </label>
+          </div>
         </div>
 
-        <div id="ownerReportSubMatrixWrap" class="thob-perm-submatrix-wrap">
-
-          <div class="thob-perm-group-card" data-perm-group="bill-summary">
-            <div class="thob-perm-group-head">
-              <span class="thob-perm-group-title">Bill Summary — KPIs, Periods &amp; Sections</span>
-              <div class="thob-perm-group-quick">
-                <button type="button" onclick="togglePermGroup_('bill-summary', true)">All</button>
-                <button type="button" onclick="togglePermGroup_('bill-summary', false)">None</button>
-              </div>
-            </div>
-            <div class="thob-perm-options-grid">
-              <label class="thob-perm-option-item" data-report-name="bill summary kpi sales cards payment collection">
-                <input type="checkbox" data-permission="Reports.BillSummary.KPIs" aria-label="Bill Summary Sales KPIs">
-                <span>Sales KPIs &amp; Collection</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary today">
-                <input type="checkbox" data-permission="Reports.BillSummary.Today" aria-label="Bill Summary Today">
-                <span>Today Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary this week weekly">
-                <input type="checkbox" data-permission="Reports.BillSummary.Weekly" aria-label="Bill Summary Weekly">
-                <span>This Week Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary this month monthly">
-                <input type="checkbox" data-permission="Reports.BillSummary.Monthly" aria-label="Bill Summary Monthly">
-                <span>This Month Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary custom date">
-                <input type="checkbox" data-permission="Reports.BillSummary.CustomDate" aria-label="Bill Summary Custom Date">
-                <span>Custom Date Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary export excel download">
-                <input type="checkbox" data-permission="Reports.BillSummary.Excel" aria-label="Bill Summary Export Excel">
-                <span>Export Excel</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary pending due balance bills">
-                <input type="checkbox" data-permission="Reports.BillSummary.PendingDue" aria-label="Bill Summary Pending Due">
-                <span>Pending Due KPI &amp; List</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary payment balance settlement history collected due">
-                <input type="checkbox" data-permission="Reports.BillSummary.PaymentHistory" aria-label="Bill Summary Payment History">
-                <span>Payment &amp; Balance History</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary day by day daily breakdown">
-                <input type="checkbox" data-permission="Reports.BillSummary.DayBreakdown" aria-label="Bill Summary Day Breakdown">
-                <span>Day-by-Day Breakdown</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="bill summary top customers vip">
-                <input type="checkbox" data-permission="Reports.BillSummary.TopCustomers" aria-label="Bill Summary Top Customers">
-                <span>Top Customers</span>
-              </label>
+        <div class="thob-perm-group-card" data-perm-group="mod-bills" data-perm-module="bills invoices due balance collect">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">3. Bills &amp; Invoices</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-bills', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-bills', false)">None</button>
             </div>
           </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="bills invoices view list">
+              <input type="checkbox" data-permission="Bills.View" aria-label="Bills View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bills invoices create">
+              <input type="checkbox" data-permission="Bills.Create" aria-label="Bills Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bills invoices edit">
+              <input type="checkbox" data-permission="Bills.Edit" aria-label="Bills Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bills invoices delete">
+              <input type="checkbox" data-permission="Bills.Delete" aria-label="Bills Delete">
+              <span>Delete</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bills invoices collect due pay balance">
+              <input type="checkbox" id="ownerCollectDueCheckbox" data-permission="Bills.CollectDue" aria-label="Collect Balance Due">
+              <span>Collect Balance Due</span>
+            </label>
+          </div>
+        </div>
 
-          <div class="thob-perm-group-card" data-perm-group="staff-report">
-            <div class="thob-perm-group-head">
-              <span class="thob-perm-group-title">Staff Service Report</span>
-              <div class="thob-perm-group-quick">
-                <button type="button" onclick="togglePermGroup_('staff-report', true)">All</button>
-                <button type="button" onclick="togglePermGroup_('staff-report', false)">None</button>
-              </div>
-            </div>
-            <div class="thob-perm-options-grid">
-              <label class="thob-perm-option-item" data-report-name="staff service report view">
-                <input type="checkbox" data-permission="Reports.StaffReport.View" aria-label="Staff Report View">
-                <span>View Section</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="staff service report today">
-                <input type="checkbox" data-permission="Reports.StaffReport.Today" aria-label="Staff Report Today">
-                <span>Today Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="staff service report weekly this week">
-                <input type="checkbox" data-permission="Reports.StaffReport.Weekly" aria-label="Staff Report Weekly">
-                <span>This Week Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="staff service report monthly this month">
-                <input type="checkbox" data-permission="Reports.StaffReport.Monthly" aria-label="Staff Report Monthly">
-                <span>This Month Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="staff service report custom date">
-                <input type="checkbox" data-permission="Reports.StaffReport.CustomDate" aria-label="Staff Report Custom Date">
-                <span>Custom Date Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="staff service report export excel download">
-                <input type="checkbox" data-permission="Reports.StaffReport.Excel" aria-label="Staff Report Export Excel">
-                <span>Export Excel</span>
-              </label>
+        <div class="thob-perm-group-card" data-perm-group="mod-appointments" data-perm-module="appointments booking schedule">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">4. Appointments</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-appointments', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-appointments', false)">None</button>
             </div>
           </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="appointments view">
+              <input type="checkbox" data-permission="Appointments.View" aria-label="Appointments View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="appointments create book">
+              <input type="checkbox" data-permission="Appointments.Create" aria-label="Appointments Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="appointments edit">
+              <input type="checkbox" data-permission="Appointments.Edit" aria-label="Appointments Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="appointments delete cancel">
+              <input type="checkbox" data-permission="Appointments.Delete" aria-label="Appointments Delete">
+              <span>Delete</span>
+            </label>
+          </div>
+        </div>
 
-          <div class="thob-perm-group-card" data-perm-group="service-report">
-            <div class="thob-perm-group-head">
-              <span class="thob-perm-group-title">Service Breakdown Report</span>
-              <div class="thob-perm-group-quick">
-                <button type="button" onclick="togglePermGroup_('service-report', true)">All</button>
-                <button type="button" onclick="togglePermGroup_('service-report', false)">None</button>
-              </div>
-            </div>
-            <div class="thob-perm-options-grid">
-              <label class="thob-perm-option-item" data-report-name="service breakdown report view">
-                <input type="checkbox" data-permission="Reports.ServiceReport.View" aria-label="Service Report View">
-                <span>View Section</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="service breakdown report today">
-                <input type="checkbox" data-permission="Reports.ServiceReport.Today" aria-label="Service Report Today">
-                <span>Today Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="service breakdown report weekly this week">
-                <input type="checkbox" data-permission="Reports.ServiceReport.Weekly" aria-label="Service Report Weekly">
-                <span>This Week Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="service breakdown report monthly this month">
-                <input type="checkbox" data-permission="Reports.ServiceReport.Monthly" aria-label="Service Report Monthly">
-                <span>This Month Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="service breakdown report custom date">
-                <input type="checkbox" data-permission="Reports.ServiceReport.CustomDate" aria-label="Service Report Custom Date">
-                <span>Custom Date Filter</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="service breakdown report export excel download">
-                <input type="checkbox" data-permission="Reports.ServiceReport.Excel" aria-label="Service Report Export Excel">
-                <span>Export Excel</span>
-              </label>
+        <div class="thob-perm-group-card" data-perm-group="mod-customers" data-perm-module="customers clients history">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">5. Customers</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-customers', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-customers', false)">None</button>
             </div>
           </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="customers view">
+              <input type="checkbox" data-permission="Customers.View" aria-label="Customers View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="customers create add">
+              <input type="checkbox" data-permission="Customers.Create" aria-label="Customers Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="customers edit">
+              <input type="checkbox" data-permission="Customers.Edit" aria-label="Customers Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="customers delete">
+              <input type="checkbox" data-permission="Customers.Delete" aria-label="Customers Delete">
+              <span>Delete</span>
+            </label>
+          </div>
+        </div>
 
-          <div class="thob-perm-group-card" data-perm-group="charts-analytics">
-            <div class="thob-perm-group-head">
-              <span class="thob-perm-group-title">Pie Charts &amp; Extra Financial Reports</span>
-              <div class="thob-perm-group-quick">
-                <button type="button" onclick="togglePermGroup_('charts-analytics', true)">All</button>
-                <button type="button" onclick="togglePermGroup_('charts-analytics', false)">None</button>
-              </div>
-            </div>
-            <div class="thob-perm-options-grid">
-              <label class="thob-perm-option-item" data-report-name="pie chart bill summary analytics">
-                <input type="checkbox" data-permission="Reports.PieChart.BillSummary" aria-label="Pie Chart Bill Summary">
-                <span>Pie Chart: Bill Summary</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="pie chart staff performance analytics">
-                <input type="checkbox" data-permission="Reports.PieChart.StaffPerformance" aria-label="Pie Chart Staff Performance">
-                <span>Pie Chart: Staff Performance</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="pie chart services analytics">
-                <input type="checkbox" data-permission="Reports.PieChart.Services" aria-label="Pie Chart Services">
-                <span>Pie Chart: Services</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="staff performance report">
-                <input type="checkbox" data-permission="Reports.StaffPerformance" aria-label="Staff Performance Report">
-                <span>Staff Performance Report</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="expense reports">
-                <input type="checkbox" data-permission="Reports.ExpenseReports" aria-label="Expense Reports">
-                <span>Expense Reports</span>
-              </label>
-              <label class="thob-perm-option-item" data-report-name="profit reports">
-                <input type="checkbox" data-permission="Reports.ProfitReports" aria-label="Profit Reports">
-                <span>Profit Reports</span>
-              </label>
+        <div class="thob-perm-group-card" data-perm-group="mod-staff" data-perm-module="staff barbers stylists">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">6. Staff</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-staff', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-staff', false)">None</button>
             </div>
           </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="staff view">
+              <input type="checkbox" data-permission="Staff.View" aria-label="Staff View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff create add">
+              <input type="checkbox" data-permission="Staff.Create" aria-label="Staff Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff edit">
+              <input type="checkbox" data-permission="Staff.Edit" aria-label="Staff Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff delete">
+              <input type="checkbox" data-permission="Staff.Delete" aria-label="Staff Delete">
+              <span>Delete</span>
+            </label>
+          </div>
+        </div>
 
+        <div class="thob-perm-group-card" data-perm-group="mod-services" data-perm-module="services menu pricing">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">7. Services</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-services', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-services', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="services view">
+              <input type="checkbox" data-permission="Services.View" aria-label="Services View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="services create add">
+              <input type="checkbox" data-permission="Services.Create" aria-label="Services Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="services edit">
+              <input type="checkbox" data-permission="Services.Edit" aria-label="Services Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="services delete">
+              <input type="checkbox" data-permission="Services.Delete" aria-label="Services Delete">
+              <span>Delete</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="thob-perm-group-card" data-perm-group="mod-expenses" data-perm-module="expenses cash spend">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">8. Expenses</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-expenses', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-expenses', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="expenses view">
+              <input type="checkbox" data-permission="Expenses.View" aria-label="Expenses View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="expenses create add">
+              <input type="checkbox" data-permission="Expenses.Create" aria-label="Expenses Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="expenses edit">
+              <input type="checkbox" data-permission="Expenses.Edit" aria-label="Expenses Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="expenses delete">
+              <input type="checkbox" data-permission="Expenses.Delete" aria-label="Expenses Delete">
+              <span>Delete</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="thob-perm-group-card" data-perm-group="mod-reports-master" data-perm-module="bill summary reports master">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">9. Bill Summary (Reports Master Access)</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-reports-master', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-reports-master', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="reports bill summary view page">
+              <input type="checkbox" data-permission="Reports.View" aria-label="Reports View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="reports bill summary create">
+              <input type="checkbox" data-permission="Reports.Create" aria-label="Reports Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="reports bill summary edit">
+              <input type="checkbox" data-permission="Reports.Edit" aria-label="Reports Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="reports bill summary delete">
+              <input type="checkbox" data-permission="Reports.Delete" aria-label="Reports Delete">
+              <span>Delete</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="thob-perm-group-card" data-perm-group="mod-staff-perf" data-perm-module="staff performance analytics">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">10. Staff Performance</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-staff-perf', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-staff-perf', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="staff performance view">
+              <input type="checkbox" data-permission="StaffPerformance.View" aria-label="Staff Performance View">
+              <span>View</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff performance create">
+              <input type="checkbox" data-permission="StaffPerformance.Create" aria-label="Staff Performance Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff performance edit">
+              <input type="checkbox" data-permission="StaffPerformance.Edit" aria-label="Staff Performance Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff performance delete">
+              <input type="checkbox" data-permission="StaffPerformance.Delete" aria-label="Staff Performance Delete">
+              <span>Delete</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="thob-perm-group-card" data-perm-group="mod-settings" data-perm-module="settings pin theme preferences">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">11. Settings</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('mod-settings', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('mod-settings', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="settings view page">
+              <input type="checkbox" data-permission="Settings.View" aria-label="Settings View">
+              <span>View Page</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="settings create">
+              <input type="checkbox" data-permission="Settings.Create" aria-label="Settings Create">
+              <span>Create</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="settings edit">
+              <input type="checkbox" data-permission="Settings.Edit" aria-label="Settings Edit">
+              <span>Edit</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="settings delete">
+              <input type="checkbox" data-permission="Settings.Delete" aria-label="Settings Delete">
+              <span>Delete</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="thob-perm-section-divider">Bill Summary Sections, Filters, Exports &amp; Charts</div>
+
+        <div class="thob-perm-group-card" data-perm-group="bill-summary" data-perm-module="bill summary kpi today week month custom excel due">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">Bill Summary — KPIs, Periods &amp; Sections</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('bill-summary', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('bill-summary', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="bill summary kpi sales cards payment collection">
+              <input type="checkbox" data-permission="Reports.BillSummary.KPIs" aria-label="Bill Summary Sales KPIs">
+              <span>Sales KPIs &amp; Collection</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary today">
+              <input type="checkbox" data-permission="Reports.BillSummary.Today" aria-label="Bill Summary Today">
+              <span>Today Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary this week weekly">
+              <input type="checkbox" data-permission="Reports.BillSummary.Weekly" aria-label="Bill Summary Weekly">
+              <span>This Week Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary this month monthly">
+              <input type="checkbox" data-permission="Reports.BillSummary.Monthly" aria-label="Bill Summary Monthly">
+              <span>This Month Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary custom date">
+              <input type="checkbox" data-permission="Reports.BillSummary.CustomDate" aria-label="Bill Summary Custom Date">
+              <span>Custom Date Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary export excel download">
+              <input type="checkbox" data-permission="Reports.BillSummary.Excel" aria-label="Bill Summary Export Excel">
+              <span>Export Excel</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary pending due balance bills">
+              <input type="checkbox" data-permission="Reports.BillSummary.PendingDue" aria-label="Bill Summary Pending Due">
+              <span>Pending Due KPI &amp; List</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary payment balance settlement history collected due">
+              <input type="checkbox" data-permission="Reports.BillSummary.PaymentHistory" aria-label="Bill Summary Payment History">
+              <span>Payment &amp; Balance History</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary day by day daily breakdown">
+              <input type="checkbox" data-permission="Reports.BillSummary.DayBreakdown" aria-label="Bill Summary Day Breakdown">
+              <span>Day-by-Day Breakdown</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="bill summary top customers vip">
+              <input type="checkbox" data-permission="Reports.BillSummary.TopCustomers" aria-label="Bill Summary Top Customers">
+              <span>Top Customers</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="thob-perm-group-card" data-perm-group="staff-report" data-perm-module="staff service report">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">Staff Service Report</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('staff-report', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('staff-report', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="staff service report view">
+              <input type="checkbox" data-permission="Reports.StaffReport.View" aria-label="Staff Report View">
+              <span>View Section</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff service report today">
+              <input type="checkbox" data-permission="Reports.StaffReport.Today" aria-label="Staff Report Today">
+              <span>Today Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff service report weekly this week">
+              <input type="checkbox" data-permission="Reports.StaffReport.Weekly" aria-label="Staff Report Weekly">
+              <span>This Week Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff service report monthly this month">
+              <input type="checkbox" data-permission="Reports.StaffReport.Monthly" aria-label="Staff Report Monthly">
+              <span>This Month Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff service report custom date">
+              <input type="checkbox" data-permission="Reports.StaffReport.CustomDate" aria-label="Staff Report Custom Date">
+              <span>Custom Date Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff service report export excel download">
+              <input type="checkbox" data-permission="Reports.StaffReport.Excel" aria-label="Staff Report Export Excel">
+              <span>Export Excel</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="thob-perm-group-card" data-perm-group="service-report" data-perm-module="service breakdown report">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">Service Breakdown Report</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('service-report', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('service-report', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="service breakdown report view">
+              <input type="checkbox" data-permission="Reports.ServiceReport.View" aria-label="Service Report View">
+              <span>View Section</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="service breakdown report today">
+              <input type="checkbox" data-permission="Reports.ServiceReport.Today" aria-label="Service Report Today">
+              <span>Today Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="service breakdown report weekly this week">
+              <input type="checkbox" data-permission="Reports.ServiceReport.Weekly" aria-label="Service Report Weekly">
+              <span>This Week Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="service breakdown report monthly this month">
+              <input type="checkbox" data-permission="Reports.ServiceReport.Monthly" aria-label="Service Report Monthly">
+              <span>This Month Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="service breakdown report custom date">
+              <input type="checkbox" data-permission="Reports.ServiceReport.CustomDate" aria-label="Service Report Custom Date">
+              <span>Custom Date Filter</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="service breakdown report export excel download">
+              <input type="checkbox" data-permission="Reports.ServiceReport.Excel" aria-label="Service Report Export Excel">
+              <span>Export Excel</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="thob-perm-group-card" data-perm-group="charts-analytics" data-perm-module="pie charts extra financial reports">
+          <div class="thob-perm-group-head">
+            <span class="thob-perm-group-title">Pie Charts &amp; Extra Financial Reports</span>
+            <div class="thob-perm-group-quick">
+              <button type="button" onclick="togglePermGroup_('charts-analytics', true)">All</button>
+              <button type="button" onclick="togglePermGroup_('charts-analytics', false)">None</button>
+            </div>
+          </div>
+          <div class="thob-perm-options-grid">
+            <label class="thob-perm-option-item" data-report-name="pie chart bill summary analytics">
+              <input type="checkbox" data-permission="Reports.PieChart.BillSummary" aria-label="Pie Chart Bill Summary">
+              <span>Pie Chart: Bill Summary</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="pie chart staff performance analytics">
+              <input type="checkbox" data-permission="Reports.PieChart.StaffPerformance" aria-label="Pie Chart Staff Performance">
+              <span>Pie Chart: Staff Performance</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="pie chart services analytics">
+              <input type="checkbox" data-permission="Reports.PieChart.Services" aria-label="Pie Chart Services">
+              <span>Pie Chart: Services</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="staff performance report">
+              <input type="checkbox" data-permission="Reports.StaffPerformance" aria-label="Staff Performance Report">
+              <span>Staff Performance Report</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="expense reports">
+              <input type="checkbox" data-permission="Reports.ExpenseReports" aria-label="Expense Reports">
+              <span>Expense Reports</span>
+            </label>
+            <label class="thob-perm-option-item" data-report-name="profit reports">
+              <input type="checkbox" data-permission="Reports.ProfitReports" aria-label="Profit Reports">
+              <span>Profit Reports</span>
+            </label>
+          </div>
         </div>
 
       </div>
@@ -11108,6 +11188,26 @@ function formatChartShortMoney(val) {
   return '₹' + Math.round(num);
 }
 
+function fitDashboardChartKpiValues_() {
+  ['dashChartWeekTotal', 'dashChartBillsCount', 'dashChartAvgBill'].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.removeProperty('font-size');
+    const available = el.clientWidth;
+    if (!available) return;
+    let size = parseFloat(window.getComputedStyle(el).fontSize) || 15;
+    while (el.scrollWidth > available && size > 9) {
+      size -= 0.5;
+      el.style.setProperty('font-size', size + 'px', 'important');
+    }
+  });
+}
+
+if (!window.__thobDashKpiResizeBound) {
+  window.__thobDashKpiResizeBound = true;
+  window.addEventListener('resize', fitDashboardChartKpiValues_);
+}
+
 function renderDashboardChart() {
   const body = document.getElementById('dashboardChartBody');
   if (!body) return;
@@ -11166,6 +11266,7 @@ function renderDashboardChart() {
       maximumFractionDigits: 2
     });
   }
+  requestAnimationFrame(fitDashboardChartKpiValues_);
 
   const buckets = dashboardChartState.buckets || [];
   if (buckets.length === 0) {
@@ -12063,26 +12164,6 @@ function switchPermissionTab(role) {
   }
 }
 
-let reportSubMatrixExpanded = true;
-
-function toggleReportSubMatrix() {
-  reportSubMatrixExpanded = !reportSubMatrixExpanded;
-  const chev = document.getElementById('reportSubMatrixChevron');
-  if (chev) {
-    chev.classList.toggle('collapsed', !reportSubMatrixExpanded);
-  }
-  const wrap = document.getElementById('ownerReportSubMatrixWrap');
-  if (wrap) {
-    wrap.style.display = reportSubMatrixExpanded ? 'flex' : 'none';
-  }
-  if (reportSubMatrixExpanded) {
-    const searchEl = document.getElementById('ownerReportPermSearch');
-    if (searchEl && searchEl.value) {
-      filterOwnerReportPerms(searchEl.value);
-    }
-  }
-}
-
 function setAllOwnerPermissions_(checked) {
   document.querySelectorAll('#ownerPermissionTab input[data-permission]').forEach(function(cb) {
     cb.checked = Boolean(checked);
@@ -12099,15 +12180,13 @@ function togglePermGroup_(groupId, checked) {
 
 function filterOwnerReportPerms(query) {
   const q = String(query || '').trim().toLowerCase();
-  document.querySelectorAll('#ownerPermissionTab .thob-perm-module-row').forEach(function(row) {
-    const hay = String(row.getAttribute('data-perm-search') || row.textContent || '').toLowerCase();
-    row.style.display = (!q || hay.includes(q)) ? 'table-row' : 'none';
-  });
   document.querySelectorAll('#ownerPermissionTab .thob-perm-group-card').forEach(function(card) {
+    const moduleMeta = String(card.getAttribute('data-perm-module') || '').toLowerCase();
+    const moduleMatched = Boolean(q && moduleMeta.includes(q));
     let visibleCount = 0;
     card.querySelectorAll('.thob-perm-option-item[data-report-name]').forEach(function(item) {
       const name = String(item.getAttribute('data-report-name') || item.textContent || '').toLowerCase();
-      const match = !q || name.includes(q);
+      const match = !q || moduleMatched || name.includes(q);
       item.style.display = match ? 'flex' : 'none';
       if (match) visibleCount++;
     });
