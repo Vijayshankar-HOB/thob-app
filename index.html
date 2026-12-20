@@ -1687,6 +1687,30 @@
       background: var(--accent-subtle);
       color: var(--accent-light);
     }
+    .thob-pay-quick-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--accent-primary);
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+    .thob-pay-quick-btn:hover .thob-pay-quick-icon,
+    .thob-pay-quick-btn.is-accent .thob-pay-quick-icon {
+      color: var(--accent-light);
+      transform: scale(1.06);
+    }
+    body.thob-greek-mode .thob-pay-quick-btn {
+      background: linear-gradient(180deg, rgba(26, 26, 30, 0.94) 0%, rgba(16, 16, 20, 0.98) 100%);
+      border-color: var(--accent-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    body.thob-greek-mode .thob-pay-quick-btn.is-accent {
+      background: linear-gradient(180deg, rgba(197, 155, 96, 0.22) 0%, rgba(141, 106, 58, 0.14) 100%);
+      border-color: var(--accent-primary);
+    }
+    [data-thob-surface="light"] body.thob-greek-mode .thob-pay-quick-btn {
+      background: var(--bg-tertiary);
+    }
 
     /* ADMIN FEATURE CHECKLIST */
     .thob-feature-check-list {
@@ -2011,11 +2035,18 @@
       overflow: hidden;
     }
 
+    @keyframes thobBarRaiseOnly {
+      from { transform: scaleY(0); opacity: 0.6; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
     .thob-chart-bar-fill {
       width: 100%;
       background: linear-gradient(180deg, var(--accent-hover) 0%, var(--accent-primary) 55%, var(--accent-deep) 100%);
       border-radius: 6px 6px 2px 2px;
       min-height: 4px;
+      transform-origin: bottom center;
+      animation: thobBarRaiseOnly 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
       transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 0 0 12px var(--accent-glow);
     }
@@ -3611,14 +3642,24 @@
       }
     }
 
+    @keyframes thobBackdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes thobConfirmScaleIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     .thob-confirm-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 10050;
       background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       align-items: center;
       justify-content: center;
       padding: 18px;
@@ -3626,6 +3667,7 @@
 
     .thob-confirm-backdrop.visible {
       display: flex;
+      animation: thobBackdropFadeIn 0.2s ease-out both;
     }
 
     .thob-confirm-card {
@@ -3637,6 +3679,463 @@
       padding: 22px;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
       color: var(--text-primary);
+    }
+
+    .thob-confirm-backdrop.visible .thob-confirm-card {
+      animation: thobConfirmScaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* ==========================================
+       GOLD TOAST NOTIFICATIONS (THEME-MATCHED)
+    ========================================== */
+    @keyframes thobToastIn {
+      from { opacity: 0; transform: translateX(30px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes thobToastOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(28px); }
+    }
+    @keyframes thobToastTimer {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+    .thob-toast-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 10080;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(340px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+    .thob-toast {
+      pointer-events: auto;
+      background: linear-gradient(180deg, var(--bg-surface-elevated, #18171C) 0%, var(--bg-panel-deep, #121115) 100%);
+      border: 1px solid var(--accent-border-soft, rgba(212, 175, 55, 0.55));
+      border-left: 3px solid var(--accent-primary, #D4AF37);
+      border-radius: var(--radius-sm, 10px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      color: var(--text-primary, #FFFFFF);
+      overflow: hidden;
+      animation: thobToastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .thob-toast.is-error {
+      border-color: rgba(248, 113, 113, 0.45);
+      border-left-color: #F87171;
+    }
+    .thob-toast.is-leaving {
+      animation: thobToastOut 0.22s ease-in forwards;
+    }
+    .thob-toast-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 13px;
+    }
+    .thob-toast-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--accent-primary, #D4AF37);
+    }
+    .thob-toast.is-error .thob-toast-icon {
+      color: #F87171;
+    }
+    .thob-toast-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .thob-toast-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary, #FFFFFF);
+      line-height: 1.3;
+    }
+    .thob-toast-msg {
+      font-size: 12px;
+      color: var(--text-secondary, #B4B4C0);
+      line-height: 1.4;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .thob-toast-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted, #8E8E9A);
+      cursor: pointer;
+      padding: 2px;
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .thob-toast-close:hover {
+      color: var(--accent-primary, #D4AF37);
+    }
+    .thob-toast-progress {
+      height: 2.5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .thob-toast-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--accent-primary, #D4AF37);
+      transform-origin: left center;
+      animation: thobToastTimer 3400ms linear forwards;
+    }
+    .thob-toast.is-error .thob-toast-progress-bar {
+      background: #F87171;
+    }
+    [data-thob-surface="light"] .thob-toast,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-toast {
+      background: linear-gradient(180deg, #FFFDF9 0%, #F5EFE2 100%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      color: #1F1B14;
+    }
+    [data-thob-surface="light"] .thob-toast-title,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-toast-title {
+      color: #1F1B14;
+    }
+    [data-thob-surface="light"] .thob-toast-msg,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-toast-msg {
+      color: #544A39;
+    }
+    [data-thob-surface="light"] .thob-toast-progress,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-toast-progress {
+      background: rgba(0, 0, 0, 0.08);
+    }
+    @media (max-width: 600px) {
+      .thob-toast-container {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+      }
+    }
+
+    /* ==========================================
+       EMPTY STATES (THEME-MATCHED)
+    ========================================== */
+    .thob-empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 28px 14px;
+      text-align: center;
+    }
+    .thob-empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft, rgba(212, 175, 55, 0.12));
+      border: 1px solid var(--accent-border-soft, rgba(212, 175, 55, 0.35));
+      color: var(--accent-primary, #D4AF37);
+      margin-bottom: 4px;
+    }
+    .thob-empty-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+    .thob-empty-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary, #FFFFFF);
+    }
+    .thob-empty-sub {
+      font-size: 12px;
+      color: var(--text-muted, #9A9AA6);
+      max-width: 300px;
+      line-height: 1.45;
+    }
+
+    /* ==========================================
+       VALIDATION SHAKE + RED BORDER + LOGIN SHAKE
+    ========================================== */
+    @keyframes thobInvalidShake {
+      0%, 100% { transform: translateX(0); }
+      18%, 54% { transform: translateX(-6px); }
+      36%, 72% { transform: translateX(6px); }
+      88% { transform: translateX(-3px); }
+    }
+    .thob-field-invalid {
+      border-color: #EF4444 !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25) !important;
+      animation: thobInvalidShake 0.38s ease both;
+    }
+    .thob-login-shake {
+      animation: thobInvalidShake 0.42s ease both;
+      border-color: rgba(239, 68, 68, 0.65) !important;
+    }
+
+    /* ==========================================
+       #1 SMOOTH PAGE SWITCH (FADE + SLIDE-UP)
+    ========================================== */
+    @keyframes thobPageEnter {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .thob-page-enter {
+      animation: thobPageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* ==========================================
+       #2 SIDEBAR GOLD ACTIVE INDICATOR SLIDE
+    ========================================== */
+    .thob-sidebar-slide-bar {
+      display: none;
+    }
+    @media (min-width: 901px) {
+      .sidebar {
+        position: relative;
+      }
+      .thob-sidebar-slide-bar {
+        display: block;
+        position: absolute;
+        left: 16px;
+        top: 0;
+        width: 3.5px;
+        height: 28px;
+        border-radius: 999px;
+        background: var(--accent-primary, #C59B60);
+        box-shadow: 0 0 12px var(--accent-glow-strong, rgba(197, 155, 96, 0.45));
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+        transform: translateY(0);
+        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), height 220ms ease, opacity 180ms ease;
+      }
+      .thob-sidebar-slide-bar.is-ready {
+        opacity: 1;
+      }
+      .sidebar.has-slide-bar .nav-item.active {
+        border-left-color: transparent !important;
+      }
+    }
+
+    /* ==========================================
+       #3 SAVE SUCCESS CHECKMARK DRAW OVERLAY
+    ========================================== */
+    @keyframes thobTickCardIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes thobTickCardOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.92) translateY(-6px); }
+    }
+    @keyframes thobTickCircle {
+      0% { stroke-dashoffset: 166; transform: scale(0.88); opacity: 0.4; }
+      60% { transform: scale(1.05); opacity: 1; }
+      100% { stroke-dashoffset: 0; transform: scale(1); opacity: 1; }
+    }
+    @keyframes thobTickStroke {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .thob-success-tick-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      padding: 20px;
+    }
+    .thob-success-tick-overlay.visible {
+      display: flex;
+    }
+    .thob-success-tick-card {
+      background: var(--bg-card, #141418);
+      border: 1px solid var(--accent-border, rgba(197, 155, 96, 0.42));
+      border-radius: 18px;
+      padding: 22px 28px;
+      min-width: 210px;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 28px var(--accent-glow, rgba(197, 155, 96, 0.16));
+      animation: thobTickCardIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    [data-thob-surface="light"] .thob-success-tick-card {
+      box-shadow: 0 18px 42px rgba(17, 17, 20, 0.18), 0 0 22px var(--accent-glow, rgba(197, 155, 96, 0.18));
+    }
+    .thob-success-tick-overlay.is-leaving .thob-success-tick-card {
+      animation: thobTickCardOut 220ms ease forwards;
+    }
+    .thob-success-tick-svg {
+      width: 56px;
+      height: 56px;
+    }
+    .thob-success-tick-circle {
+      stroke: var(--accent-primary, #C59B60);
+      fill: var(--accent-subtle, rgba(197, 155, 96, 0.12));
+      stroke-width: 2.5;
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      transform-origin: center;
+      animation: thobTickCircle 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .thob-success-tick-path {
+      stroke: var(--accent-primary, #C59B60);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: thobTickStroke 320ms 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .thob-success-tick-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-primary, #C59B60);
+      letter-spacing: 0.2px;
+    }
+    .thob-success-tick-sub {
+      font-size: 12px;
+      color: var(--text-secondary, #A1A1AA);
+      line-height: 1.35;
+    }
+
+    /* ==========================================
+       #6 INVOICE MODAL BLUR + SCALE-IN
+    ========================================== */
+    @keyframes thobModalCardIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #viewBillModal.is-open {
+      animation: thobBackdropFadeIn 220ms ease both;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #viewBillModal.is-open > div {
+      animation: thobModalCardIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: center top;
+    }
+
+    /* ==========================================
+       COMPACT SINGLE-LINE QUICK APPEARANCE BAR
+       (VISIBLE IN SETTINGS FOR ADMIN & OWNER)
+    ========================================== */
+    .thob-quick-appearance-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md, 12px);
+      background: var(--bg-card, #141418);
+      border: 1px solid var(--border-card, rgba(255, 255, 255, 0.08));
+    }
+    .thob-quick-appearance-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary, #F5F5F5);
+      letter-spacing: 0.2px;
+    }
+    .thob-quick-appearance-label svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-primary, #C59B60);
+      flex-shrink: 0;
+    }
+    .thob-quick-toggles-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+    .thob-quick-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent !important;
+      border: none !important;
+      padding: 3px 2px !important;
+      margin: 0 !important;
+      width: auto !important;
+      min-height: 0 !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      color: var(--text-secondary, #A1A1AA);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+    .thob-quick-toggle-btn:hover {
+      color: var(--text-primary, #F5F5F5);
+    }
+    .thob-quick-toggle-btn.is-on {
+      color: var(--text-primary, #F5F5F5);
+    }
+    .thob-toggle-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--bg-secondary, #27272A);
+      border: 1px solid var(--border-subtle, #3F3F46);
+      transition: background 200ms ease, border-color 200ms ease;
+      flex-shrink: 0;
+    }
+    .thob-toggle-thumb {
+      position: absolute;
+      left: 2px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--text-secondary, #A1A1AA);
+      transform: translate(0, -50%);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+    }
+    .thob-quick-toggle-btn.is-on .thob-toggle-track {
+      background: var(--accent-subtle-strong, rgba(197, 155, 96, 0.22));
+      border-color: var(--accent-primary, #C59B60);
+    }
+    .thob-quick-toggle-btn.is-on .thob-toggle-thumb {
+      background: var(--accent-primary, #C59B60);
+      transform: translate(16px, -50%);
+      box-shadow: 0 0 8px var(--accent-glow-strong, rgba(197, 155, 96, 0.45));
+    }
+    .thob-quick-toggle-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-subtle, rgba(255, 255, 255, 0.1));
+    }
+    @media (max-width: 600px) {
+      .thob-quick-appearance-bar {
+        padding: 10px 12px;
+      }
+      .thob-quick-toggle-divider {
+        display: none;
+      }
+      .thob-quick-toggles-group {
+        width: 100%;
+        justify-content: space-between;
+      }
     }
 
     .thob-confirm-title {
@@ -4777,6 +5276,7 @@
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
         z-index: 2400;
+        animation: thobBackdropFadeIn 200ms ease both;
       }
 
       .mobile-menu-btn {
@@ -5513,9 +6013,18 @@
       .btn-action-view,
       .btn-action-edit,
       .btn-action-bill,
-      .btn-action-delete {
+      .btn-action-delete,
+      .btn-action-wa-due {
         padding: 5px 9px !important;
         font-size: 12px !important;
+      }
+
+      .thob-mobile-suggest-dropdown {
+        max-height: 210px;
+      }
+
+      .thob-mobile-suggest-item {
+        padding: 11px 12px;
       }
 
       /* Settings Permission Panel & Clean Scrollable Grid mobile fit */
@@ -5961,6 +6470,202 @@
       background: rgba(245, 158, 11, 0.28);
       border-color: #FBBF24;
       transform: translateY(-1px);
+    }
+
+    /* ==========================================
+       WHATSAPP DUE REMINDER BUTTONS (THEME-MATCHED)
+    ========================================== */
+    .btn-action-wa-due {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--accent-soft, rgba(212, 175, 55, 0.14));
+      border: 1px solid var(--accent-border-soft, rgba(212, 175, 55, 0.44));
+      color: var(--accent-primary, #D4AF37);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .btn-action-wa-due:hover {
+      background: var(--accent-glow, rgba(212, 175, 55, 0.24));
+      border-color: var(--accent-primary, #D4AF37);
+      color: var(--accent-light, #F3D59B);
+      transform: translateY(-1px);
+    }
+    .btn-action-wa-due svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .thob-inv-btn-wa-due {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft, rgba(212, 175, 55, 0.14));
+      border: 1px solid var(--accent-primary, #D4AF37);
+      color: var(--accent-primary, #D4AF37);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .thob-inv-btn-wa-due:hover {
+      background: var(--accent-glow, rgba(212, 175, 55, 0.25));
+      color: var(--accent-light, #F3D59B);
+      transform: translateY(-1px);
+    }
+    body.thob-greek-mode .btn-action-wa-due,
+    body.thob-greek-mode .thob-inv-btn-wa-due {
+      background: linear-gradient(180deg, rgba(40, 33, 21, 0.88) 0%, rgba(22, 19, 14, 0.94) 100%);
+      border-color: var(--accent-border-soft, rgba(212, 175, 55, 0.5));
+      color: var(--accent-light, #F3D59B);
+      box-shadow: inset 0 1px 0 rgba(243, 213, 155, 0.12), 0 3px 10px rgba(0, 0, 0, 0.34);
+    }
+    body.thob-greek-mode .btn-action-wa-due:hover,
+    body.thob-greek-mode .thob-inv-btn-wa-due:hover {
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+    [data-thob-surface="light"] .btn-action-wa-due,
+    [data-thob-surface="light"] .thob-inv-btn-wa-due,
+    [data-thob-surface="light"] body.thob-greek-mode .btn-action-wa-due,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-inv-btn-wa-due {
+      background: linear-gradient(180deg, rgba(255, 251, 240, 0.96) 0%, rgba(242, 232, 206, 0.96) 100%);
+      border-color: var(--accent-primary, #B8860B);
+      color: var(--accent-deep, #7A5810);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    [data-thob-surface="light"] .btn-action-wa-due:hover,
+    [data-thob-surface="light"] .thob-inv-btn-wa-due:hover,
+    [data-thob-surface="light"] body.thob-greek-mode .btn-action-wa-due:hover,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-inv-btn-wa-due:hover {
+      background: var(--accent-soft, rgba(184, 134, 11, 0.16));
+      color: #4E3707;
+    }
+
+    /* ==========================================
+       LIVE CUSTOMER MOBILE AUTOCOMPLETE DROPDOWN
+    ========================================== */
+    .thob-mobile-suggest-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+    }
+    .thob-mobile-suggest-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background: var(--bg-secondary, #161616);
+      border: 1px solid var(--accent-border-soft, rgba(212, 175, 55, 0.45));
+      border-radius: var(--radius-sm, 8px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      max-height: 240px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+    .thob-mobile-suggest-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+      transition: background 0.15s ease;
+      text-align: left;
+      width: 100%;
+      background: transparent;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      color: var(--text-primary, #FFFFFF);
+      font-family: inherit;
+    }
+    .thob-mobile-suggest-item:last-child {
+      border-bottom: none;
+    }
+    .thob-mobile-suggest-item:hover,
+    .thob-mobile-suggest-item:focus {
+      background: var(--accent-soft, rgba(212, 175, 55, 0.14));
+      outline: none;
+    }
+    .thob-mobile-suggest-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .thob-mobile-suggest-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary, #FFFFFF);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thob-mobile-suggest-phone {
+      font-size: 12px;
+      color: var(--accent-primary, #D4AF37);
+      letter-spacing: 0.3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .thob-mobile-suggest-due {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FBBF24;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.thob-greek-mode .thob-mobile-suggest-dropdown {
+      background: linear-gradient(180deg, rgba(24, 21, 28, 0.98) 0%, rgba(15, 14, 18, 0.99) 100%);
+      border-color: var(--accent-border-soft, rgba(212, 175, 55, 0.48));
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(243, 213, 155, 0.08);
+    }
+    [data-thob-surface="light"] .thob-mobile-suggest-dropdown,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-mobile-suggest-dropdown {
+      background: #FFFDF9;
+      border-color: rgba(184, 134, 11, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+    }
+    [data-thob-surface="light"] .thob-mobile-suggest-item,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-mobile-suggest-item {
+      border-bottom-color: rgba(130, 108, 66, 0.16);
+      color: #1F1B14;
+    }
+    [data-thob-surface="light"] .thob-mobile-suggest-name,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-mobile-suggest-name {
+      color: #1F1B14;
+    }
+    [data-thob-surface="light"] .thob-mobile-suggest-phone,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-mobile-suggest-phone {
+      color: var(--accent-deep, #7A5810);
+    }
+    [data-thob-surface="light"] .thob-mobile-suggest-due,
+    [data-thob-surface="light"] body.thob-greek-mode .thob-mobile-suggest-due {
+      color: #92400E;
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(180, 83, 9, 0.35);
     }
     #collectDueModal {
       z-index: 10050;
@@ -7152,6 +7857,8 @@
 
     <aside class="sidebar" id="appSidebar">
 
+      <div id="thobSidebarSlideBar" class="thob-sidebar-slide-bar" aria-hidden="true"></div>
+
       <div class="thob-sidebar-wm" aria-hidden="true">
         <div class="thob-sidebar-wm-img"></div>
       </div>
@@ -7470,10 +8177,15 @@
 
             <div class="bill-field">
               <label for="billMobile">Mobile Number *</label>
-              <input type="tel" id="billMobile"
-                     inputmode="tel" maxlength="15"
-                     oninput="handleNewBillMobileInput(this.value)"
-                     placeholder="Enter 10-digit mobile number" required>
+              <div class="thob-mobile-suggest-wrap">
+                <input type="tel" id="billMobile"
+                       inputmode="tel" maxlength="15" autocomplete="off"
+                       onfocus="renderMobileSuggestDropdown_('service', this.value)"
+                       oninput="handleNewBillMobileInput(this.value)"
+                       onkeydown="if (event.key === 'Escape') hideMobileSuggestDropdown_('service')"
+                       placeholder="Enter 10-digit mobile number" required>
+                <div id="billMobileSuggestList" class="thob-mobile-suggest-dropdown" role="listbox" aria-label="Matching customers" style="display:none;"></div>
+              </div>
             </div>
 
             <div class="bill-field">
@@ -7546,9 +8258,18 @@
 
   <div class="thob-pay-quick-bar">
     <span class="thob-pay-quick-label">Quick Pay:</span>
-    <button type="button" class="thob-pay-quick-btn" onclick="applyQuickPaymentPreset('service', 'cash')">💵 Full Cash</button>
-    <button type="button" class="thob-pay-quick-btn" onclick="applyQuickPaymentPreset('service', 'upi')">📱 Full UPI / GPay</button>
-    <button type="button" class="thob-pay-quick-btn is-accent" onclick="applyQuickPaymentPreset('service', 'split50')">⚖️ 50 / 50 Cash + UPI</button>
+    <button type="button" class="thob-pay-quick-btn" onclick="applyQuickPaymentPreset('service', 'cash')">
+      <svg class="thob-pay-quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+      <span>Full Cash</span>
+    </button>
+    <button type="button" class="thob-pay-quick-btn" onclick="applyQuickPaymentPreset('service', 'upi')">
+      <svg class="thob-pay-quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2"/><path d="M12 18h.01"/><path d="M10 8h4M10 11h3M11.5 11l2.5 3"/></svg>
+      <span>Full UPI / GPay</span>
+    </button>
+    <button type="button" class="thob-pay-quick-btn is-accent" onclick="applyQuickPaymentPreset('service', 'split50')">
+      <svg class="thob-pay-quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+      <span>50 / 50 Cash + UPI</span>
+    </button>
   </div>
 
   <div class="bill-form-grid">
@@ -7762,6 +8483,31 @@
     <p>View and manage salon customers.</p>
   </section>
 
+<!-- ADD / EDIT CUSTOMER FORM (ABOVE LIST) -->
+<div id="addCustomerForm" class="panel" style="display:none; margin-bottom:20px;">
+
+  <h3 id="customerFormTitle">Add New Customer</h3>
+
+  <label>Customer Name *</label>
+  <input type="text" id="newCustomerName" placeholder="Enter customer name">
+
+  <label>Mobile Number *</label>
+  <input type="tel" id="newCustomerMobile" placeholder="Enter mobile number">
+
+  <label>Email</label>
+  <input type="email" id="newCustomerEmail" placeholder="Enter email">
+
+  <label>Notes</label>
+  <textarea id="newCustomerNotes" placeholder="Enter notes"></textarea>
+
+  <button type="button" id="customerSaveBtn" onclick="saveNewCustomer()">Save Customer</button>
+  <button type="button" onclick="hideAddCustomerForm()">Cancel</button>
+
+  <p id="customerFormMessage"></p>
+
+</div>
+<!-- END ADD / EDIT CUSTOMER FORM -->
+
   <section class="panel">
 
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -7807,30 +8553,6 @@
     </div>
 
   </section>
-<!-- ADD CUSTOMER FORM -->
-<div id="addCustomerForm" class="panel" style="display:none; margin-top:20px;">
-
-  <h3>Add New Customer</h3>
-
-  <label>Customer Name *</label>
-  <input type="text" id="newCustomerName" placeholder="Enter customer name">
-
-  <label>Mobile Number *</label>
-  <input type="tel" id="newCustomerMobile" placeholder="Enter mobile number">
-
-  <label>Email</label>
-  <input type="email" id="newCustomerEmail" placeholder="Enter email">
-
-  <label>Notes</label>
-  <textarea id="newCustomerNotes" placeholder="Enter notes"></textarea>
-
-  <button type="button" onclick="saveNewCustomer()">Save Customer</button>
-  <button type="button" onclick="hideAddCustomerForm()">Cancel</button>
-
-  <p id="customerFormMessage"></p>
-
-</div>
-<!-- END ADD CUSTOMER FORM -->
 
 </section>
 <!-- END CUSTOMERS PAGE -->
@@ -7839,7 +8561,7 @@
 
   <section class="welcome" data-greek-art="appointments">
     <h2>Appointments</h2>
-    <p>Book appointments, update arrival status, and create bills directly.</p>
+    <p>Book appointments and create bills directly.</p>
   </section>
 
 <!-- ADD APPOINTMENT FORM -->
@@ -8131,10 +8853,11 @@
               <th class="thob-th-num">Paid (₹)</th>
               <th class="thob-th-num">Balance Due (₹)</th>
               <th>Status</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="summaryPendingTableBody">
-            <tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No pending dues in this selected period.</td></tr>
+            <tr><td colspan="9" style="text-align:center; color:var(--text-muted);">No pending dues in this selected period.</td></tr>
           </tbody>
         </table>
       </div>
@@ -8577,6 +9300,25 @@
     <h2>Settings</h2>
     <p id="settingsSubtitle">Manage salon configuration and user permissions.</p>
   </section>
+
+  <!-- COMPACT SINGLE-LINE APPEARANCE TOGGLES (ADMIN & OWNER) -->
+  <div id="quickAppearancePanel" class="thob-quick-appearance-bar" style="display:flex;">
+    <span class="thob-quick-appearance-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <span>Display</span>
+    </span>
+    <div class="thob-quick-toggles-group">
+      <button type="button" id="quickDarkModeToggle" class="thob-quick-toggle-btn is-on" role="switch" aria-checked="true" onclick="toggleQuickDarkTheme()">
+        <span>Dark Theme</span>
+        <span class="thob-toggle-track"><span class="thob-toggle-thumb"></span></span>
+      </button>
+      <span class="thob-quick-toggle-divider" aria-hidden="true"></span>
+      <button type="button" id="quickGreekModeToggle" class="thob-quick-toggle-btn is-on" role="switch" aria-checked="true" onclick="toggleQuickGreekTheme()">
+        <span id="quickGreekModeLabel">Greek Theme</span>
+        <span class="thob-toggle-track"><span class="thob-toggle-thumb"></span></span>
+      </button>
+    </div>
+  </div>
 
   <!-- USER PERMISSIONS -->
 
@@ -9995,9 +10737,14 @@
     <div class="bill-form-grid">
       <div class="bill-field">
         <label for="pBillMobile">Mobile Number *</label>
-        <input type="tel" id="pBillMobile" inputmode="tel" maxlength="15"
-               oninput="handleNewProductBillMobileInput(this.value)"
-               placeholder="Enter 10-digit mobile number" required>
+        <div class="thob-mobile-suggest-wrap">
+          <input type="tel" id="pBillMobile" inputmode="tel" maxlength="15" autocomplete="off"
+                 onfocus="renderMobileSuggestDropdown_('product', this.value)"
+                 oninput="handleNewProductBillMobileInput(this.value)"
+                 onkeydown="if (event.key === 'Escape') hideMobileSuggestDropdown_('product')"
+                 placeholder="Enter 10-digit mobile number" required>
+          <div id="pBillMobileSuggestList" class="thob-mobile-suggest-dropdown" role="listbox" aria-label="Matching customers" style="display:none;"></div>
+        </div>
       </div>
 
       <div class="bill-field">
@@ -10064,9 +10811,18 @@
 
     <div class="thob-pay-quick-bar">
       <span class="thob-pay-quick-label">Quick Pay:</span>
-      <button type="button" class="thob-pay-quick-btn" onclick="applyQuickPaymentPreset('product', 'cash')">💵 Full Cash</button>
-      <button type="button" class="thob-pay-quick-btn" onclick="applyQuickPaymentPreset('product', 'upi')">📱 Full UPI / GPay</button>
-      <button type="button" class="thob-pay-quick-btn is-accent" onclick="applyQuickPaymentPreset('product', 'split50')">⚖️ 50 / 50 Cash + UPI</button>
+      <button type="button" class="thob-pay-quick-btn" onclick="applyQuickPaymentPreset('product', 'cash')">
+        <svg class="thob-pay-quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+        <span>Full Cash</span>
+      </button>
+      <button type="button" class="thob-pay-quick-btn" onclick="applyQuickPaymentPreset('product', 'upi')">
+        <svg class="thob-pay-quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="12" height="20" x="6" y="2" rx="2"/><path d="M12 18h.01"/><path d="M10 8h4M10 11h3M11.5 11l2.5 3"/></svg>
+        <span>Full UPI / GPay</span>
+      </button>
+      <button type="button" class="thob-pay-quick-btn is-accent" onclick="applyQuickPaymentPreset('product', 'split50')">
+        <svg class="thob-pay-quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+        <span>50 / 50 Cash + UPI</span>
+      </button>
     </div>
 
     <div class="bill-form-grid">
@@ -10262,6 +11018,21 @@
   </div>
 </div>
 <!-- END CONFIRM MODAL -->
+
+<!-- GOLD TOAST NOTIFICATION CONTAINER -->
+<div id="thobToastContainer" class="thob-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- #3 SAVE SUCCESS CHECKMARK DRAW OVERLAY -->
+<div id="thobSuccessTickOverlay" class="thob-success-tick-overlay" aria-live="polite" aria-hidden="true">
+  <div class="thob-success-tick-card">
+    <svg class="thob-success-tick-svg" viewBox="0 0 52 52" fill="none">
+      <circle class="thob-success-tick-circle" cx="26" cy="26" r="23"></circle>
+      <path class="thob-success-tick-path" d="M15 27l7 7 15-15"></path>
+    </svg>
+    <div id="thobSuccessTickTitle" class="thob-success-tick-title">Saved Successfully!</div>
+    <div id="thobSuccessTickSub" class="thob-success-tick-sub"></div>
+  </div>
+</div>
 
 <!-- COLLECT BALANCE DUE MODAL -->
 <div id="collectDueModal" class="thob-confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="collectDueTitle" onclick="if(event.target===this) closeCollectDueModal();">
@@ -10911,6 +11682,237 @@ const THOB_DELETE_SVG = '<svg class="action-icon thob-delete-icon" viewBox="0 0 
 let thobConfirmCallback = null;
 let thobCancelCallback = null;
 
+const THOB_EMPTY_RECEIPT_SVG_ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>';
+const THOB_EMPTY_USERS_SVG_ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+const THOB_EMPTY_CAL_SVG_ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+
+function thobBuildEmptyStateRow_(colspan, title, subtitle, iconSvg) {
+  return (
+    '<tr><td colspan="' + Number(colspan || 1) + '" style="padding:0; border-bottom:none;">' +
+      '<div class="thob-empty-state">' +
+        '<div class="thob-empty-icon">' + (iconSvg || THOB_EMPTY_RECEIPT_SVG_) + '</div>' +
+        '<div class="thob-empty-title">' + escapeHTML(title || 'No records found') + '</div>' +
+        (subtitle ? '<div class="thob-empty-sub">' + escapeHTML(subtitle) + '</div>' : '') +
+      '</div>' +
+    '</td></tr>'
+  );
+}
+
+function showThobToast(type, message, title, durationMs) {
+  const container = document.getElementById('thobToastContainer');
+  if (!container) return;
+  const kind = (type === 'error' || type === 'danger') ? 'error' : (type === 'info' ? 'info' : 'success');
+  const dur = Math.max(1800, Number(durationMs || 3400));
+  const heading = title || (kind === 'error' ? 'Attention' : (kind === 'info' ? 'Notice' : 'Success'));
+  const iconSvg = kind === 'error'
+    ? '<svg class="thob-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+    : '<svg class="thob-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+
+  const toast = document.createElement('div');
+  toast.className = 'thob-toast' + (kind === 'error' ? ' is-error' : '');
+  toast.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+  toast.innerHTML =
+    '<div class="thob-toast-body">' +
+      iconSvg +
+      '<div class="thob-toast-content">' +
+        '<div class="thob-toast-title">' + escapeHTML(heading) + '</div>' +
+        '<div class="thob-toast-msg">' + escapeHTML(message || '') + '</div>' +
+      '</div>' +
+      '<button type="button" class="thob-toast-close" aria-label="Close">&times;</button>' +
+    '</div>' +
+    '<div class="thob-toast-progress"><div class="thob-toast-progress-bar" style="animation-duration:' + dur + 'ms;"></div></div>';
+
+  // Keep max 3 stacked toasts
+  while (container.children.length >= 3) {
+    container.removeChild(container.firstChild);
+  }
+  container.appendChild(toast);
+
+  let closed = false;
+  const closeToast = function() {
+    if (closed) return;
+    closed = true;
+    toast.classList.add('is-leaving');
+    setTimeout(function() {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 240);
+  };
+  const closeBtn = toast.querySelector('.thob-toast-close');
+  if (closeBtn) closeBtn.addEventListener('click', closeToast);
+  setTimeout(closeToast, dur);
+}
+
+let thobSuccessTickTimer_ = null;
+function showThobSuccessTick(title, subtitle, durationMs) {
+  const overlay = document.getElementById('thobSuccessTickOverlay');
+  if (!overlay) return;
+  const titleEl = document.getElementById('thobSuccessTickTitle');
+  const subEl = document.getElementById('thobSuccessTickSub');
+  if (titleEl) titleEl.textContent = title || 'Saved Successfully!';
+  if (subEl) {
+    subEl.textContent = subtitle || '';
+    subEl.style.display = subtitle ? 'block' : 'none';
+  }
+  if (thobSuccessTickTimer_) {
+    clearTimeout(thobSuccessTickTimer_);
+    thobSuccessTickTimer_ = null;
+  }
+  overlay.classList.remove('visible', 'is-leaving');
+  // Re-trigger SVG stroke draw animations cleanly
+  const circle = overlay.querySelector('.thob-success-tick-circle');
+  const path = overlay.querySelector('.thob-success-tick-path');
+  const card = overlay.querySelector('.thob-success-tick-card');
+  [card, circle, path].forEach(function(node) {
+    if (!node) return;
+    node.style.animation = 'none';
+    void node.offsetWidth;
+    node.style.animation = '';
+  });
+  overlay.classList.add('visible');
+  const dur = Math.max(950, Number(durationMs || 1450));
+  thobSuccessTickTimer_ = setTimeout(function() {
+    overlay.classList.add('is-leaving');
+    setTimeout(function() {
+      overlay.classList.remove('visible', 'is-leaving');
+    }, 230);
+  }, dur);
+}
+
+function thobMoveSidebarIndicator_(targetEl) {
+  const sidebar = document.getElementById('appSidebar');
+  const bar = document.getElementById('thobSidebarSlideBar');
+  if (!sidebar || !bar) return;
+  const active = targetEl || sidebar.querySelector('.nav-item.active');
+  if (!active || active.offsetParent === null || window.innerWidth <= 900) {
+    bar.classList.remove('is-ready');
+    sidebar.classList.remove('has-slide-bar');
+    return;
+  }
+  const top = active.offsetTop + 7;
+  const h = Math.max(20, active.offsetHeight - 14);
+  bar.style.height = h + 'px';
+  bar.style.transform = 'translateY(' + top + 'px)';
+  sidebar.classList.add('has-slide-bar');
+  bar.classList.add('is-ready');
+}
+window.addEventListener('resize', function() {
+  thobMoveSidebarIndicator_();
+});
+
+function thobAnimatePageEnter_(pageId) {
+  const el = typeof pageId === 'string' ? document.getElementById(pageId) : pageId;
+  if (!el) return;
+  el.classList.remove('thob-page-enter');
+  void el.offsetWidth;
+  el.classList.add('thob-page-enter');
+}
+
+function thobShakeField_(target) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) return;
+  el.classList.remove('thob-field-invalid');
+  void el.offsetWidth;
+  el.classList.add('thob-field-invalid');
+  const clearErr = function() {
+    el.classList.remove('thob-field-invalid');
+  };
+  el.addEventListener('input', clearErr, { once: true });
+  el.addEventListener('change', clearErr, { once: true });
+}
+
+const thobNumRafMap_ = new WeakMap();
+function thobAnimateNumber_(target, endValue, opts) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) return;
+  const o = opts || {};
+  const to = Number(endValue);
+  const safeTo = Number.isFinite(to) ? to : 0;
+  const decimals = typeof o.decimals === 'number' ? o.decimals : 0;
+  const prefix = o.prefix || '';
+  const suffix = o.suffix || '';
+  const useIN = o.localeIN !== false;
+  const duration = typeof o.duration === 'number' ? o.duration : 580;
+
+  const formatNum = function(n) {
+    if (useIN) {
+      return prefix + Number(n).toLocaleString('en-IN', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }) + suffix;
+    }
+    return prefix + Number(n).toFixed(decimals) + suffix;
+  };
+
+  const hasPrev = el.dataset && el.dataset.thobNum !== undefined && el.dataset.thobNum !== '';
+  const from = o.forceFromZero === true
+    ? 0
+    : (hasPrev ? (Number(el.dataset.thobNum) || 0) : (o.fromZero === true ? 0 : safeTo));
+  if (el.dataset) el.dataset.thobNum = String(safeTo);
+
+  const prevRaf = thobNumRafMap_.get(el);
+  if (prevRaf) {
+    cancelAnimationFrame(prevRaf);
+    thobNumRafMap_.delete(el);
+  }
+
+  if (Math.abs(safeTo - from) < 0.005 || typeof requestAnimationFrame !== 'function') {
+    el.textContent = formatNum(safeTo);
+    return;
+  }
+
+  const start = performance.now();
+  const step = function(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const cur = from + (safeTo - from) * eased;
+    el.textContent = formatNum(cur);
+    if (t < 1) {
+      thobNumRafMap_.set(el, requestAnimationFrame(step));
+    } else {
+      el.textContent = formatNum(safeTo);
+      thobNumRafMap_.delete(el);
+    }
+  };
+  thobNumRafMap_.set(el, requestAnimationFrame(step));
+}
+
+function replayDashboardKpisFromZero_() {
+  const kpiConfigs = [
+    { id: 'todayRevenue', prefix: '₹', decimals: 2, duration: 920 },
+    { id: 'todayBills', prefix: '', decimals: 0, duration: 820 },
+    { id: 'totalCustomers', prefix: '', decimals: 0, duration: 820 },
+    { id: 'activeStaff', prefix: '', decimals: 0, duration: 760 }
+  ];
+  kpiConfigs.forEach(function(cfg) {
+    const el = document.getElementById(cfg.id);
+    if (!el) return;
+    let targetVal = NaN;
+    if (el.dataset && el.dataset.thobNum !== undefined && el.dataset.thobNum !== '') {
+      targetVal = Number(el.dataset.thobNum);
+    } else {
+      const cleaned = String(el.textContent || '').replace(/[^0-9.-]/g, '');
+      targetVal = cleaned ? Number(cleaned) : 0;
+    }
+    if (!Number.isFinite(targetVal) || targetVal <= 0) return;
+    thobAnimateNumber_(el, targetVal, {
+      prefix: cfg.prefix,
+      decimals: cfg.decimals,
+      forceFromZero: true,
+      duration: cfg.duration
+    });
+  });
+
+  // Staggered subtle rise on KPI cards matching the New UI Preview
+  const cards = document.querySelectorAll('#dashboardPage .cards .card');
+  cards.forEach(function(card, idx) {
+    card.classList.remove('thob-page-enter');
+    card.style.animationDelay = '';
+    void card.offsetWidth;
+    card.style.animationDelay = (idx * 55) + 'ms';
+    card.classList.add('thob-page-enter');
+  });
+}
+
 function openThobConfirm(title, message, okLabel, onConfirm, onCancel) {
   const modal = document.getElementById('thobConfirmModal');
   const titleEl = document.getElementById('thobConfirmTitle');
@@ -10918,11 +11920,7 @@ function openThobConfirm(title, message, okLabel, onConfirm, onCancel) {
   const cancelBtn = document.getElementById('thobConfirmCancelBtn');
   const okBtn = document.getElementById('thobConfirmOkBtn');
   if (!modal || !titleEl || !msgEl || !okBtn) {
-    if (window.confirm(message)) {
-      if (typeof onConfirm === 'function') onConfirm();
-    } else if (typeof onCancel === 'function') {
-      onCancel();
-    }
+    if (typeof onCancel === 'function') onCancel();
     return;
   }
   thobConfirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
@@ -10932,6 +11930,8 @@ function openThobConfirm(title, message, okLabel, onConfirm, onCancel) {
   if (cancelBtn) cancelBtn.style.display = 'inline-block';
   okBtn.className = 'thob-confirm-danger';
   okBtn.textContent = okLabel || 'Delete';
+  modal.classList.remove('visible');
+  void modal.offsetWidth;
   modal.classList.add('visible');
 }
 
@@ -10942,7 +11942,7 @@ function openThobNotice(title, message, onClose) {
   const cancelBtn = document.getElementById('thobConfirmCancelBtn');
   const okBtn = document.getElementById('thobConfirmOkBtn');
   if (!modal || !titleEl || !msgEl || !okBtn) {
-    alert(message || '');
+    showThobToast('info', message || '', title || 'Notice');
     if (typeof onClose === 'function') onClose();
     return;
   }
@@ -10953,6 +11953,8 @@ function openThobNotice(title, message, onClose) {
   if (cancelBtn) cancelBtn.style.display = 'none';
   okBtn.className = 'thob-confirm-gold';
   okBtn.textContent = 'OK';
+  modal.classList.remove('visible');
+  void modal.offsetWidth;
   modal.classList.add('visible');
 }
 
@@ -12126,6 +13128,114 @@ function handleAppointmentMobileInput(mobileNum) {
       document.querySelectorAll('#adminThemeSettingsPanel .thob-color-dot[data-bg]').forEach(function(dot) {
         dot.classList.toggle('is-active', String(dot.getAttribute('data-bg') || '').toUpperCase() === cfg.bgColor);
       });
+      if (typeof syncQuickAppearanceToggles_ === 'function') {
+        syncQuickAppearanceToggles_(cfg);
+      }
+    }
+
+    const THOB_DEVICE_APPEARANCE_KEY = 'thob_device_appearance_pref';
+    const THOB_LIGHT_SURFACE_BG = '#F4F1EA';
+    const THOB_DEFAULT_DARK_BG = '#0B0B0D';
+
+    function readDeviceAppearancePref_() {
+      try {
+        const raw = localStorage.getItem(THOB_DEVICE_APPEARANCE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeDeviceAppearancePref_(partial) {
+      try {
+        const prev = readDeviceAppearancePref_() || {};
+        const next = Object.assign({}, prev, partial || {});
+        localStorage.setItem(THOB_DEVICE_APPEARANCE_KEY, JSON.stringify(next));
+      } catch (e) {}
+    }
+
+    function clearDeviceAppearancePref_() {
+      try { localStorage.removeItem(THOB_DEVICE_APPEARANCE_KEY); } catch (e) {}
+    }
+
+    function mergeDeviceAppearancePref_(baseTheme) {
+      const base = Object.assign({}, THOB_THEME_DEFAULT, baseTheme || {});
+      const pref = readDeviceAppearancePref_();
+      if (!pref) return base;
+      if (pref.surfaceMode === 'light') {
+        base.bgColor = THOB_LIGHT_SURFACE_BG;
+        base.preset = 'custom';
+      } else if (pref.surfaceMode === 'dark') {
+        if (getHexLuminance_(normalizeThemeHex_(base.bgColor, THOB_DEFAULT_DARK_BG)) > 0.32) {
+          base.bgColor = normalizeThemeHex_(pref.lastDarkBg, THOB_DEFAULT_DARK_BG);
+        }
+      }
+      if (pref.designMode === 'classic' || pref.designMode === 'greek') {
+        base.designMode = pref.designMode;
+      }
+      return base;
+    }
+
+    function syncQuickAppearanceToggles_(cfg) {
+      const activeCfg = cfg || currentThobTheme || THOB_THEME_DEFAULT;
+      const isDark = getHexLuminance_(normalizeThemeHex_(activeCfg.bgColor, THOB_DEFAULT_DARK_BG)) <= 0.32;
+      const isGreek = (activeCfg.designMode || 'greek') !== 'classic';
+
+      const darkBtn = document.getElementById('quickDarkModeToggle');
+      if (darkBtn) {
+        darkBtn.classList.toggle('is-on', isDark);
+        darkBtn.setAttribute('aria-checked', String(isDark));
+      }
+      const greekBtn = document.getElementById('quickGreekModeToggle');
+      if (greekBtn) {
+        greekBtn.classList.toggle('is-on', isGreek);
+        greekBtn.setAttribute('aria-checked', String(isGreek));
+      }
+    }
+
+    function toggleQuickDarkTheme() {
+      const curBg = normalizeThemeHex_(currentThobTheme.bgColor, THOB_DEFAULT_DARK_BG);
+      const curIsDark = getHexLuminance_(curBg) <= 0.32;
+      const prevPref = readDeviceAppearancePref_() || {};
+      if (curIsDark) {
+        writeDeviceAppearancePref_({ surfaceMode: 'light', lastDarkBg: curBg });
+        applyThobTheme({
+          preset: 'custom',
+          accentColor: currentThobTheme.accentColor,
+          bgColor: THOB_LIGHT_SURFACE_BG,
+          designMode: currentThobTheme.designMode
+        }, false);
+        showThobToast('info', 'Switched to Light Theme on this device.', 'Display Updated', 2200);
+      } else {
+        const restoreBg = normalizeThemeHex_(prevPref.lastDarkBg, THOB_DEFAULT_DARK_BG);
+        writeDeviceAppearancePref_({ surfaceMode: 'dark', lastDarkBg: restoreBg });
+        applyThobTheme({
+          preset: findMatchingPresetId_(restoreBg, currentThobTheme.accentColor),
+          accentColor: currentThobTheme.accentColor,
+          bgColor: restoreBg,
+          designMode: currentThobTheme.designMode
+        }, false);
+        showThobToast('success', 'Switched to Dark Theme on this device.', 'Display Updated', 2200);
+      }
+    }
+
+    function toggleQuickGreekTheme() {
+      const curIsGreek = (currentThobTheme.designMode || 'greek') !== 'classic';
+      const nextDesign = curIsGreek ? 'classic' : 'greek';
+      writeDeviceAppearancePref_({ designMode: nextDesign });
+      applyThobTheme({
+        preset: currentThobTheme.preset,
+        accentColor: currentThobTheme.accentColor,
+        bgColor: currentThobTheme.bgColor,
+        designMode: nextDesign
+      }, false);
+      showThobToast(
+        'success',
+        nextDesign === 'greek' ? 'Greek Olympus Edition enabled.' : 'Classic Black & Gold theme enabled.',
+        'Theme Updated',
+        2200
+      );
     }
 
     function showAdminThemeStatus(text, type) {
@@ -12238,6 +13348,7 @@ function handleAppointmentMobileInput(mobileNum) {
             showAdminThemeStatus(result.message || 'Unable to save theme.', 'error');
             return;
           }
+          clearDeviceAppearancePref_();
           applyThobTheme((result && result.theme) || themePayload, true);
           showAdminThemeStatus(
             isReset ? '✓ Default Black & Gold theme restored.' : '✓ Theme saved successfully for all devices.',
@@ -12271,6 +13382,7 @@ function handleAppointmentMobileInput(mobileNum) {
         bgColor: '#0B0B0D',
         designMode: 'classic'
       };
+      clearDeviceAppearancePref_();
       applyThobTheme(def, false);
       persistThemeToServer_(def, true);
     }
@@ -12281,12 +13393,12 @@ function handleAppointmentMobileInput(mobileNum) {
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && (parsed.accentColor || parsed.bgColor)) {
-            applyThobTheme(parsed, false);
+            applyThobTheme(mergeDeviceAppearancePref_(parsed), false);
             return;
           }
         }
       } catch (e) {}
-      applyThobTheme(THOB_THEME_DEFAULT, false);
+      applyThobTheme(mergeDeviceAppearancePref_(THOB_THEME_DEFAULT), false);
     }
 
     let thobSalonFeatures = {
@@ -12379,6 +13491,8 @@ function handleAppointmentMobileInput(mobileNum) {
           thobSalonFeatures = Object.assign({ enableProducts: false, enableFestivalWishes: true }, res.features || payload);
           window.thobSalonFeatures = thobSalonFeatures;
           if (window.thobSalonSettingsCache_) {
+            window.thobSalonSettingsCache_.Feature_Enable_Products = String(thobSalonFeatures.enableProducts);
+            window.thobSalonSettingsCache_.Feature_Festival_Wishes = String(thobSalonFeatures.enableFestivalWishes);
             window.thobSalonSettingsCache_.Enable_Products_Module = String(thobSalonFeatures.enableProducts);
             window.thobSalonSettingsCache_.Enable_Festival_Wishes = String(thobSalonFeatures.enableFestivalWishes);
           }
@@ -12388,7 +13502,10 @@ function handleAppointmentMobileInput(mobileNum) {
           if (currentLoggedUser && currentLoggedUser.role === 'Admin' && typeof loadAdminCashClosing === 'function') {
             loadAdminCashClosing();
           }
-          showAdminFeaturesStatus('✓ ' + (res.message || 'Salon features updated!'), 'success');
+          const featMsg = thobSalonFeatures.enableProducts
+            ? '✓ Retail Store enabled! Open Products, New Product Bill & Product Bills from the Menu / Sidebar.'
+            : '✓ ' + (res.message || 'Salon features updated! Retail Store is hidden.');
+          showAdminFeaturesStatus(featMsg, 'success');
         })
         .withFailureHandler(function(err) {
           if (btn) {
@@ -12816,8 +13933,18 @@ function handleAppointmentMobileInput(mobileNum) {
           currentLoggedUser = result.user || null;
 
           const settingsFeatures = {
-            enableProducts: result.settings && String(result.settings.Enable_Products_Module || '').toLowerCase() === 'true',
-            enableFestivalWishes: !(result.settings && String(result.settings.Enable_Festival_Wishes || '').toLowerCase() === 'false')
+            enableProducts: Boolean(
+              result.settings && (
+                String(result.settings.Feature_Enable_Products || '').toLowerCase() === 'true' ||
+                String(result.settings.Enable_Products_Module || '').toLowerCase() === 'true'
+              )
+            ),
+            enableFestivalWishes: !(
+              result.settings && (
+                String(result.settings.Feature_Festival_Wishes || '').toLowerCase() === 'false' ||
+                String(result.settings.Enable_Festival_Wishes || '').toLowerCase() === 'false'
+              )
+            )
           };
           thobSalonFeatures = Object.assign({ enableProducts: false, enableFestivalWishes: true }, settingsFeatures, (result && result.features) || {});
           window.thobSalonFeatures = thobSalonFeatures;
@@ -12857,6 +13984,7 @@ function handleAppointmentMobileInput(mobileNum) {
           applyFeatureFlagsUI_();
           applySettingsRoleView(result.user ? result.user.role : '');
           applyAdminCashClosingView_(result.user ? result.user.role : '');
+          setTimeout(function() { thobMoveSidebarIndicator_(); }, 60);
           applyBillSummaryPermissionsUI_(result.permissions, result.user ? result.user.role : '');
 
           // Staff Performance - Admin and Owner
@@ -12892,14 +14020,17 @@ function handleAppointmentMobileInput(mobileNum) {
             '<p><b>Timezone:</b> Asia/Kolkata</p>';
 
           if (result.settings && (result.settings.Theme_Accent_Color || result.settings.Theme_Bg_Color || result.settings.Theme_Design_Mode)) {
-            applyThobTheme({
+            const serverTheme = {
               preset: result.settings.Theme_Preset || 'custom',
               accentColor: result.settings.Theme_Accent_Color || THOB_THEME_DEFAULT.accentColor,
               bgColor: result.settings.Theme_Bg_Color || THOB_THEME_DEFAULT.bgColor,
               designMode: result.settings.Theme_Design_Mode || THOB_THEME_DEFAULT.designMode
-            }, true);
+            };
+            try { localStorage.setItem(THOB_THEME_STORAGE_KEY, JSON.stringify(serverTheme)); } catch (e) {}
+            applyThobTheme(mergeDeviceAppearancePref_(serverTheme), false);
           } else {
-            applyThobTheme(THOB_THEME_DEFAULT, true);
+            try { localStorage.setItem(THOB_THEME_STORAGE_KEY, JSON.stringify(THOB_THEME_DEFAULT)); } catch (e) {}
+            applyThobTheme(mergeDeviceAppearancePref_(THOB_THEME_DEFAULT), false);
           }
 
           if (preloadedFormData && Array.isArray(preloadedFormData.staff) && Array.isArray(preloadedFormData.services)) {
@@ -12931,14 +14062,10 @@ function handleAppointmentMobileInput(mobileNum) {
           }
 
           if (preloadedDashboard && preloadedDashboard.success) {
-            document.getElementById('todayRevenue').textContent =
-              '₹' + Number(preloadedDashboard.todayRevenue || 0).toLocaleString('en-IN', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-              });
-            document.getElementById('todayBills').textContent = preloadedDashboard.todayBills;
-            document.getElementById('totalCustomers').textContent = preloadedDashboard.todayCustomers;
-            document.getElementById('activeStaff').textContent = preloadedDashboard.activeStaff;
+            thobAnimateNumber_('todayRevenue', Number(preloadedDashboard.todayRevenue || 0), { prefix: '₹', decimals: 2, fromZero: true, duration: 750 });
+            thobAnimateNumber_('todayBills', Number(preloadedDashboard.todayBills || 0), { decimals: 0, fromZero: true, duration: 680 });
+            thobAnimateNumber_('totalCustomers', Number(preloadedDashboard.todayCustomers || 0), { decimals: 0, fromZero: true, duration: 680 });
+            thobAnimateNumber_('activeStaff', Number(preloadedDashboard.activeStaff || 0), { decimals: 0, fromZero: true, duration: 620 });
             dashboardChartState.todayRevenue = Number(preloadedDashboard.todayRevenue || 0);
             dashboardChartState.todayBills = Number(preloadedDashboard.todayBills || 0);
 
@@ -13233,6 +14360,18 @@ function handleAppointmentMobileInput(mobileNum) {
 
       errorBox.style.display = 'block';
 
+      const loginBox = document.querySelector('#loginScreen .login-box');
+      if (loginBox) {
+        loginBox.classList.remove('thob-login-shake');
+        void loginBox.offsetWidth;
+        loginBox.classList.add('thob-login-shake');
+        setTimeout(function() {
+          loginBox.classList.remove('thob-login-shake');
+        }, 500);
+      }
+      const pwdEl = document.getElementById('password');
+      if (pwdEl) thobShakeField_(pwdEl);
+
     }
 
 
@@ -13305,6 +14444,7 @@ function handleAppointmentMobileInput(mobileNum) {
               nav.classList.remove('active');
             });
           item.classList.add('active');
+          thobMoveSidebarIndicator_(item);
           thobCurrentActiveModule = module;
           if (!thobIsRestoringWorkspace_) {
             thobCurrentOpenBillId_ = '';
@@ -13348,6 +14488,7 @@ function handleAppointmentMobileInput(mobileNum) {
             const dp = document.getElementById('dashboardPage');
             if (dp) dp.style.display = 'block';
             document.querySelector('.topbar h1').textContent = 'Dashboard';
+            replayDashboardKpisFromZero_();
           }
           // New Bill
           else if (module === 'New Bill') {
@@ -13456,6 +14597,25 @@ function handleAppointmentMobileInput(mobileNum) {
             if (srp) srp.style.display = 'block';
             document.querySelector('.topbar h1').textContent = 'Salon Services';
             loadServicesPage();
+          }
+          // #1 Smooth page switch fade + slide-up
+          const thobModulePageMap_ = {
+            'Dashboard': 'dashboardPage',
+            'New Bill': 'newBillPage',
+            'Bills & Invoices': 'billsPage',
+            'Products': 'productsPage',
+            'New Product Bill': 'newProductBillPage',
+            'Product Bills': 'productBillsPage',
+            'Customers': 'customersPage',
+            'Appointments': 'appointmentsPage',
+            'Reports': 'billSummaryPage',
+            'Settings': 'settingsPage',
+            'Audit Logs': 'auditLogsPage',
+            'Staff': 'staffPage',
+            'Services': 'servicesPage'
+          };
+          if (thobModulePageMap_[module]) {
+            thobAnimatePageEnter_(thobModulePageMap_[module]);
           }
         });
       });
@@ -13578,12 +14738,13 @@ function renderDashboardChart() {
 
   const maxVal = Math.max.apply(null, buckets.map(function(b) { return b.amount; }).concat([1]));
   const gridClass = 'thob-chart-bars-grid' + (dashboardChartPeriod === 'year' ? ' is-year' : (dashboardChartPeriod === 'month' ? ' is-month' : ''));
-  body.innerHTML = '<div class="thob-chart-svg-wrap"><div class="' + gridClass + '">' + buckets.map(function(b) {
+  body.innerHTML = '<div class="thob-chart-svg-wrap"><div class="' + gridClass + '">' + buckets.map(function(b, idx) {
     const heightPct = b.amount > 0 ? Math.max(8, Math.round((b.amount / maxVal) * 100)) : 4;
     const activeCls = b.isCurrent ? ' is-today' : '';
+    const delayMs = Math.min(idx * 45, 420);
     return '<div class="thob-chart-col" title="' + escapeHTML(b.label + ': ₹' + b.amount.toFixed(2)) + '">' +
       '<div class="thob-chart-bar-val">' + (b.amount > 0 ? formatChartShortMoney(b.amount) : '₹0') + '</div>' +
-      '<div class="thob-chart-bar-track"><div class="thob-chart-bar-fill' + activeCls + '" style="height:' + heightPct + '%;"></div></div>' +
+      '<div class="thob-chart-bar-track"><div class="thob-chart-bar-fill' + activeCls + '" style="height:' + heightPct + '%; animation-delay:' + delayMs + 'ms;"></div></div>' +
       '<div class="thob-chart-day-lbl' + activeCls + '">' + escapeHTML(b.label) + '</div>' +
     '</div>';
   }).join('') + '</div></div>';
@@ -13781,20 +14942,10 @@ function loadDashboardData(token) {
         return;
       }
 
-      document.getElementById('todayRevenue').textContent =
-        '₹' + Number(result.todayRevenue || 0).toLocaleString('en-IN', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
-
-      document.getElementById('todayBills').textContent =
-        result.todayBills;
-
-      document.getElementById('totalCustomers').textContent =
-        result.todayCustomers;
-
-      document.getElementById('activeStaff').textContent =
-        result.activeStaff;
+      thobAnimateNumber_('todayRevenue', Number(result.todayRevenue || 0), { prefix: '₹', decimals: 2, fromZero: true, duration: 750 });
+      thobAnimateNumber_('todayBills', Number(result.todayBills || 0), { decimals: 0, fromZero: true, duration: 680 });
+      thobAnimateNumber_('totalCustomers', Number(result.todayCustomers || 0), { decimals: 0, fromZero: true, duration: 680 });
+      thobAnimateNumber_('activeStaff', Number(result.activeStaff || 0), { decimals: 0, fromZero: true, duration: 620 });
 
       dashboardChartState.todayRevenue = Number(result.todayRevenue || 0);
       dashboardChartState.todayBills = Number(result.todayBills || 0);
@@ -14084,16 +15235,20 @@ function applySettingsRoleView(role) {
   const adminPushUpdatePanel = document.getElementById('adminPushUpdatePanel');
   const settingsSubtitle = document.getElementById('settingsSubtitle');
 
+  const quickAppearancePanel = document.getElementById('quickAppearancePanel');
   if (userRole === 'Owner') {
+    if (quickAppearancePanel) quickAppearancePanel.style.display = 'flex';
     if (userPermissionsPanel) userPermissionsPanel.style.display = 'none';
     if (adminChangePasswordPanel) adminChangePasswordPanel.style.display = 'none';
     if (adminFeatureChecklistPanel) adminFeatureChecklistPanel.style.display = 'none';
     if (adminThemeSettingsPanel) adminThemeSettingsPanel.style.display = 'none';
     if (adminPushUpdatePanel) adminPushUpdatePanel.style.display = 'none';
     if (ownerChangePasswordPanel) ownerChangePasswordPanel.style.display = 'block';
-    if (settingsSubtitle) settingsSubtitle.textContent = 'Manage your Owner account PIN and security.';
+    if (settingsSubtitle) settingsSubtitle.textContent = 'Manage display theme, Owner account PIN & security.';
     showOwnerPasswordStatus('', '');
+    syncQuickAppearanceToggles_(currentThobTheme);
   } else if (userRole === 'Admin') {
+    if (quickAppearancePanel) quickAppearancePanel.style.display = 'flex';
     if (ownerChangePasswordPanel) ownerChangePasswordPanel.style.display = 'none';
     if (userPermissionsPanel) userPermissionsPanel.style.display = 'block';
     if (adminChangePasswordPanel) adminChangePasswordPanel.style.display = 'block';
@@ -14111,6 +15266,7 @@ function applySettingsRoleView(role) {
     showAdminThemeStatus('', '');
     syncThemeControlUI(currentThobTheme);
   } else {
+    if (quickAppearancePanel) quickAppearancePanel.style.display = 'none';
     if (ownerChangePasswordPanel) ownerChangePasswordPanel.style.display = 'none';
     if (adminChangePasswordPanel) adminChangePasswordPanel.style.display = 'none';
     if (adminFeatureChecklistPanel) adminFeatureChecklistPanel.style.display = 'none';
@@ -14537,7 +15693,7 @@ function saveOwnerPermissions() {
   const token = sessionStorage.getItem(TOKEN_KEY);
 
   if (!token) {
-    alert('Please login again.');
+    showThobToast('error', 'Please login again.', 'Session Expired');
     return;
   }
 
@@ -14561,11 +15717,11 @@ function saveOwnerPermissions() {
   google.script.run
     .withSuccessHandler(function (result) {
       message.textContent = result;
-      alert(result);
+      showThobToast('success', result || 'Permissions saved successfully.', 'Permissions Saved');
     })
     .withFailureHandler(function (error) {
-      message.textContent = error.message;
-      alert(error.message);
+      message.textContent = (error && error.message) || 'Failed to save permissions.';
+      showThobToast('error', (error && error.message) || 'Failed to save permissions.', 'Save Failed');
     })
     .saveOwnerPermissions(token, newPermissions);
 
@@ -15306,17 +16462,28 @@ function renderBillSummaryResult_(result) {
 
   latestBillSummaryData = result;
 
-  document.getElementById('summaryTotalBills').textContent = result.totalBills;
-  document.getElementById('summaryTotalSales').textContent = formatSummaryCurrency_(result.totalSales);
-  document.getElementById('summaryTotalDiscounts').textContent = formatSummaryCurrency_(result.totalDiscounts);
-  document.getElementById('summaryNetCollection').textContent = formatSummaryCurrency_(result.netCollection);
+  thobAnimateNumber_('summaryTotalBills', Number(result.totalBills || 0), { decimals: 0, duration: 560 });
+  thobAnimateNumber_('summaryTotalSales', Number(result.totalSales || 0), { prefix: '₹', decimals: 2, duration: 620 });
+  thobAnimateNumber_('summaryTotalDiscounts', Number(result.totalDiscounts || 0), { prefix: '₹', decimals: 2, duration: 620 });
+  thobAnimateNumber_('summaryNetCollection', Number(result.netCollection || 0), { prefix: '₹', decimals: 2, duration: 650 });
 
   const payment = result.paymentCollection || result.paymentBreakdown || {};
   const methods = ['Cash', 'UPI', 'Card', 'Other'];
-
-  document.getElementById('summaryPaymentTableBody').innerHTML = methods.map(function(method) {
-    return '<tr><td>' + method + '</td><td>' + formatSummaryCurrency_(payment[method]) + '</td></tr>';
-  }).join('');
+  const payTbody = document.getElementById('summaryPaymentTableBody');
+  const prevPayVals = {};
+  if (payTbody) {
+    payTbody.querySelectorAll('[data-pay-method]').forEach(function(cell) {
+      prevPayVals[cell.getAttribute('data-pay-method')] = Number(cell.dataset.thobNum || 0);
+    });
+    payTbody.innerHTML = methods.map(function(method) {
+      const startVal = prevPayVals[method] || 0;
+      return '<tr><td>' + method + '</td><td data-pay-method="' + method + '" data-thob-num="' + startVal + '">' + formatSummaryCurrency_(startVal) + '</td></tr>';
+    }).join('');
+    methods.forEach(function(method) {
+      const cell = payTbody.querySelector('[data-pay-method="' + method + '"]');
+      if (cell) thobAnimateNumber_(cell, Number(payment[method] || 0), { prefix: '₹', decimals: 2, duration: 600 });
+    });
+  }
 
   // Populate new executive metrics (pure additive)
   const avgEl = document.getElementById('summaryAvgBillValue');
@@ -15335,14 +16502,14 @@ function renderBillSummaryResult_(result) {
     ? result.collectionRate
     : (netBilledEst > 0 ? Math.min(100, Math.round((Number(result.netCollection || 0) / netBilledEst) * 1000) / 10) : 0);
 
-  if (avgEl) avgEl.textContent = formatSummaryCurrency_(computedAvg);
+  if (avgEl) thobAnimateNumber_(avgEl, computedAvg, { prefix: '₹', decimals: 2, duration: 580 });
   if (rateEl) rateEl.textContent = Number(computedRate || 0).toFixed(1).replace(/\.0$/, '') + '%';
   if (rateBarEl) rateBarEl.style.width = Math.max(0, Math.min(100, Number(computedRate || 0))) + '%';
 
   const pendAmt = Number(result.pendingAmount || 0);
   const pendCount = Number(result.pendingBillsCount || 0);
   if (pendValEl) {
-    pendValEl.textContent = formatSummaryCurrency_(pendAmt);
+    thobAnimateNumber_(pendValEl, pendAmt, { prefix: '₹', decimals: 2, duration: 580 });
     pendValEl.style.color = pendAmt > 0 ? '#FBBF24' : 'var(--status-success-text)';
   }
   if (pendCntEl) {
@@ -15354,10 +16521,19 @@ function renderBillSummaryResult_(result) {
   if (pendTbody) {
     const pendRows = Array.isArray(result.pendingBills) ? result.pendingBills : [];
     if (!pendRows.length) {
-      pendTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No pending dues in this selected period.</td></tr>';
+      pendTbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">No pending dues in this selected period.</td></tr>';
     } else {
       pendTbody.innerHTML = pendRows.map(function(pb) {
         const badgeCls = pb.paymentStatus === 'Pending' ? 'thob-pending-badge is-unpaid' : 'thob-pending-badge';
+        const waDueBtn = buildDueReminderLinkHtml_({
+          customerName: pb.customerName,
+          mobile: pb.mobile || resolveCustomerMobileFallback_(pb.customerName),
+          billNumber: pb.billNumber || pb.billId,
+          billDate: pb.billDate,
+          grandTotal: pb.grandTotal,
+          paidAmount: pb.paidAmount,
+          balanceDue: pb.balanceDue
+        }, 'Remind');
         return (
           '<tr>' +
             '<td><strong>' + escapeHTML(pb.billNumber || pb.billId) + '</strong></td>' +
@@ -15368,6 +16544,7 @@ function renderBillSummaryResult_(result) {
             '<td class="thob-td-num">' + formatSummaryCurrency_(pb.paidAmount) + '</td>' +
             '<td class="thob-td-num"><strong style="color:#FBBF24;">' + formatSummaryCurrency_(pb.balanceDue) + '</strong></td>' +
             '<td><span class="' + badgeCls + '">' + escapeHTML(pb.paymentStatus || 'Pending') + '</span></td>' +
+            '<td><div class="thob-row-actions">' + waDueBtn + '</div></td>' +
           '</tr>'
         );
       }).join('');
@@ -15830,12 +17007,14 @@ function renderBillsTable() {
   const filteredBills = getFilteredBills();
 
   if (filteredBills.length === 0) {
-
-    tableBody.innerHTML =
-      '<tr><td colspan="9" style="text-align:center;">' +
-      (billPendingOnlyFilter ? 'No pending balance bills found.' : 'No bills found.') +
-      '</td></tr>';
-
+    tableBody.innerHTML = thobBuildEmptyStateRow_(
+      9,
+      billPendingOnlyFilter ? 'No pending dues found' : 'No bills found',
+      billPendingOnlyFilter
+        ? 'All matching invoices have been settled.'
+        : 'Try adjusting your search or create a new salon bill.',
+      THOB_EMPTY_RECEIPT_SVG_
+    );
     return;
   }
 
@@ -15853,6 +17032,17 @@ function renderBillsTable() {
       ? '<button type="button" class="btn-action-pay-due" onclick="openCollectDueModal(\'' + escapeHTML(rowId) + '\')" title="Collect Pending Balance">' +
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>' +
           ' Pay Due</button>'
+      : '';
+    const remindDueBtn = hasBalance
+      ? buildDueReminderLinkHtml_({
+          customerName: bill.customerName,
+          mobile: bill.customerMobile || bill.mobile || resolveCustomerMobileFallback_(bill.customerName),
+          billNumber: bill.billNumber || rowId,
+          billDate: date,
+          grandTotal: bill.grandTotal,
+          paidAmount: bill.received,
+          balanceDue: bill.balance
+        }, 'Remind')
       : '';
     const deleteBtn = showDelete
       ? '<button type="button" class="btn-action-delete" data-delete-id="' +
@@ -15875,6 +17065,7 @@ function renderBillsTable() {
         escapeHTML(rowId) +
         '\')"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> View</button>' +
         payDueBtn +
+        remindDueBtn +
         deleteBtn +
       '</div></td>' +
       '</tr>';
@@ -15955,7 +17146,10 @@ function viewBill(billId) {
     openBillId: thobCurrentOpenBillId_
   });
 
+  modal.classList.remove('is-open');
   modal.style.display = 'block';
+  void modal.offsetWidth;
+  modal.classList.add('is-open');
   content.innerHTML = 'Loading bill details...';
 
   google.script.run
@@ -16211,6 +17405,82 @@ function buildBillWhatsAppText(bill) {
   return lines.join('\n');
 }
 
+const THOB_WA_DUE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+
+function resolveCustomerMobileFallback_(customerName) {
+  const target = String(customerName || '').trim().toLowerCase();
+  if (!target) return '';
+  const pools = [];
+  if (typeof newBillCustomersCache !== 'undefined' && Array.isArray(newBillCustomersCache)) pools.push(newBillCustomersCache);
+  if (typeof customersData !== 'undefined' && Array.isArray(customersData)) pools.push(customersData);
+  if (typeof appointmentCustomersCache !== 'undefined' && Array.isArray(appointmentCustomersCache)) pools.push(appointmentCustomersCache);
+  for (let p = 0; p < pools.length; p++) {
+    for (let i = 0; i < pools[p].length; i++) {
+      const c = pools[p][i];
+      if (!c) continue;
+      if (String(c.customerName || '').trim().toLowerCase() === target && String(c.mobile || '').trim()) {
+        return String(c.mobile).trim();
+      }
+    }
+  }
+  return '';
+}
+
+function buildDueReminderWhatsAppText_(opts) {
+  const o = opts || {};
+  const money = function(amount) {
+    return '₹' + Number(amount || 0).toFixed(2);
+  };
+  const name = String(o.customerName || 'Valued Customer').trim();
+  const balance = Math.max(0, Number(o.balanceDue || 0));
+  const lines = [
+    '*THE HOUSE OF BARBER.*',
+    'Gentle Payment Due Reminder',
+    '------------------------',
+    'Hi *' + name + '*,',
+    ''
+  ];
+  if (o.billNumber) {
+    lines.push('This is a friendly reminder regarding your pending balance for:');
+    lines.push('*Invoice #:* ' + o.billNumber + (o.isProduct ? ' (Product Bill)' : ''));
+    if (o.billDate && o.billDate !== '-') lines.push('*Date:* ' + o.billDate);
+    if (o.grandTotal !== undefined && o.grandTotal !== null) lines.push('*Total Amount:* ' + money(o.grandTotal));
+    if (o.paidAmount !== undefined && o.paidAmount !== null) lines.push('*Paid Amount:* ' + money(o.paidAmount));
+    lines.push('*Pending Balance Due:* ' + money(balance));
+  } else {
+    const cnt = Number(o.pendingBillsCount || 0);
+    lines.push('This is a friendly reminder regarding your pending salon balance' + (cnt > 0 ? (' across *' + cnt + (cnt === 1 ? ' bill*' : ' bills*')) : '') + ':');
+    lines.push('*Total Pending Balance Due:* ' + money(balance));
+  }
+  lines.push('------------------------');
+  lines.push('Kindly settle the balance at your convenience via Cash or UPI / GPay.');
+  lines.push('Thank you for choosing *THE HOUSE OF BARBER*!');
+  return lines.join('\n');
+}
+
+function buildDueReminderWhatsAppUrl_(opts) {
+  const o = opts || {};
+  const phone = formatWhatsAppPhone(o.mobile);
+  const text = buildDueReminderWhatsAppText_(o);
+  return 'https://api.whatsapp.com/send?' + (phone ? ('phone=' + phone + '&') : '') + 'text=' + encodeURIComponent(text);
+}
+
+function buildDueReminderLinkHtml_(opts, label, extraClass, stopProp) {
+  const url = buildDueReminderWhatsAppUrl_(opts);
+  const cls = extraClass || 'btn-action-wa-due';
+  const lbl = label || 'Remind';
+  const titleText = opts && opts.billNumber
+    ? ('Send WhatsApp due reminder for ' + opts.billNumber)
+    : 'Send WhatsApp due reminder';
+  const clickCode = (stopProp ? 'event.stopPropagation(); ' : '') +
+    "if (typeof thobPersistWorkspaceBeforeLeave_ === 'function') thobPersistWorkspaceBeforeLeave_();";
+  return (
+    '<a class="' + cls + '" href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer" ' +
+    'title="' + escapeHTML(titleText) + '" onclick="' + clickCode + '">' +
+    THOB_WA_DUE_SVG + '<span>' + escapeHTML(lbl) + '</span></a>'
+  );
+}
+
 function copyBillText(btn) {
   if (!currentViewedBill) return;
   const text = buildBillWhatsAppText(currentViewedBill);
@@ -16404,6 +17674,18 @@ function renderBillDetails(bill) {
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>' +
             '<span>Pay Due (₹' + balanceVal.toFixed(2) + ')</span>' +
           '</button>')
+        : '') +
+      (balanceVal > 0
+        ? buildDueReminderLinkHtml_({
+            customerName: bill.customerName,
+            mobile: bill.customerMobile || resolveCustomerMobileFallback_(bill.customerName),
+            billNumber: bill.billNumber || bill.billId,
+            billDate: bill.billDate,
+            grandTotal: bill.grandTotal,
+            paidAmount: bill.totalReceived,
+            balanceDue: balanceVal,
+            isProduct: isProdBill
+          }, 'Due Reminder', 'thob-inv-btn-wa-due', false)
         : '') +
       '<a id="whatsappBillLink" class="thob-inv-btn-whatsapp" href="' + escapeHTML(waUrl) + '" target="_blank" rel="noopener noreferrer" onclick="if (typeof thobPersistWorkspaceBeforeLeave_ === \'function\') thobPersistWorkspaceBeforeLeave_();">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
@@ -16796,7 +18078,11 @@ function printThermalReceipt80mm() {
 
 function closeBillModal() {
 
-  document.getElementById('viewBillModal').style.display = 'none';
+  const modal = document.getElementById('viewBillModal');
+  if (modal) {
+    modal.classList.remove('is-open');
+    modal.style.display = 'none';
+  }
   thobCurrentOpenBillId_ = '';
   thobSaveActiveWorkspaceState_({ openBillId: '' });
 
@@ -16949,14 +18235,14 @@ function parseBillDate(dateString) {
 function exportBillsToExcel() {
 
   if (typeof XLSX === 'undefined') {
-    alert('Excel library not loaded. Please refresh the page.');
+    showThobToast('error', 'Excel library not loaded. Please refresh the page.', 'Export Error');
     return;
   }
 
   const bills = getFilteredBills();
 
   if (bills.length === 0) {
-    alert('No bills available to export.');
+    showThobToast('info', 'No bills available to export.', 'Nothing to Export');
     return;
   }
 
@@ -17020,17 +18306,17 @@ function exportBillsToExcel() {
 
 function exportBillSummaryToExcel() {
   if (!thobSummaryPermState.canBillSummaryExcel) {
-    alert('You do not have permission to export Bill Summary.');
+    showThobToast('error', 'You do not have permission to export Bill Summary.', 'Permission Denied');
     return;
   }
 
   if (typeof XLSX === 'undefined') {
-    alert('Excel library not loaded. Please refresh the page.');
+    showThobToast('error', 'Excel library not loaded. Please refresh the page.', 'Export Error');
     return;
   }
 
   if (!latestBillSummaryData) {
-    alert('Please click Apply Filter to load summary data before exporting.');
+    showThobToast('info', 'Please click Apply Filter to load summary data before exporting.', 'Load Data First');
     return;
   }
 
@@ -17165,15 +18451,15 @@ function exportBillSummaryToExcel() {
 
 function exportStaffReportToExcel() {
   if (!thobSummaryPermState.canStaffReportExcel) {
-    alert('You do not have permission to export Staff Report.');
+    showThobToast('error', 'You do not have permission to export Staff Report.', 'Permission Denied');
     return;
   }
   if (typeof XLSX === 'undefined') {
-    alert('Excel library not loaded. Please refresh the page.');
+    showThobToast('error', 'Excel library not loaded. Please refresh the page.', 'Export Error');
     return;
   }
   if (!latestStaffReportData) {
-    alert('Please click Apply Filter on Staff Report before exporting.');
+    showThobToast('info', 'Please click Apply Filter on Staff Report before exporting.', 'Load Data First');
     return;
   }
 
@@ -17242,15 +18528,15 @@ function exportStaffReportToExcel() {
 
 function exportServiceReportToExcel() {
   if (!thobSummaryPermState.canServiceReportExcel) {
-    alert('You do not have permission to export Service Report.');
+    showThobToast('error', 'You do not have permission to export Service Report.', 'Permission Denied');
     return;
   }
   if (typeof XLSX === 'undefined') {
-    alert('Excel library not loaded. Please refresh the page.');
+    showThobToast('error', 'Excel library not loaded. Please refresh the page.', 'Export Error');
     return;
   }
   if (!latestServiceReportData) {
-    alert('Please click Apply Filter on Service Report before exporting.');
+    showThobToast('info', 'Please click Apply Filter on Service Report before exporting.', 'Load Data First');
     return;
   }
 
@@ -17491,6 +18777,9 @@ function exportServiceReportToExcel() {
         noteEl.style.display = 'none';
         noteEl.innerHTML = '';
       }
+      if (clearValues && typeof hideMobileSuggestDropdown_ === 'function') {
+        hideMobileSuggestDropdown_('service');
+      }
     }
 
     function guardNewBillCustomerFieldEdit() {
@@ -17509,6 +18798,170 @@ function exportServiceReportToExcel() {
       }
     }
 
+    function getAllCachedCustomersForSuggest_() {
+      const seen = {};
+      const list = [];
+      const pools = [];
+      if (Array.isArray(customersData)) pools.push(customersData);
+      if (Array.isArray(newBillCustomersCache)) pools.push(newBillCustomersCache);
+      if (typeof appointmentCustomersCache !== 'undefined' && Array.isArray(appointmentCustomersCache)) {
+        pools.push(appointmentCustomersCache);
+      }
+      pools.forEach(function(arr) {
+        arr.forEach(function(c) {
+          if (!c) return;
+          const mob = typeof normalizeIndianMobile10 === 'function'
+            ? normalizeIndianMobile10(c.mobile)
+            : String(c.mobile || '').replace(/\D/g, '');
+          const id = String(c.customerId || '').trim();
+          const key = mob || id;
+          if (!key) return;
+          if (!seen[key]) {
+            seen[key] = true;
+            list.push(c);
+          } else if (Number(c.pendingDue || 0) > 0) {
+            const idx = list.findIndex(function(item) {
+              const iMob = typeof normalizeIndianMobile10 === 'function'
+                ? normalizeIndianMobile10(item.mobile)
+                : String(item.mobile || '').replace(/\D/g, '');
+              return (iMob || String(item.customerId || '').trim()) === key;
+            });
+            if (idx >= 0) list[idx] = c;
+          }
+        });
+      });
+      return list;
+    }
+
+    function hideMobileSuggestDropdown_(target) {
+      const listId = target === 'product' ? 'pBillMobileSuggestList' : 'billMobileSuggestList';
+      const el = document.getElementById(listId);
+      if (el) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+      }
+    }
+
+    function renderMobileSuggestDropdown_(target, rawQuery) {
+      const listId = target === 'product' ? 'pBillMobileSuggestList' : 'billMobileSuggestList';
+      const listEl = document.getElementById(listId);
+      if (!listEl) return;
+
+      const raw = String(rawQuery || '').trim();
+      const digits = raw.replace(/\D/g, '');
+      const clean10 = typeof normalizeIndianMobile10 === 'function' ? normalizeIndianMobile10(raw) : digits;
+      const lowerRaw = raw.toLowerCase();
+
+      if (!raw || (digits.length === 0 && lowerRaw.length < 2)) {
+        listEl.style.display = 'none';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const pool = getAllCachedCustomersForSuggest_();
+      const matches = [];
+      for (let i = 0; i < pool.length; i++) {
+        const c = pool[i];
+        const cMobDigits = String(c.mobile || '').replace(/\D/g, '');
+        const cName = String(c.customerName || '');
+        const mobHit = digits.length > 0 && cMobDigits.indexOf(digits) !== -1;
+        const nameHit = digits.length === 0 && cName.toLowerCase().indexOf(lowerRaw) !== -1;
+        if (mobHit || nameHit) {
+          matches.push(c);
+        }
+      }
+
+      // If exact 10-digit match is already selected & locked, hide dropdown cleanly
+      if (clean10.length === 10 && matches.length === 1) {
+        const mMob = typeof normalizeIndianMobile10 === 'function'
+          ? normalizeIndianMobile10(matches[0].mobile)
+          : String(matches[0].mobile || '').replace(/\D/g, '');
+        if (mMob === clean10) {
+          listEl.style.display = 'none';
+          listEl.innerHTML = '';
+          return;
+        }
+      }
+
+      // Prioritize prefix matches first
+      if (digits.length > 0) {
+        matches.sort(function(a, b) {
+          const aMob = typeof normalizeIndianMobile10 === 'function' ? normalizeIndianMobile10(a.mobile) : String(a.mobile || '').replace(/\D/g, '');
+          const bMob = typeof normalizeIndianMobile10 === 'function' ? normalizeIndianMobile10(b.mobile) : String(b.mobile || '').replace(/\D/g, '');
+          const aPre = aMob.indexOf(digits) === 0 ? 0 : 1;
+          const bPre = bMob.indexOf(digits) === 0 ? 0 : 1;
+          if (aPre !== bPre) return aPre - bPre;
+          return aMob.localeCompare(bMob);
+        });
+      }
+
+      const top = matches.slice(0, 6);
+      if (!top.length) {
+        listEl.style.display = 'none';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = top.map(function(c) {
+        const mobDisplay = typeof normalizeIndianMobile10 === 'function'
+          ? (normalizeIndianMobile10(c.mobile) || String(c.mobile || ''))
+          : String(c.mobile || '');
+        const dueAmt = Number(c.pendingDue || 0);
+        const dueHtml = dueAmt > 0
+          ? '<span class="thob-mobile-suggest-due">Due ₹' + dueAmt.toFixed(0) + '</span>'
+          : '';
+        return (
+          '<button type="button" role="option" class="thob-mobile-suggest-item" ' +
+          'data-target="' + escapeHTML(target) + '" ' +
+          'data-mobile="' + escapeHTML(mobDisplay) + '" ' +
+          'data-cust-id="' + escapeHTML(c.customerId || '') + '" ' +
+          'onmousedown="event.preventDefault(); selectMobileSuggestCustomer_(this);">' +
+            '<span class="thob-mobile-suggest-main">' +
+              '<span class="thob-mobile-suggest-name">' + escapeHTML(c.customerName || 'Customer') + '</span>' +
+              '<span class="thob-mobile-suggest-phone">' + escapeHTML(mobDisplay) + '</span>' +
+            '</span>' +
+            dueHtml +
+          '</button>'
+        );
+      }).join('');
+      listEl.style.display = 'block';
+    }
+
+    function selectMobileSuggestCustomer_(btn) {
+      if (!btn) return;
+      const target = btn.getAttribute('data-target') || 'service';
+      const mobile = btn.getAttribute('data-mobile') || '';
+      const custId = btn.getAttribute('data-cust-id') || '';
+      const pool = getAllCachedCustomersForSuggest_();
+      const matched = pool.find(function(c) {
+        if (custId && String(c.customerId || '').trim() === custId) return true;
+        const m = typeof normalizeIndianMobile10 === 'function' ? normalizeIndianMobile10(c.mobile) : String(c.mobile || '').replace(/\D/g, '');
+        return m && m === mobile;
+      });
+      const inputId = target === 'product' ? 'pBillMobile' : 'billMobile';
+      const inputEl = document.getElementById(inputId);
+      if (inputEl) inputEl.value = mobile;
+      hideMobileSuggestDropdown_(target);
+      if (matched) {
+        if (typeof upsertCustomerIntoClientCaches_ === 'function') {
+          upsertCustomerIntoClientCaches_(matched);
+        }
+        if (target === 'product') {
+          if (typeof applyNewProductBillCustomerLock_ === 'function') applyNewProductBillCustomerLock_(matched);
+        } else {
+          if (typeof applyNewBillCustomerLock_ === 'function') applyNewBillCustomerLock_(matched);
+        }
+      }
+    }
+
+    document.addEventListener('click', function(ev) {
+      const t = ev && ev.target;
+      if (!t || !t.closest || !t.closest('.thob-mobile-suggest-wrap')) {
+        hideMobileSuggestDropdown_('service');
+        hideMobileSuggestDropdown_('product');
+      }
+    });
+
     function handleNewBillMobileInput(mobileNum) {
       const cleanMobile = typeof normalizeIndianMobile10 === 'function'
         ? normalizeIndianMobile10(mobileNum)
@@ -17518,6 +18971,8 @@ function exportServiceReportToExcel() {
         clearBillCustomerLock_(true);
       }
 
+      renderMobileSuggestDropdown_('service', mobileNum);
+
       if (!cleanMobile || cleanMobile.length < 10) {
         return;
       }
@@ -17525,6 +18980,7 @@ function exportServiceReportToExcel() {
       const cachedMatch = findBillCustomerInCache_(cleanMobile);
       if (cachedMatch) {
         applyNewBillCustomerLock_(cachedMatch);
+        hideMobileSuggestDropdown_('service');
         return;
       }
 
@@ -17592,7 +19048,14 @@ function exportServiceReportToExcel() {
                 preserveAppointmentNotes: Boolean(pendingAppointmentBill && pendingAppointmentBill.notes),
                 appointmentNotes: pendingAppointmentBill ? (pendingAppointmentBill.notes || '') : ''
               });
+              hideMobileSuggestDropdown_('service');
+            } else if (document.activeElement === curMobEl) {
+              renderMobileSuggestDropdown_('service', curMobEl.value);
             }
+          }
+          const curPMobEl = document.getElementById('pBillMobile');
+          if (curPMobEl && curPMobEl.value.trim() && document.activeElement === curPMobEl) {
+            renderMobileSuggestDropdown_('product', curPMobEl.value);
           }
         })
         .withFailureHandler(function() {})[runnerMethod](token);
@@ -17892,11 +19355,8 @@ function calculateBillTotal() {
 
   const grandTotal = Math.round((subtotal - safeDiscount) * 100) / 100;
 
-  document.getElementById('billSubtotal').textContent =
-    '₹' + subtotal.toFixed(2);
-
-  document.getElementById('billGrandTotal').textContent =
-    '₹' + grandTotal.toFixed(2);
+  thobAnimateNumber_('billSubtotal', subtotal, { prefix: '₹', decimals: 2, localeIN: false, duration: 320 });
+  thobAnimateNumber_('billGrandTotal', grandTotal, { prefix: '₹', decimals: 2, localeIN: false, duration: 320 });
 
   // Calculate split payments
   const amount1 =
@@ -17919,11 +19379,8 @@ function calculateBillTotal() {
     status = 'Paid';
   }
 
-  document.getElementById('billTotalReceived').textContent =
-    '₹' + totalReceived.toFixed(2);
-
-  document.getElementById('billBalanceDue').textContent =
-    '₹' + balance.toFixed(2);
+  thobAnimateNumber_('billTotalReceived', totalReceived, { prefix: '₹', decimals: 2, localeIN: false, duration: 300 });
+  thobAnimateNumber_('billBalanceDue', balance, { prefix: '₹', decimals: 2, localeIN: false, duration: 300 });
 
   document.getElementById('billPaymentStatusDisplay').textContent =
     status;
@@ -17933,7 +19390,7 @@ function calculateBillTotal() {
   const stickyMetaEl = document.getElementById('billStickyServiceMeta');
   const stickyDueEl = document.getElementById('billStickyDueBadge');
   if (stickyValEl) {
-    stickyValEl.textContent = '₹' + grandTotal.toFixed(2);
+    thobAnimateNumber_(stickyValEl, grandTotal, { prefix: '₹', decimals: 2, localeIN: false, duration: 300 });
   }
   if (stickyMetaEl) {
     stickyMetaEl.textContent = selectedServicesCount + (selectedServicesCount === 1 ? ' service' : ' services');
@@ -18094,6 +19551,7 @@ function saveBill() {
     Number(document.getElementById('billDiscount').value || 0);
 
   if (!customerName) {
+    thobShakeField_('billCustomerName');
     showBillMessage('Please enter customer name.', 'error');
     return;
   }
@@ -18102,45 +19560,54 @@ function saveBill() {
     ? normalizeIndianMobile10(mobile)
     : mobile.replace(/\D/g, '');
   if (!mobile) {
+    thobShakeField_('billMobile');
     showBillMessage('Please enter customer mobile number.', 'error');
     return;
   }
   if (!/^[6-9]\d{9}$/.test(cleanMobile)) {
+    thobShakeField_('billMobile');
     showBillMessage('Please enter a valid 10-digit mobile number.', 'error');
     return;
   }
 
   if (!staffId) {
+    thobShakeField_('billStaff');
     showBillMessage('Please select a staff member.', 'error');
     return;
   }
 
   if (!method1) {
+    thobShakeField_('billPaymentMethod1');
     showBillMessage('Please select the first payment method.', 'error');
     return;
   }
 
   if (!Number.isFinite(amount1) || amount1 <= 0) {
+    thobShakeField_('billPaymentAmount1');
     showBillMessage('Please enter a valid first payment amount.', 'error');
     return;
   }
 
   if (!Number.isFinite(amount2) || amount2 < 0) {
+    thobShakeField_('billPaymentAmount2');
     showBillMessage('Please enter a valid second payment amount.', 'error');
     return;
   }
 
   if (method2 && amount2 <= 0) {
+    thobShakeField_('billPaymentAmount2');
     showBillMessage('Please enter the second payment amount.', 'error');
     return;
   }
 
   if (!method2 && amount2 > 0) {
+    thobShakeField_('billPaymentMethod2');
     showBillMessage('Please select the second payment method.', 'error');
     return;
   }
 
   if (method2 && method1 === method2) {
+    thobShakeField_('billPaymentMethod2');
     showBillMessage('Please select two different payment methods.', 'error');
     return;
   }
@@ -18275,6 +19742,11 @@ function saveBill() {
         ' | Received: ₹' + Number(result.totalReceived || 0).toFixed(2) +
         ' | Balance: ₹' + Number(result.balance || 0).toFixed(2),
         'success'
+      );
+      showThobSuccessTick(
+        'Bill Saved!',
+        (result.billNumber || (result.bill && result.bill.billNumber) ? 'Bill #' + (result.billNumber || result.bill.billNumber) + ' · ' : '') +
+        '₹' + Number(result.grandTotal || grandTotal).toLocaleString('en-IN')
       );
 
       try {
@@ -18841,6 +20313,9 @@ function clearProductBillCustomerLock_(clearValues) {
     noteEl.style.display = 'none';
     noteEl.innerHTML = '';
   }
+  if (clearValues && typeof hideMobileSuggestDropdown_ === 'function') {
+    hideMobileSuggestDropdown_('product');
+  }
 }
 
 function guardNewProductBillCustomerFieldEdit() {
@@ -18860,11 +20335,15 @@ function handleNewProductBillMobileInput(mobileNum) {
   if (lastAutoMatchedPBillMobile && cleanMobile !== lastAutoMatchedPBillMobile) {
     clearProductBillCustomerLock_(true);
   }
+  if (typeof renderMobileSuggestDropdown_ === 'function') {
+    renderMobileSuggestDropdown_('product', mobileNum);
+  }
   if (!cleanMobile || cleanMobile.length < 10) return;
 
   const cachedMatch = typeof findBillCustomerInCache_ === 'function' ? findBillCustomerInCache_(cleanMobile) : null;
   if (cachedMatch) {
     applyNewProductBillCustomerLock_(cachedMatch);
+    if (typeof hideMobileSuggestDropdown_ === 'function') hideMobileSuggestDropdown_('product');
     return;
   }
 
@@ -19041,8 +20520,8 @@ function calculateProductBillTotal() {
 
   const subEl = document.getElementById('pBillSubtotal');
   const gtEl = document.getElementById('pBillGrandTotal');
-  if (subEl) subEl.textContent = '₹' + subtotal.toFixed(2);
-  if (gtEl) gtEl.textContent = '₹' + grandTotal.toFixed(2);
+  if (subEl) thobAnimateNumber_(subEl, subtotal, { prefix: '₹', decimals: 2, localeIN: false, duration: 320 });
+  if (gtEl) thobAnimateNumber_(gtEl, grandTotal, { prefix: '₹', decimals: 2, localeIN: false, duration: 320 });
 
   const a1 = Number(document.getElementById('pBillPaymentAmount1').value) || 0;
   const a2 = Number(document.getElementById('pBillPaymentAmount2').value) || 0;
@@ -19056,14 +20535,14 @@ function calculateProductBillTotal() {
   const recEl = document.getElementById('pBillTotalReceived');
   const balEl = document.getElementById('pBillBalanceDue');
   const stEl = document.getElementById('pBillPaymentStatusDisplay');
-  if (recEl) recEl.textContent = '₹' + totalReceived.toFixed(2);
-  if (balEl) balEl.textContent = '₹' + balance.toFixed(2);
+  if (recEl) thobAnimateNumber_(recEl, totalReceived, { prefix: '₹', decimals: 2, localeIN: false, duration: 300 });
+  if (balEl) thobAnimateNumber_(balEl, balance, { prefix: '₹', decimals: 2, localeIN: false, duration: 300 });
   if (stEl) stEl.textContent = status;
 
   const stickyValEl = document.getElementById('pBillStickyTotalVal');
   const stickyMetaEl = document.getElementById('pBillStickyItemMeta');
   const stickyDueEl = document.getElementById('pBillStickyDueBadge');
-  if (stickyValEl) stickyValEl.textContent = '₹' + grandTotal.toFixed(2);
+  if (stickyValEl) thobAnimateNumber_(stickyValEl, grandTotal, { prefix: '₹', decimals: 2, localeIN: false, duration: 300 });
   if (stickyMetaEl) stickyMetaEl.textContent = selectedCount + (selectedCount === 1 ? ' item' : ' items');
   if (stickyDueEl) {
     stickyDueEl.classList.remove('is-paid', 'is-due');
@@ -19138,20 +20617,21 @@ function saveProductBill() {
   const amount2 = Number(document.getElementById('pBillPaymentAmount2').value || 0);
   const discount = Number(document.getElementById('pBillDiscount').value || 0);
 
-  if (!customerName) { showProductBillMessage('Please enter customer name.', 'error'); return; }
+  if (!customerName) { thobShakeField_('pBillCustomerName'); showProductBillMessage('Please enter customer name.', 'error'); return; }
   const cleanMobile = typeof normalizeIndianMobile10 === 'function' ? normalizeIndianMobile10(mobile) : mobile.replace(/\D/g, '');
   if (!mobile || !/^[6-9]\d{9}$/.test(cleanMobile)) {
+    thobShakeField_('pBillMobile');
     showProductBillMessage('Please enter a valid 10-digit mobile number.', 'error');
     return;
   }
-  if (!staffId) { showProductBillMessage('Please select Sold By staff.', 'error'); return; }
-  if (!method1) { showProductBillMessage('Please select the first payment method.', 'error'); return; }
-  if (!Number.isFinite(amount1) || amount1 <= 0) { showProductBillMessage('Please enter a valid first payment amount.', 'error'); return; }
-  if (!Number.isFinite(amount2) || amount2 < 0) { showProductBillMessage('Please enter a valid second payment amount.', 'error'); return; }
-  if (method2 && amount2 <= 0) { showProductBillMessage('Please enter the second payment amount.', 'error'); return; }
-  if (!method2 && amount2 > 0) { showProductBillMessage('Please select the second payment method.', 'error'); return; }
-  if (method2 && method1 === method2) { showProductBillMessage('Please select two different payment methods.', 'error'); return; }
-  if (!Number.isFinite(discount) || discount < 0) { showProductBillMessage('Please enter a valid discount.', 'error'); return; }
+  if (!staffId) { thobShakeField_('pBillStaff'); showProductBillMessage('Please select Sold By staff.', 'error'); return; }
+  if (!method1) { thobShakeField_('pBillPaymentMethod1'); showProductBillMessage('Please select the first payment method.', 'error'); return; }
+  if (!Number.isFinite(amount1) || amount1 <= 0) { thobShakeField_('pBillPaymentAmount1'); showProductBillMessage('Please enter a valid first payment amount.', 'error'); return; }
+  if (!Number.isFinite(amount2) || amount2 < 0) { thobShakeField_('pBillPaymentAmount2'); showProductBillMessage('Please enter a valid second payment amount.', 'error'); return; }
+  if (method2 && amount2 <= 0) { thobShakeField_('pBillPaymentAmount2'); showProductBillMessage('Please enter the second payment amount.', 'error'); return; }
+  if (!method2 && amount2 > 0) { thobShakeField_('pBillPaymentMethod2'); showProductBillMessage('Please select the second payment method.', 'error'); return; }
+  if (method2 && method1 === method2) { thobShakeField_('pBillPaymentMethod2'); showProductBillMessage('Please select two different payment methods.', 'error'); return; }
+  if (!Number.isFinite(discount) || discount < 0) { thobShakeField_('pBillDiscount'); showProductBillMessage('Please enter a valid discount.', 'error'); return; }
 
   const items = [];
   let invalidItem = false;
@@ -19224,6 +20704,11 @@ function saveProductBill() {
         ' | Received: ₹' + Number(result.totalReceived || 0).toFixed(2) +
         ' | Balance: ₹' + Number(result.balance || 0).toFixed(2),
         'success'
+      );
+      showThobSuccessTick(
+        'Product Bill Saved!',
+        (result.billNumber ? 'Bill #' + result.billNumber + ' · ' : '') +
+        '₹' + Number(result.grandTotal || grandTotal).toLocaleString('en-IN')
       );
 
       // Update local stock immediately
@@ -19407,7 +20892,14 @@ function renderProductBillsTable() {
   if (!tbody) return;
   const rows = getFilteredProductBills();
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">' + (pBillPendingOnlyFilter ? 'No pending balance product bills.' : 'No product bills found.') + '</td></tr>';
+    tbody.innerHTML = thobBuildEmptyStateRow_(
+      9,
+      pBillPendingOnlyFilter ? 'No pending product dues' : 'No product bills found',
+      pBillPendingOnlyFilter
+        ? 'All retail product invoices are settled.'
+        : 'Retail bills created from New Product Bill will appear here.',
+      THOB_EMPTY_RECEIPT_SVG_
+    );
     return;
   }
 
@@ -19420,6 +20912,18 @@ function renderProductBillsTable() {
     const payBtn = (hasBal && showCollect)
       ? '<button type="button" class="btn-action-pay-due" onclick="openCollectDueModal(\'' + escapeHTML(rowId) + '\', false, true)">' +
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> Pay Due</button>'
+      : '';
+    const remindBtn = hasBal
+      ? buildDueReminderLinkHtml_({
+          customerName: bill.customerName,
+          mobile: bill.customerMobile || bill.mobile || resolveCustomerMobileFallback_(bill.customerName),
+          billNumber: bill.billNumber || rowId,
+          billDate: bill.billDate || '-',
+          grandTotal: bill.grandTotal,
+          paidAmount: bill.received,
+          balanceDue: bill.balance,
+          isProduct: true
+        }, 'Remind')
       : '';
     const delBtn = showDelete
       ? '<button type="button" class="btn-action-delete" onclick="deleteProductBillRecord(\'' + escapeHTML(rowId) + '\', \'' + escapeHTML(bill.billNumber || rowId) + '\')">' + THOB_DELETE_SVG + ' Delete</button>'
@@ -19438,7 +20942,7 @@ function renderProductBillsTable() {
         '<td><div class="thob-row-actions">' +
           '<button type="button" class="btn-action-view" onclick="viewProductBill(\'' + escapeHTML(rowId) + '\')">' +
             '<svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> View</button>' +
-          payBtn + delBtn +
+          payBtn + remindBtn + delBtn +
         '</div></td>' +
       '</tr>'
     );
@@ -19848,12 +21352,19 @@ function renderCustomersTable() {
     );
   });
 
-  document.getElementById('customerCount').textContent =
-    filtered.length + ' Customers';
+  thobAnimateNumber_('customerCount', filtered.length, {
+    decimals: 0,
+    suffix: filtered.length === 1 ? ' Customer' : ' Customers',
+    duration: 340
+  });
 
   if (filtered.length === 0) {
-    tbody.innerHTML =
-      '<tr><td colspan="8" style="text-align:center;">No customers found.</td></tr>';
+    tbody.innerHTML = thobBuildEmptyStateRow_(
+      8,
+      'No customers found',
+      'Try a different name/mobile search or click + Add Customer.',
+      THOB_EMPTY_USERS_SVG_
+    );
     return;
   }
 
@@ -19870,6 +21381,14 @@ function renderCustomersTable() {
     const dueCellHtml = hasDue
       ? '<span class="thob-cust-due-pill" title="' + escapeCustomerHTML(dueTitle) + '"><span class="thob-cust-due-dot"></span>₹' + dueAmt.toFixed(2) + '</span>'
       : '<span class="thob-cust-due-clear">—</span>';
+    const remindBtn = hasDue
+      ? buildDueReminderLinkHtml_({
+          customerName: customer.customerName,
+          mobile: customer.mobile,
+          balanceDue: dueAmt,
+          pendingBillsCount: dueCnt
+        }, 'Remind', 'btn-action-wa-due', true)
+      : '';
     const deleteBtn = showDelete
       ? '<button type="button" class="btn-action-delete" data-delete-id="' +
         cId + '" data-delete-name="' + cName +
@@ -19886,6 +21405,7 @@ function renderCustomersTable() {
         <td>${escapeCustomerHTML(customer.createdAt)}</td>
         <td>
           <div class="thob-row-actions">
+            ${remindBtn}
             <button type="button" class="btn-action-view" onclick="event.stopPropagation(); toggleCustomerHistory(this.closest('tr'))" title="View Service History">
               <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
               History
@@ -20018,13 +21538,19 @@ function renderAppointmentsTable() {
   }));
 
   if (filtered.length === 0) {
-    tbody.innerHTML =
-      '<tr><td colspan="7" style="text-align:center;">No appointments found' + (dateFilter ? ' for this date.' : '.') + '</td></tr>';
+    tbody.innerHTML = thobBuildEmptyStateRow_(
+      7,
+      'No appointments found' + (dateFilter ? ' for this date' : ''),
+      'Switch date filter or click + New Appointment to book a slot.',
+      THOB_EMPTY_CAL_SVG_
+    );
     return;
   }
 
   tbody.innerHTML = filtered.map(function(appointment) {
     const isCompletedLocked = isCompletedApptLocked_(appointment);
+    const apptStatus = String(appointment.status || '').trim();
+    const canCreateBill = apptStatus !== 'Cancelled' && apptStatus !== 'Completed' && !appointment.billId;
     return `
       <tr>
         <td>${escapeCustomerHTML(appointment.appointmentDate)}</td>
@@ -20034,10 +21560,9 @@ function renderAppointmentsTable() {
         <td>${escapeCustomerHTML(appointment.requestedServices)}</td>
         <td>
           <select class="${isCompletedLocked ? 'thob-appt-locked-select' : ''}" ${isCompletedLocked ? 'disabled title="Completed appointment is locked (Admin only)"' : ''} onchange="updateAppointmentStatus('${escapeCustomerHTML(appointment.appointmentId)}', this.value)">
-            <option value="Booked" ${appointment.status === 'Booked' ? 'selected' : ''}>Booked</option>
-            <option value="Arrived" ${appointment.status === 'Arrived' ? 'selected' : ''}>Arrived</option>
-            <option value="Cancelled" ${appointment.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
-            <option value="Completed" ${appointment.status === 'Completed' ? 'selected' : ''} disabled>Completed</option>
+            <option value="Booked" ${(apptStatus === 'Booked' || apptStatus === 'Arrived') ? 'selected' : ''}>Booked</option>
+            <option value="Cancelled" ${apptStatus === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            <option value="Completed" ${apptStatus === 'Completed' ? 'selected' : ''} disabled>Completed</option>
           </select>
         </td>
         <td>
@@ -20060,7 +21585,7 @@ function renderAppointmentsTable() {
               </svg>
               Edit
             </button>
-            ${appointment.status === 'Arrived' && !appointment.billId ? `
+            ${canCreateBill ? `
               <button type="button" class="btn-action-bill"
                 onclick="createBillFromAppointment('${escapeCustomerHTML(appointment.appointmentId)}')">
                 <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px; height:14px; vertical-align:middle;">
@@ -20090,17 +21615,22 @@ function createBillFromAppointment(appointmentId) {
   });
 
   if (!appointment) {
-    alert('Appointment not found.');
+    openThobNotice('Appointment Not Found', 'Appointment not found.');
     return;
   }
 
-  if (appointment.status !== 'Arrived') {
-    alert('Customer status must be Arrived to create a bill.');
+  const apptStatus = String(appointment.status || '').trim();
+  if (apptStatus === 'Cancelled') {
+    openThobNotice('Cannot Create Bill', 'Cancelled appointments cannot be billed.');
+    return;
+  }
+  if (apptStatus === 'Completed') {
+    openThobNotice('Already Completed', 'This appointment is already completed.');
     return;
   }
 
   if (appointment.billId) {
-    alert('A bill has already been created for this appointment.');
+    openThobNotice('Already Billed', 'A bill has already been created for this appointment.');
     return;
   }
 
@@ -20114,7 +21644,7 @@ function createBillFromAppointment(appointmentId) {
     newBillNav.click();
   } else {
     pendingAppointmentBill = null;
-    alert('New Bill page is not available.');
+    showThobToast('error', 'New Bill page is not available.', 'Unavailable');
   }
 }
 function fillBillFromAppointment() {
@@ -20190,7 +21720,7 @@ function fillBillFromAppointment() {
 
   if (matchedServices.length === 0) {
     addBillServiceRow();
-    alert('No requested services found. Please select services manually.');
+    showThobToast('info', 'No requested services found. Please select services manually.', 'Select Services');
     return;
   }
 
@@ -20209,9 +21739,7 @@ function fillBillFromAppointment() {
   calculateBillTotal();
 
   if (missingServices.length > 0) {
-    alert('These services were not found in active Services: ' +
-      missingServices.join(', ') +
-      '. Please check them manually.');
+    showThobToast('info', 'Missing active services: ' + missingServices.join(', ') + '. Please check manually.', 'Check Services');
   }
 }
 function viewAppointment(appointmentId) {
@@ -20220,19 +21748,19 @@ function viewAppointment(appointmentId) {
   });
 
   if (!appointment) {
-    alert('Appointment not found.');
+    showThobToast('error', 'Appointment not found.', 'Not Found');
     return;
   }
 
-  alert(
-    'Appointment Details\n\n' +
-    'Date: ' + appointment.appointmentDate + '\n' +
-    'Time: ' + appointment.appointmentTime + '\n' +
-    'Customer: ' + appointment.customerName + '\n' +
-    'Mobile: ' + appointment.customerMobile + '\n' +
-    'Services: ' + appointment.requestedServices + '\n' +
-    'Status: ' + appointment.status + '\n' +
-    'Notes: ' + appointment.notes
+  openThobNotice(
+    'Appointment Details',
+    'Date: ' + appointment.appointmentDate +
+    ' · Time: ' + appointment.appointmentTime +
+    ' | Customer: ' + appointment.customerName +
+    ' (' + appointment.customerMobile + ')' +
+    ' | Services: ' + appointment.requestedServices +
+    ' | Status: ' + appointment.status +
+    (appointment.notes ? (' | Notes: ' + appointment.notes) : '')
   );
 }
 function editAppointment(appointmentId) {
@@ -20241,7 +21769,7 @@ function editAppointment(appointmentId) {
   });
 
   if (!appointment) {
-    alert('Appointment not found.');
+    showThobToast('error', 'Appointment not found.', 'Not Found');
     return;
   }
 
@@ -20283,15 +21811,16 @@ function updateAppointmentStatus(appointmentId, status) {
     .withSuccessHandler(function(result) {
       if (result && result.success) {
         loadAppointmentsPage();
+        showThobToast('success', 'Appointment status updated to ' + status + '.', 'Status Updated');
       } else {
         loadAppointmentsPage();
-        console.error('Unable to update appointment status:', result);
+        showThobToast('error', (result && result.message) || 'Unable to update appointment status.', 'Update Failed');
       }
     })
     .withFailureHandler(function(error) {
       loadAppointmentsPage();
       if (error && error.message) {
-        openThobNotice('Unable to Update Status', error.message);
+        showThobToast('error', error.message, 'Unable to Update Status');
       }
       console.error('Error updating appointment status:', error);
     })
@@ -20312,12 +21841,23 @@ function escapeCustomerHTML(value) {
 function showAddCustomerForm() {
   editingCustomerId = '';
 
+  const titleEl = document.getElementById('customerFormTitle');
+  const saveBtn = document.getElementById('customerSaveBtn');
+  if (titleEl) titleEl.textContent = 'Add New Customer';
+  if (saveBtn) saveBtn.textContent = 'Save Customer';
+
   document.getElementById('newCustomerName').value = '';
   document.getElementById('newCustomerMobile').value = '';
   document.getElementById('newCustomerEmail').value = '';
   document.getElementById('newCustomerNotes').value = '';
 
-  document.getElementById('addCustomerForm').style.display = 'block';
+  const form = document.getElementById('addCustomerForm');
+  form.style.display = 'block';
+  if (typeof form.scrollIntoView === 'function') {
+    setTimeout(function() {
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 30);
+  }
   const msg = document.getElementById('customerFormMessage');
   if (msg) {
     msg.textContent = '';
@@ -20452,11 +21992,16 @@ function saveNewAppointment(confirmConflict) {
   if (!appointmentData.customerName || !appointmentData.customerMobile ||
       !appointmentData.appointmentDate || !appointmentData.appointmentTime ||
       selectedServices.length === 0) {
+    if (!appointmentData.customerName) thobShakeField_('appointmentCustomerName');
+    if (!appointmentData.customerMobile) thobShakeField_('appointmentCustomerMobile');
+    if (!appointmentData.appointmentDate) thobShakeField_('appointmentDate');
+    if (!appointmentData.appointmentTime) thobShakeField_('appointmentTime');
     setAppointmentFormStatus('Please fill all required details and select at least one service.', 'error');
     return;
   }
   const cleanMobile = normalizeIndianMobile10(appointmentData.customerMobile);
   if (!/^[6-9]\d{9}$/.test(cleanMobile)) {
+    thobShakeField_('appointmentCustomerMobile');
     setAppointmentFormStatus('Please enter a valid 10-digit Indian mobile number.', 'error');
     return;
   }
@@ -20509,6 +22054,7 @@ function saveNewAppointment(confirmConflict) {
       }
 
       setAppointmentFormStatus(result.message, 'success');
+      showThobSuccessTick('Appointment Saved!', appointmentData.customerName + ' · ' + appointmentData.appointmentTime);
       editingAppointmentId = '';
       if (appointmentData && appointmentData.appointmentDate) {
         appointmentsShowAllDates = false;
@@ -20540,18 +22086,29 @@ function editCustomer(customerId) {
   });
 
   if (!customer) {
-    alert('Customer not found.');
+    showThobToast('error', 'Customer not found.', 'Not Found');
     return;
   }
 
   editingCustomerId = customerId;
+
+  const titleEl = document.getElementById('customerFormTitle');
+  const saveBtn = document.getElementById('customerSaveBtn');
+  if (titleEl) titleEl.textContent = 'Edit Customer';
+  if (saveBtn) saveBtn.textContent = 'Update Customer';
 
   document.getElementById('newCustomerName').value = customer.customerName;
   document.getElementById('newCustomerMobile').value = customer.mobile;
   document.getElementById('newCustomerEmail').value = customer.email;
   document.getElementById('newCustomerNotes').value = customer.notes;
 
-  document.getElementById('addCustomerForm').style.display = 'block';
+  const form = document.getElementById('addCustomerForm');
+  form.style.display = 'block';
+  if (typeof form.scrollIntoView === 'function') {
+    setTimeout(function() {
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 30);
+  }
   const editMsg = document.getElementById('customerFormMessage');
   if (editMsg) {
     editMsg.textContent = 'Editing customer details.';
@@ -20579,6 +22136,8 @@ function saveNewCustomer() {
   const message = document.getElementById('customerFormMessage');
 
   if (!customerData.customerName || !customerData.mobile) {
+    if (!customerData.customerName) thobShakeField_('newCustomerName');
+    if (!customerData.mobile) thobShakeField_('newCustomerMobile');
     message.textContent = 'Customer name and mobile number are required.';
     message.className = 'status error';
     message.style.display = 'block';
@@ -20586,6 +22145,7 @@ function saveNewCustomer() {
   }
 
   if (!/^\d{10}$/.test(cleanMob)) {
+    thobShakeField_('newCustomerMobile');
     message.textContent = 'Please enter a valid 10-digit mobile number.';
     message.className = 'status error';
     message.style.display = 'block';
@@ -20603,6 +22163,7 @@ function saveNewCustomer() {
   });
 
   if (duplicateCustomer) {
+    thobShakeField_('newCustomerMobile');
     message.textContent = 'A customer with this mobile number already exists (' + (duplicateCustomer.customerName || cleanMob) + ').';
     message.className = 'status error';
     message.style.display = 'block';
@@ -20626,6 +22187,7 @@ function saveNewCustomer() {
       message.textContent = result.message || 'Customer saved successfully!';
       message.className = 'status success';
       message.style.display = 'block';
+      showThobSuccessTick('Customer Saved!', customerData.customerName);
 
       upsertCustomerIntoClientCaches_({
         customerId: editingCustomerId || result.customerId || '',
@@ -20640,6 +22202,11 @@ function saveNewCustomer() {
       }
 
       editingCustomerId = '';
+
+      const titleEl = document.getElementById('customerFormTitle');
+      const saveBtn = document.getElementById('customerSaveBtn');
+      if (titleEl) titleEl.textContent = 'Add New Customer';
+      if (saveBtn) saveBtn.textContent = 'Save Customer';
 
       document.getElementById('newCustomerName').value = '';
       document.getElementById('newCustomerMobile').value = '';
