@@ -3648,7 +3648,7 @@
     }
 
     @keyframes thobConfirmScaleIn {
-      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      from { opacity: 0; transform: scale(0.84) translateY(14px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -3667,7 +3667,7 @@
 
     .thob-confirm-backdrop.visible {
       display: flex;
-      animation: thobBackdropFadeIn 0.2s ease-out both;
+      animation: thobBackdropFadeIn 0.22s ease-out both;
     }
 
     .thob-confirm-card {
@@ -3682,7 +3682,7 @@
     }
 
     .thob-confirm-backdrop.visible .thob-confirm-card {
-      animation: thobConfirmScaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: thobConfirmScaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     /* ==========================================
@@ -3725,8 +3725,12 @@
       -webkit-backdrop-filter: blur(8px);
     }
     .thob-toast.is-error {
-      border-color: rgba(248, 113, 113, 0.45);
-      border-left-color: #F87171;
+      border-color: rgba(248, 113, 113, 0.55);
+      border-left-color: #EF4444;
+    }
+    .thob-toast.is-info {
+      border-color: rgba(96, 165, 250, 0.48);
+      border-left-color: #60A5FA;
     }
     .thob-toast.is-leaving {
       animation: thobToastOut 0.22s ease-in forwards;
@@ -3746,6 +3750,9 @@
     }
     .thob-toast.is-error .thob-toast-icon {
       color: #F87171;
+    }
+    .thob-toast.is-info .thob-toast-icon {
+      color: #60A5FA;
     }
     .thob-toast-content {
       flex: 1;
@@ -3790,7 +3797,10 @@
       animation: thobToastTimer 3400ms linear forwards;
     }
     .thob-toast.is-error .thob-toast-progress-bar {
-      background: #F87171;
+      background: #EF4444;
+    }
+    .thob-toast.is-info .thob-toast-progress-bar {
+      background: #60A5FA;
     }
     [data-thob-surface="light"] .thob-toast,
     [data-thob-surface="light"] body.thob-greek-mode .thob-toast {
@@ -3864,29 +3874,156 @@
     ========================================== */
     @keyframes thobInvalidShake {
       0%, 100% { transform: translateX(0); }
-      18%, 54% { transform: translateX(-6px); }
-      36%, 72% { transform: translateX(6px); }
-      88% { transform: translateX(-3px); }
+      14%, 46% { transform: translateX(-9px); }
+      30%, 62% { transform: translateX(9px); }
+      78% { transform: translateX(-5px); }
+      90% { transform: translateX(4px); }
     }
     .thob-field-invalid {
       border-color: #EF4444 !important;
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25) !important;
-      animation: thobInvalidShake 0.38s ease both;
+      box-shadow: 0 0 0 2.5px rgba(239, 68, 68, 0.34) !important;
+      animation: thobInvalidShake 0.46s ease both;
     }
     .thob-login-shake {
-      animation: thobInvalidShake 0.42s ease both;
-      border-color: rgba(239, 68, 68, 0.65) !important;
+      animation: thobInvalidShake 0.5s ease both;
+      border-color: rgba(239, 68, 68, 0.85) !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25), 0 18px 46px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    /* Login password show/hide eye toggle */
+    .thob-login-pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .thob-login-pw-wrap input {
+      width: 100%;
+      padding-right: 44px !important;
+    }
+    .thob-login-pw-eye {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 8px;
+      color: var(--text-muted, #9A9AA6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .thob-login-pw-eye:hover {
+      color: var(--accent-primary, #C59B60);
+      background: var(--accent-subtle, rgba(197, 155, 96, 0.1)) !important;
+    }
+    .thob-login-pw-eye svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Dashboard bottom compact Salon Details & System Information cards (New UI Preview style) */
+    .thob-dash-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+    .thob-dash-meta-card {
+      border-radius: 12px;
+      border: 1px solid var(--border-card, rgba(255, 255, 255, 0.08));
+      background: var(--bg-card, #111115);
+      padding: 13px 15px;
+      opacity: 0.86;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .thob-dash-meta-card:hover {
+      opacity: 1;
+      border-color: var(--accent-border-soft, rgba(197, 155, 96, 0.35));
+    }
+    .thob-dash-meta-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary, #A6A6B2);
+      margin-bottom: 6px;
+    }
+    .thob-dash-meta-head svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-primary, #C59B60);
+      flex-shrink: 0;
+    }
+    .thob-dash-meta-body {
+      font-size: 12px;
+      color: var(--text-muted, #8A8A98);
+      line-height: 1.5;
+    }
+    .thob-dash-meta-body.status {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: block !important;
+      color: var(--text-muted, #8A8A98);
+    }
+    @media (max-width: 720px) {
+      .thob-dash-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
     }
 
     /* ==========================================
        #1 SMOOTH PAGE SWITCH (FADE + SLIDE-UP)
     ========================================== */
     @keyframes thobPageEnter {
-      0% { opacity: 0; transform: translateY(12px); }
-      100% { opacity: 1; transform: translateY(0); }
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: none; }
     }
     .thob-page-enter {
-      animation: thobPageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: thobPageEnter 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      will-change: opacity, transform;
+    }
+    @keyframes thobKpiCardEnter {
+      0% { opacity: 0; transform: translateY(20px) scale(0.98); }
+      100% { opacity: 1; transform: none; }
+    }
+    .thob-kpi-await {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+    }
+    .thob-kpi-card-enter {
+      animation: thobKpiCardEnter 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: opacity, transform;
+    }
+
+    /* Inline button loading spinner for Save Bill / Save Product Bill */
+    @keyframes thobBtnSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .thob-btn-spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 2.2px solid currentColor;
+      border-top-color: transparent;
+      vertical-align: -2.5px;
+      margin-right: 7px;
+      animation: thobBtnSpin 0.65s linear infinite;
     }
 
     /* ==========================================
@@ -3926,8 +4063,12 @@
     /* ==========================================
        #3 SAVE SUCCESS CHECKMARK DRAW OVERLAY
     ========================================== */
+    @keyframes thobTickBackdropIn {
+      0% { opacity: 0; backdrop-filter: blur(0px); }
+      100% { opacity: 1; backdrop-filter: blur(5px); }
+    }
     @keyframes thobTickCardIn {
-      0% { opacity: 0; transform: scale(0.86) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.84) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes thobTickCardOut {
@@ -3935,13 +4076,14 @@
       100% { opacity: 0; transform: scale(0.92) translateY(-6px); }
     }
     @keyframes thobTickCircle {
-      0% { stroke-dashoffset: 166; transform: scale(0.88); opacity: 0.4; }
-      60% { transform: scale(1.05); opacity: 1; }
+      0% { stroke-dashoffset: 166; transform: scale(0.86); opacity: 0.35; }
+      60% { transform: scale(1.06); opacity: 1; }
       100% { stroke-dashoffset: 0; transform: scale(1); opacity: 1; }
     }
     @keyframes thobTickStroke {
-      0% { stroke-dashoffset: 48; }
-      100% { stroke-dashoffset: 0; }
+      0% { stroke-dashoffset: 48; opacity: 0.2; }
+      15% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
     }
     .thob-success-tick-overlay {
       position: fixed;
@@ -3952,24 +4094,35 @@
       justify-content: center;
       pointer-events: none;
       padding: 20px;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    [data-thob-surface="light"] .thob-success-tick-overlay {
+      background: rgba(20, 20, 24, 0.22);
     }
     .thob-success-tick-overlay.visible {
       display: flex;
+      animation: thobTickBackdropIn 220ms ease both;
+    }
+    .thob-success-tick-overlay.is-leaving {
+      opacity: 0;
+      transition: opacity 240ms ease;
     }
     .thob-success-tick-card {
       background: var(--bg-card, #141418);
-      border: 1px solid var(--accent-border, rgba(197, 155, 96, 0.42));
-      border-radius: 18px;
-      padding: 22px 28px;
-      min-width: 210px;
-      max-width: 300px;
+      border: 1.5px solid var(--accent-border, rgba(197, 155, 96, 0.55));
+      border-radius: 20px;
+      padding: 26px 32px;
+      min-width: 230px;
+      max-width: 320px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-align: center;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 28px var(--accent-glow, rgba(197, 155, 96, 0.16));
-      animation: thobTickCardIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62), 0 0 38px var(--accent-glow-strong, rgba(197, 155, 96, 0.28));
+      animation: thobTickCardIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     [data-thob-surface="light"] .thob-success-tick-card {
       box-shadow: 0 18px 42px rgba(17, 17, 20, 0.18), 0 0 22px var(--accent-glow, rgba(197, 155, 96, 0.18));
@@ -3983,21 +4136,22 @@
     }
     .thob-success-tick-circle {
       stroke: var(--accent-primary, #C59B60);
-      fill: var(--accent-subtle, rgba(197, 155, 96, 0.12));
-      stroke-width: 2.5;
+      fill: var(--accent-subtle, rgba(197, 155, 96, 0.14));
+      stroke-width: 2.6;
       stroke-dasharray: 166;
       stroke-dashoffset: 166;
+      transform-box: fill-box;
       transform-origin: center;
-      animation: thobTickCircle 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: thobTickCircle 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .thob-success-tick-path {
       stroke: var(--accent-primary, #C59B60);
-      stroke-width: 3.2;
+      stroke-width: 3.4;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 48;
       stroke-dashoffset: 48;
-      animation: thobTickStroke 320ms 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: thobTickStroke 340ms 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .thob-success-tick-title {
       font-size: 14px;
@@ -7810,13 +7964,18 @@
         >
 
         <label for="password">PIN / Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter PIN"
-          autocomplete="current-password"
-          required
-        >
+        <div class="thob-login-pw-wrap">
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter PIN"
+            autocomplete="current-password"
+            required
+          >
+          <button type="button" id="loginPasswordToggleBtn" class="thob-login-pw-eye" onclick="toggleLoginPasswordVisibility()" aria-label="Show password" title="Show / Hide Password">
+            <svg id="loginPwEyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
 
         <div id="loginError" class="login-error"></div>
 
@@ -8132,25 +8291,26 @@
         <div id="adminCashExpenseList" style="display:none;"></div>
       </section>
 
-      <section class="panel">
-
-        <h3>System Information</h3>
-
-        <div id="connection" class="status">
-          Connecting to salon database...
+      <section class="thob-dash-meta-grid" aria-label="Salon and System Details">
+        <div class="thob-dash-meta-card">
+          <div class="thob-dash-meta-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+            <span>Salon Details</span>
+          </div>
+          <div id="salonDetails" class="thob-dash-meta-body">
+            Loading salon settings...
+          </div>
         </div>
 
-      </section>
-
-
-      <section class="panel">
-
-        <h3>Salon Details</h3>
-
-        <div id="salonDetails">
-          Loading salon settings...
+        <div class="thob-dash-meta-card">
+          <div class="thob-dash-meta-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            <span>System Information</span>
+          </div>
+          <div id="connection" class="thob-dash-meta-body status">
+            Connecting to salon database...
+          </div>
         </div>
-
       </section>
 
 
@@ -11702,14 +11862,16 @@ function showThobToast(type, message, title, durationMs) {
   const container = document.getElementById('thobToastContainer');
   if (!container) return;
   const kind = (type === 'error' || type === 'danger') ? 'error' : (type === 'info' ? 'info' : 'success');
-  const dur = Math.max(1800, Number(durationMs || 3400));
-  const heading = title || (kind === 'error' ? 'Attention' : (kind === 'info' ? 'Notice' : 'Success'));
+  const dur = Math.max(1900, Number(durationMs || 3600));
+  const heading = title || (kind === 'error' ? 'Attention' : (kind === 'info' ? 'Info' : 'Success'));
   const iconSvg = kind === 'error'
-    ? '<svg class="thob-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
-    : '<svg class="thob-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+    ? '<svg class="thob-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+    : (kind === 'info'
+        ? '<svg class="thob-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+        : '<svg class="thob-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>');
 
   const toast = document.createElement('div');
-  toast.className = 'thob-toast' + (kind === 'error' ? ' is-error' : '');
+  toast.className = 'thob-toast' + (kind === 'error' ? ' is-error' : (kind === 'info' ? ' is-info' : ''));
   toast.setAttribute('role', kind === 'error' ? 'alert' : 'status');
   toast.innerHTML =
     '<div class="thob-toast-body">' +
@@ -11769,12 +11931,12 @@ function showThobSuccessTick(title, subtitle, durationMs) {
     node.style.animation = '';
   });
   overlay.classList.add('visible');
-  const dur = Math.max(950, Number(durationMs || 1450));
+  const dur = Math.max(1200, Number(durationMs || 1750));
   thobSuccessTickTimer_ = setTimeout(function() {
     overlay.classList.add('is-leaving');
     setTimeout(function() {
       overlay.classList.remove('visible', 'is-leaving');
-    }, 230);
+    }, 260);
   }, dur);
 }
 
@@ -11863,9 +12025,10 @@ function thobAnimateNumber_(target, endValue, opts) {
   const start = performance.now();
   const step = function(now) {
     const t = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - t, 3);
+    const eased = 1 - Math.pow(1 - t, 2.2);
     const cur = from + (safeTo - from) * eased;
     el.textContent = formatNum(cur);
+    if (typeof o.onFrame === 'function') o.onFrame(cur, t >= 1);
     if (t < 1) {
       thobNumRafMap_.set(el, requestAnimationFrame(step));
     } else {
@@ -11876,13 +12039,40 @@ function thobAnimateNumber_(target, endValue, opts) {
   thobNumRafMap_.set(el, requestAnimationFrame(step));
 }
 
-function replayDashboardKpisFromZero_() {
+function toggleLoginPasswordVisibility() {
+  const input = document.getElementById('password');
+  const btn = document.getElementById('loginPasswordToggleBtn');
+  const icon = document.getElementById('loginPwEyeIcon');
+  if (!input) return;
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  if (btn) btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+  if (icon) {
+    icon.innerHTML = showing
+      ? '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'
+      : '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>';
+  }
+}
+
+let thobKpiScrollObserver_ = null;
+let thobKpiRevealFired_ = false;
+
+function runDashboardKpiValuesAndCards_() {
   const kpiConfigs = [
-    { id: 'todayRevenue', prefix: '₹', decimals: 2, duration: 920 },
-    { id: 'todayBills', prefix: '', decimals: 0, duration: 820 },
-    { id: 'totalCustomers', prefix: '', decimals: 0, duration: 820 },
-    { id: 'activeStaff', prefix: '', decimals: 0, duration: 760 }
+    { id: 'todayRevenue', prefix: '₹', decimals: 2, duration: 1650 },
+    { id: 'todayBills', prefix: '', decimals: 0, duration: 1450 },
+    { id: 'totalCustomers', prefix: '', decimals: 0, duration: 1450 },
+    { id: 'activeStaff', prefix: '', decimals: 0, duration: 1350 }
   ];
+  const cards = document.querySelectorAll('#dashboardPage .cards .card');
+  cards.forEach(function(card, idx) {
+    card.classList.remove('thob-kpi-await', 'thob-page-enter', 'thob-kpi-card-enter');
+    card.style.animationDelay = '';
+    void card.offsetWidth;
+    card.style.animationDelay = (idx * 75) + 'ms';
+    card.classList.add('thob-kpi-card-enter');
+  });
+
   kpiConfigs.forEach(function(cfg) {
     const el = document.getElementById(cfg.id);
     if (!el) return;
@@ -11893,7 +12083,7 @@ function replayDashboardKpisFromZero_() {
       const cleaned = String(el.textContent || '').replace(/[^0-9.-]/g, '');
       targetVal = cleaned ? Number(cleaned) : 0;
     }
-    if (!Number.isFinite(targetVal) || targetVal <= 0) return;
+    if (!Number.isFinite(targetVal)) targetVal = 0;
     thobAnimateNumber_(el, targetVal, {
       prefix: cfg.prefix,
       decimals: cfg.decimals,
@@ -11901,16 +12091,90 @@ function replayDashboardKpisFromZero_() {
       duration: cfg.duration
     });
   });
+}
 
-  // Staggered subtle rise on KPI cards matching the New UI Preview
+function setDashboardKpiTargetValue_(id, val, prefix, decimals) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const num = Number(val || 0);
+  if (el.dataset) el.dataset.thobNum = String(num);
+  if (thobKpiRevealFired_) {
+    thobAnimateNumber_(el, num, {
+      prefix: prefix || '',
+      decimals: decimals || 0,
+      forceFromZero: false,
+      duration: 1350
+    });
+  } else {
+    el.textContent = (prefix || '') + Number(0).toLocaleString('en-IN', {
+      minimumFractionDigits: decimals || 0,
+      maximumFractionDigits: decimals || 0
+    });
+  }
+}
+
+function armDashboardKpisScrollReveal_() {
+  const cardsSection = document.querySelector('#dashboardPage .cards');
   const cards = document.querySelectorAll('#dashboardPage .cards .card');
-  cards.forEach(function(card, idx) {
-    card.classList.remove('thob-page-enter');
-    card.style.animationDelay = '';
-    void card.offsetWidth;
-    card.style.animationDelay = (idx * 55) + 'ms';
-    card.classList.add('thob-page-enter');
+  if (!cardsSection || !cards.length) return;
+
+  if (thobKpiScrollObserver_) {
+    thobKpiScrollObserver_.disconnect();
+    thobKpiScrollObserver_ = null;
+  }
+
+  thobKpiRevealFired_ = false;
+
+  // Reset display numbers to 0 while waiting for cards to enter viewport
+  [
+    { id: 'todayRevenue', prefix: '₹', decimals: 2 },
+    { id: 'todayBills', prefix: '', decimals: 0 },
+    { id: 'totalCustomers', prefix: '', decimals: 0 },
+    { id: 'activeStaff', prefix: '', decimals: 0 }
+  ].forEach(function(cfg) {
+    const el = document.getElementById(cfg.id);
+    if (!el) return;
+    el.textContent = cfg.prefix + Number(0).toLocaleString('en-IN', {
+      minimumFractionDigits: cfg.decimals,
+      maximumFractionDigits: cfg.decimals
+    });
   });
+
+  // Check if cards are already visible in viewport right now (e.g. desktop)
+  const rect = cardsSection.getBoundingClientRect();
+  const winH = window.innerHeight || document.documentElement.clientHeight || 800;
+  const alreadyVisible = rect.top < (winH - 40) && rect.bottom > 40;
+
+  if (alreadyVisible || typeof IntersectionObserver !== 'function') {
+    thobKpiRevealFired_ = true;
+    runDashboardKpiValuesAndCards_();
+    return;
+  }
+
+  // Below the fold (e.g. mobile below chart): hold cleanly until scrolled into view!
+  cards.forEach(function(card) {
+    card.classList.remove('thob-kpi-card-enter', 'thob-page-enter');
+    card.classList.add('thob-kpi-await');
+  });
+
+  thobKpiScrollObserver_ = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !thobKpiRevealFired_) {
+        thobKpiRevealFired_ = true;
+        if (thobKpiScrollObserver_) {
+          thobKpiScrollObserver_.disconnect();
+          thobKpiScrollObserver_ = null;
+        }
+        runDashboardKpiValuesAndCards_();
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -24px 0px' });
+
+  thobKpiScrollObserver_.observe(cardsSection);
+}
+
+function replayDashboardKpisFromZero_() {
+  armDashboardKpisScrollReveal_();
 }
 
 function openThobConfirm(title, message, okLabel, onConfirm, onCancel) {
@@ -12654,6 +12918,9 @@ function setAppointmentFormStatus(text, type) {
   message.textContent = text;
   message.className = type === 'success' ? 'status success' : (type === 'error' ? 'status error' : 'status');
   message.style.display = 'block';
+  if (type === 'error') {
+    showThobToast('error', text, 'Appointment Error');
+  }
 }
 
 function guardAppointmentNameEdit(nameEl) {
@@ -14012,12 +14279,8 @@ function handleAppointmentMobileInput(mobileNum) {
           window.thobSalonSettingsCache_ = (result && result.settings) ? result.settings : {};
 
           document.getElementById('salonDetails').innerHTML =
-            '<p><b>Salon:</b> ' +
-            escapeHTML(result.settings.Salon_Name || '') +
-            '</p><br>' +
-            '<p><b>Currency:</b> INR</p><br>' +
-            '<p><b>GST:</b> Disabled</p><br>' +
-            '<p><b>Timezone:</b> Asia/Kolkata</p>';
+            escapeHTML(result.settings.Salon_Name || 'THE HOUSE OF BARBER') +
+            ' · Currency: INR (₹) · GST: Disabled · Asia/Kolkata';
 
           if (result.settings && (result.settings.Theme_Accent_Color || result.settings.Theme_Bg_Color || result.settings.Theme_Design_Mode)) {
             const serverTheme = {
@@ -14062,10 +14325,12 @@ function handleAppointmentMobileInput(mobileNum) {
           }
 
           if (preloadedDashboard && preloadedDashboard.success) {
-            thobAnimateNumber_('todayRevenue', Number(preloadedDashboard.todayRevenue || 0), { prefix: '₹', decimals: 2, fromZero: true, duration: 750 });
-            thobAnimateNumber_('todayBills', Number(preloadedDashboard.todayBills || 0), { decimals: 0, fromZero: true, duration: 680 });
-            thobAnimateNumber_('totalCustomers', Number(preloadedDashboard.todayCustomers || 0), { decimals: 0, fromZero: true, duration: 680 });
-            thobAnimateNumber_('activeStaff', Number(preloadedDashboard.activeStaff || 0), { decimals: 0, fromZero: true, duration: 620 });
+            thobKpiRevealFired_ = false;
+            setDashboardKpiTargetValue_('todayRevenue', Number(preloadedDashboard.todayRevenue || 0), '₹', 2);
+            setDashboardKpiTargetValue_('todayBills', Number(preloadedDashboard.todayBills || 0), '', 0);
+            setDashboardKpiTargetValue_('totalCustomers', Number(preloadedDashboard.todayCustomers || 0), '', 0);
+            setDashboardKpiTargetValue_('activeStaff', Number(preloadedDashboard.activeStaff || 0), '', 0);
+            setTimeout(armDashboardKpisScrollReveal_, 80);
             dashboardChartState.todayRevenue = Number(preloadedDashboard.todayRevenue || 0);
             dashboardChartState.todayBills = Number(preloadedDashboard.todayBills || 0);
 
@@ -14371,6 +14636,7 @@ function handleAppointmentMobileInput(mobileNum) {
       }
       const pwdEl = document.getElementById('password');
       if (pwdEl) thobShakeField_(pwdEl);
+      showThobToast('error', message || 'Invalid username or password.', 'Login Failed');
 
     }
 
@@ -14489,6 +14755,9 @@ function handleAppointmentMobileInput(mobileNum) {
             if (dp) dp.style.display = 'block';
             document.querySelector('.topbar h1').textContent = 'Dashboard';
             replayDashboardKpisFromZero_();
+            if (typeof renderDashboardChart === 'function' && (dashboardChartState.buckets || []).length > 0) {
+              renderDashboardChart();
+            }
           }
           // New Bill
           else if (module === 'New Bill') {
@@ -14714,18 +14983,29 @@ function renderDashboardChart() {
   const avgVal = count > 0 ? (totalRev / count) : 0;
 
   if (weekTotalEl) {
-    weekTotalEl.textContent = '₹' + totalRev.toLocaleString('en-IN', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
+    thobAnimateNumber_(weekTotalEl, totalRev, {
+      prefix: '₹',
+      decimals: 2,
+      forceFromZero: true,
+      duration: 1550,
+      onFrame: function(_v, done) { if (done) fitDashboardChartKpiValues_(); }
     });
   }
   if (billsCountEl) {
-    billsCountEl.textContent = String(count);
+    thobAnimateNumber_(billsCountEl, count, {
+      decimals: 0,
+      forceFromZero: true,
+      duration: 1350,
+      onFrame: function(_v, done) { if (done) fitDashboardChartKpiValues_(); }
+    });
   }
   if (avgBillEl) {
-    avgBillEl.textContent = '₹' + avgVal.toLocaleString('en-IN', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
+    thobAnimateNumber_(avgBillEl, avgVal, {
+      prefix: '₹',
+      decimals: 2,
+      forceFromZero: true,
+      duration: 1500,
+      onFrame: function(_v, done) { if (done) fitDashboardChartKpiValues_(); }
     });
   }
   requestAnimationFrame(fitDashboardChartKpiValues_);
@@ -14942,10 +15222,12 @@ function loadDashboardData(token) {
         return;
       }
 
-      thobAnimateNumber_('todayRevenue', Number(result.todayRevenue || 0), { prefix: '₹', decimals: 2, fromZero: true, duration: 750 });
-      thobAnimateNumber_('todayBills', Number(result.todayBills || 0), { decimals: 0, fromZero: true, duration: 680 });
-      thobAnimateNumber_('totalCustomers', Number(result.todayCustomers || 0), { decimals: 0, fromZero: true, duration: 680 });
-      thobAnimateNumber_('activeStaff', Number(result.activeStaff || 0), { decimals: 0, fromZero: true, duration: 620 });
+      thobKpiRevealFired_ = false;
+      setDashboardKpiTargetValue_('todayRevenue', Number(result.todayRevenue || 0), '₹', 2);
+      setDashboardKpiTargetValue_('todayBills', Number(result.todayBills || 0), '', 0);
+      setDashboardKpiTargetValue_('totalCustomers', Number(result.todayCustomers || 0), '', 0);
+      setDashboardKpiTargetValue_('activeStaff', Number(result.activeStaff || 0), '', 0);
+      setTimeout(armDashboardKpisScrollReveal_, 80);
 
       dashboardChartState.todayRevenue = Number(result.todayRevenue || 0);
       dashboardChartState.todayBills = Number(result.todayBills || 0);
@@ -17885,6 +18167,7 @@ function submitCollectBillBalance() {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2
             });
+            if (todayRevEl.dataset) todayRevEl.dataset.thobNum = String(nextRev);
           }
           if (typeof computeDashboardBucketsFromBills === 'function' && Array.isArray(dashboardBillsCache)) {
             computeDashboardBucketsFromBills(dashboardBillsCache);
@@ -17906,6 +18189,10 @@ function submitCollectBillBalance() {
       }
 
       closeCollectDueModal();
+      showThobSuccessTick(
+        'Payment Collected!',
+        '₹' + Number(amtVal || 0).toLocaleString('en-IN') + ' · ' + (res.billNumber || '')
+      );
 
       const summaryPage = document.getElementById('billSummaryPage');
       if (summaryPage && summaryPage.style.display !== 'none' && typeof loadBillSummary === 'function') {
@@ -19475,6 +19762,9 @@ function updateBillStickyBarVisibility_() {
         if (shareBar) shareBar.style.display = 'none';
         thobSaveActiveWorkspaceState_({ savedShareBill: null, savedBillMessage: '' });
       }
+      if (type === 'error' && message) {
+        showThobToast('error', message, 'Billing Error');
+      }
 
     }
 
@@ -19719,7 +20009,7 @@ function saveBill() {
   }
 
   button.disabled = true;
-  button.textContent = 'SAVING BILL...';
+  button.innerHTML = '<span class="thob-btn-spinner" aria-hidden="true"></span>SAVING BILL...';
 
   showBillMessage('Saving bill...', '');
 
@@ -19818,8 +20108,12 @@ function saveBill() {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
           });
+          if (todayRevEl.dataset) todayRevEl.dataset.thobNum = String(nextTodayRev);
         }
-        if (todayBillsEl) todayBillsEl.textContent = nextTodayBills;
+        if (todayBillsEl) {
+          todayBillsEl.textContent = nextTodayBills;
+          if (todayBillsEl.dataset) todayBillsEl.dataset.thobNum = String(nextTodayBills);
+        }
         if (typeof renderDashboardChart === 'function') {
           renderDashboardChart();
         }
@@ -20233,6 +20527,9 @@ function showProductBillMessage(message, type) {
   if (type !== 'success') {
     const shareBar = document.getElementById('pBillSavedShareBar');
     if (shareBar) shareBar.style.display = 'none';
+  }
+  if (type === 'error' && message) {
+    showThobToast('error', message, 'Product Bill Error');
   }
 }
 
@@ -20685,7 +20982,7 @@ function saveProductBill() {
   }
 
   button.disabled = true;
-  button.textContent = 'SAVING PRODUCT BILL...';
+  button.innerHTML = '<span class="thob-btn-spinner" aria-hidden="true"></span>SAVING PRODUCT BILL...';
   showProductBillMessage('Saving product bill & updating stock...', '');
 
   google.script.run
