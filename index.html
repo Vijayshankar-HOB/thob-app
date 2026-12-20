@@ -3896,10 +3896,13 @@
       display: flex;
       align-items: center;
       width: 100%;
+      margin-bottom: 20px;
     }
     .thob-login-pw-wrap input {
       width: 100%;
-      padding-right: 44px !important;
+      margin: 0 !important;
+      margin-bottom: 0 !important;
+      padding-right: 46px !important;
     }
     .thob-login-pw-eye {
       position: absolute;
@@ -12177,6 +12180,55 @@ function replayDashboardKpisFromZero_() {
   armDashboardKpisScrollReveal_();
 }
 
+const thobKpiSectionObservers_ = new WeakMap();
+
+function thobResetNumZero_(target, prefix, decimals, suffix) {
+  const el = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!el) return;
+  const p = prefix || '';
+  const d = typeof decimals === 'number' ? decimals : 0;
+  const s = suffix || '';
+  el.textContent = p + Number(0).toLocaleString('en-IN', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  }) + s;
+}
+
+function thobScrollOrRunKpi_(containerOrId, runFn, resetFn) {
+  const el = typeof containerOrId === 'string' ? document.getElementById(containerOrId) : containerOrId;
+  if (typeof resetFn === 'function') resetFn();
+  if (!el || typeof runFn !== 'function') {
+    if (typeof runFn === 'function') runFn();
+    return;
+  }
+  const prevObs = thobKpiSectionObservers_.get(el);
+  if (prevObs) {
+    prevObs.disconnect();
+    thobKpiSectionObservers_.delete(el);
+  }
+  const rect = el.getBoundingClientRect();
+  const winH = window.innerHeight || document.documentElement.clientHeight || 800;
+  const isHidden = rect.width === 0 && rect.height === 0;
+  const alreadyVisible = !isHidden && rect.top < (winH - 20) && rect.bottom > 20;
+  if (alreadyVisible || typeof IntersectionObserver !== 'function') {
+    runFn();
+    return;
+  }
+  let fired = false;
+  const obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !fired) {
+        fired = true;
+        obs.disconnect();
+        thobKpiSectionObservers_.delete(el);
+        runFn();
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
+  thobKpiSectionObservers_.set(el, obs);
+  obs.observe(el);
+}
+
 function openThobConfirm(title, message, okLabel, onConfirm, onCancel) {
   const modal = document.getElementById('thobConfirmModal');
   const titleEl = document.getElementById('thobConfirmTitle');
@@ -14187,7 +14239,7 @@ function handleAppointmentMobileInput(mobileNum) {
 
     // LOAD AUTHENTICATED DASHBOARD (FAST SINGLE-BUNDLE + GRACEFUL FALLBACK)
 
-    function applyAuthenticatedAppResult_(result, token, isAutoRestore, preloadedDashboard, preloadedBills, preloadedFormData, preloadedProducts) {
+    function applyAuthenticatedAppResult_(result, token, isAutoRestore, preloadedDashboard, preloadedBills, preloadedFormData, preloadedProducts, preloadedCustomers) {
 
           if (!result || !result.success) {
             clearClientSession_();
@@ -14324,6 +14376,20 @@ function handleAppointmentMobileInput(mobileNum) {
             }
           }
 
+          if (Array.isArray(preloadedCustomers) && preloadedCustomers.length > 0) {
+            if (typeof newBillCustomersCache !== 'undefined') {
+              newBillCustomersCache = preloadedCustomers.slice();
+            }
+            if (typeof billCustDirectoryLoaded !== 'undefined') {
+              billCustDirectoryLoaded = true;
+            }
+            if (typeof thobWriteModCache_ === 'function') {
+              thobWriteModCache_('billCustomersLookup', preloadedCustomers);
+            }
+          } else if (typeof preloadNewBillCustomersLookup_ === 'function') {
+            setTimeout(preloadNewBillCustomersLookup_, 60);
+          }
+
           if (preloadedDashboard && preloadedDashboard.success) {
             thobKpiRevealFired_ = false;
             setDashboardKpiTargetValue_('todayRevenue', Number(preloadedDashboard.todayRevenue || 0), '₹', 2);
@@ -14429,7 +14495,8 @@ function handleAppointmentMobileInput(mobileNum) {
                 parsedBoot.dashboard || null,
                 parsedBoot.bills || null,
                 parsedBoot.formData || null,
-                parsedBoot.products || null
+                parsedBoot.products || null,
+                parsedBoot.customers || null
               );
               showedWarmCache = true;
             }
@@ -14457,11 +14524,12 @@ function handleAppointmentMobileInput(mobileNum) {
               dashboard: bundle.dashboard || null,
               bills: bundle.bills || null,
               formData: bundle.formData || null,
-              products: bundle.products || null
+              products: bundle.products || null,
+              customers: bundle.customers || null
             });
             try { localStorage.setItem(THOB_BOOT_CACHE_KEY, bootPayload); } catch (e) {}
             try { sessionStorage.setItem(THOB_BOOT_CACHE_KEY, bootPayload); } catch (e) {}
-            applyAuthenticatedAppResult_(bundle.app, token, isAutoRestore, bundle.dashboard, bundle.bills, bundle.formData || null, bundle.products || null);
+            applyAuthenticatedAppResult_(bundle.app, token, isAutoRestore, bundle.dashboard, bundle.bills, bundle.formData || null, bundle.products || null, bundle.customers || null);
           })
           .withFailureHandler(function(error) {
             if (showedWarmCache && !/session|expired|login|invalid/i.test((error && error.message) || '')) {
@@ -14478,7 +14546,7 @@ function handleAppointmentMobileInput(mobileNum) {
       google.script.run
 
         .withSuccessHandler(function(result) {
-          applyAuthenticatedAppResult_(result, token, isAutoRestore, null, null, null, null);
+          applyAuthenticatedAppResult_(result, token, isAutoRestore, null, null, null, null, null);
         })
 
         .withFailureHandler(function(error) {
@@ -15313,12 +15381,13 @@ function refreshDashboardApp() {
           dashboard: bundle.dashboard || null,
           bills: bundle.bills || null,
           formData: bundle.formData || null,
-          products: bundle.products || null
+          products: bundle.products || null,
+          customers: bundle.customers || null
         });
         try { localStorage.setItem(THOB_BOOT_CACHE_KEY, bootPayload); } catch (e) {}
         try { sessionStorage.setItem(THOB_BOOT_CACHE_KEY, bootPayload); } catch (e) {}
 
-        applyAuthenticatedAppResult_(appPayload, token, false, bundle.dashboard || null, bundle.bills || null, bundle.formData || null, bundle.products || null);
+        applyAuthenticatedAppResult_(appPayload, token, false, bundle.dashboard || null, bundle.bills || null, bundle.formData || null, bundle.products || null, bundle.customers || null);
         if (typeof thobCurrentActiveModule === 'string' && thobCurrentActiveModule !== 'Dashboard') {
           if (thobCurrentActiveModule === 'Bills & Invoices' && typeof loadBillsList === 'function') loadBillsList(token);
           else if (thobCurrentActiveModule === 'Customers' && typeof loadCustomersPage === 'function') loadCustomersPage();
@@ -16744,27 +16813,13 @@ function renderBillSummaryResult_(result) {
 
   latestBillSummaryData = result;
 
-  thobAnimateNumber_('summaryTotalBills', Number(result.totalBills || 0), { decimals: 0, duration: 560 });
-  thobAnimateNumber_('summaryTotalSales', Number(result.totalSales || 0), { prefix: '₹', decimals: 2, duration: 620 });
-  thobAnimateNumber_('summaryTotalDiscounts', Number(result.totalDiscounts || 0), { prefix: '₹', decimals: 2, duration: 620 });
-  thobAnimateNumber_('summaryNetCollection', Number(result.netCollection || 0), { prefix: '₹', decimals: 2, duration: 650 });
-
   const payment = result.paymentCollection || result.paymentBreakdown || {};
   const methods = ['Cash', 'UPI', 'Card', 'Other'];
   const payTbody = document.getElementById('summaryPaymentTableBody');
-  const prevPayVals = {};
   if (payTbody) {
-    payTbody.querySelectorAll('[data-pay-method]').forEach(function(cell) {
-      prevPayVals[cell.getAttribute('data-pay-method')] = Number(cell.dataset.thobNum || 0);
-    });
     payTbody.innerHTML = methods.map(function(method) {
-      const startVal = prevPayVals[method] || 0;
-      return '<tr><td>' + method + '</td><td data-pay-method="' + method + '" data-thob-num="' + startVal + '">' + formatSummaryCurrency_(startVal) + '</td></tr>';
+      return '<tr><td>' + method + '</td><td data-pay-method="' + method + '" data-thob-num="0">₹0.00</td></tr>';
     }).join('');
-    methods.forEach(function(method) {
-      const cell = payTbody.querySelector('[data-pay-method="' + method + '"]');
-      if (cell) thobAnimateNumber_(cell, Number(payment[method] || 0), { prefix: '₹', decimals: 2, duration: 600 });
-    });
   }
 
   // Populate new executive metrics (pure additive)
@@ -16784,19 +16839,47 @@ function renderBillSummaryResult_(result) {
     ? result.collectionRate
     : (netBilledEst > 0 ? Math.min(100, Math.round((Number(result.netCollection || 0) / netBilledEst) * 1000) / 10) : 0);
 
-  if (avgEl) thobAnimateNumber_(avgEl, computedAvg, { prefix: '₹', decimals: 2, duration: 580 });
-  if (rateEl) rateEl.textContent = Number(computedRate || 0).toFixed(1).replace(/\.0$/, '') + '%';
-  if (rateBarEl) rateBarEl.style.width = Math.max(0, Math.min(100, Number(computedRate || 0))) + '%';
-
   const pendAmt = Number(result.pendingAmount || 0);
   const pendCount = Number(result.pendingBillsCount || 0);
   if (pendValEl) {
-    thobAnimateNumber_(pendValEl, pendAmt, { prefix: '₹', decimals: 2, duration: 580 });
     pendValEl.style.color = pendAmt > 0 ? '#FBBF24' : 'var(--status-success-text)';
   }
   if (pendCntEl) {
     pendCntEl.textContent = pendCount === 1 ? '1 pending bill' : (pendCount + ' pending bills');
   }
+
+  thobScrollOrRunKpi_(
+    'billSummaryKpiAndPaymentWrap',
+    function() {
+      thobAnimateNumber_('summaryTotalBills', Number(result.totalBills || 0), { decimals: 0, forceFromZero: true, duration: 1350 });
+      thobAnimateNumber_('summaryTotalSales', Number(result.totalSales || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1550 });
+      thobAnimateNumber_('summaryTotalDiscounts', Number(result.totalDiscounts || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+      thobAnimateNumber_('summaryNetCollection', Number(result.netCollection || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1600 });
+      if (payTbody) {
+        methods.forEach(function(method) {
+          const cell = payTbody.querySelector('[data-pay-method="' + method + '"]');
+          if (cell) thobAnimateNumber_(cell, Number(payment[method] || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1400 });
+        });
+      }
+      if (avgEl) thobAnimateNumber_(avgEl, computedAvg, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+      if (rateEl) {
+        const rateDec = Number.isInteger(Math.round(Number(computedRate || 0) * 10) / 10) ? 0 : 1;
+        thobAnimateNumber_(rateEl, Number(computedRate || 0), { decimals: rateDec, suffix: '%', forceFromZero: true, duration: 1450 });
+      }
+      if (rateBarEl) rateBarEl.style.width = Math.max(0, Math.min(100, Number(computedRate || 0))) + '%';
+      if (pendValEl) thobAnimateNumber_(pendValEl, pendAmt, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+    },
+    function() {
+      thobResetNumZero_('summaryTotalBills', '', 0);
+      thobResetNumZero_('summaryTotalSales', '₹', 2);
+      thobResetNumZero_('summaryTotalDiscounts', '₹', 2);
+      thobResetNumZero_('summaryNetCollection', '₹', 2);
+      thobResetNumZero_(avgEl, '₹', 2);
+      thobResetNumZero_(rateEl, '', 0, '%');
+      thobResetNumZero_(pendValEl, '₹', 2);
+      if (rateBarEl) rateBarEl.style.width = '0%';
+    }
+  );
 
   // Pending / Balance Due Bills reference table
   const pendTbody = document.getElementById('summaryPendingTableBody');
@@ -16932,18 +17015,32 @@ function renderBillSummaryProductSection_(ps) {
   }
   sec.style.display = 'block';
   const summary = ps || {};
-  const setTxt = function(id, val) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-  setTxt('summaryProductBills', String(Number(summary.totalBills || 0)));
-  setTxt('summaryProductSales', formatSummaryCurrency_(summary.totalSales || 0));
-  setTxt('summaryProductDiscounts', formatSummaryCurrency_(summary.totalDiscounts || 0));
-  setTxt('summaryProductNetCollection', formatSummaryCurrency_(summary.netCollection || 0));
-  setTxt('summaryProductPendingDue', formatSummaryCurrency_(summary.pendingAmount || 0));
-  setTxt('summaryCombinedTotalSales', formatSummaryCurrency_(summary.combinedTotalSales != null ? summary.combinedTotalSales : (latestBillSummaryData ? latestBillSummaryData.totalSales : 0)));
-  setTxt('summaryCombinedNetCollection', formatSummaryCurrency_(summary.combinedNetCollection != null ? summary.combinedNetCollection : (latestBillSummaryData ? latestBillSummaryData.netCollection : 0)));
-  setTxt('summaryCombinedPending', formatSummaryCurrency_(summary.combinedPendingAmount != null ? summary.combinedPendingAmount : (latestBillSummaryData ? latestBillSummaryData.pendingAmount : 0)));
+  const combSalesVal = Number(summary.combinedTotalSales != null ? summary.combinedTotalSales : (latestBillSummaryData ? latestBillSummaryData.totalSales : 0));
+  const combNetVal = Number(summary.combinedNetCollection != null ? summary.combinedNetCollection : (latestBillSummaryData ? latestBillSummaryData.netCollection : 0));
+  const combPendVal = Number(summary.combinedPendingAmount != null ? summary.combinedPendingAmount : (latestBillSummaryData ? latestBillSummaryData.pendingAmount : 0));
+  thobScrollOrRunKpi_(
+    sec,
+    function() {
+      thobAnimateNumber_('summaryProductBills', Number(summary.totalBills || 0), { decimals: 0, forceFromZero: true, duration: 1350 });
+      thobAnimateNumber_('summaryProductSales', Number(summary.totalSales || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1500 });
+      thobAnimateNumber_('summaryProductDiscounts', Number(summary.totalDiscounts || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+      thobAnimateNumber_('summaryProductNetCollection', Number(summary.netCollection || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1550 });
+      thobAnimateNumber_('summaryProductPendingDue', Number(summary.pendingAmount || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+      thobAnimateNumber_('summaryCombinedTotalSales', combSalesVal, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1550 });
+      thobAnimateNumber_('summaryCombinedNetCollection', combNetVal, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1550 });
+      thobAnimateNumber_('summaryCombinedPending', combPendVal, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+    },
+    function() {
+      thobResetNumZero_('summaryProductBills', '', 0);
+      thobResetNumZero_('summaryProductSales', '₹', 2);
+      thobResetNumZero_('summaryProductDiscounts', '₹', 2);
+      thobResetNumZero_('summaryProductNetCollection', '₹', 2);
+      thobResetNumZero_('summaryProductPendingDue', '₹', 2);
+      thobResetNumZero_('summaryCombinedTotalSales', '₹', 2);
+      thobResetNumZero_('summaryCombinedNetCollection', '₹', 2);
+      thobResetNumZero_('summaryCombinedPending', '₹', 2);
+    }
+  );
 
   const tbody = document.getElementById('summaryTopProductsBody');
   if (tbody) {
@@ -17027,10 +17124,22 @@ function renderStaffReportResult_(result, selectedStaffId) {
   const elTotalBills = document.getElementById('staffRepTotalBills');
   const elTotalRev = document.getElementById('staffRepTotalRevenue');
   const elAvgBill = document.getElementById('staffRepAvgBill');
-  if (elTotalSrv) elTotalSrv.textContent = String(sum.totalServices || 0);
-  if (elTotalBills) elTotalBills.textContent = String(sum.totalBills || 0);
-  if (elTotalRev) elTotalRev.textContent = formatSummaryCurrency_(sum.totalRevenue || 0);
-  if (elAvgBill) elAvgBill.textContent = formatSummaryCurrency_(sum.averageBillValue || 0);
+  const staffSecEl = document.getElementById('billSummaryStaffReportSection');
+  thobScrollOrRunKpi_(
+    staffSecEl,
+    function() {
+      if (elTotalSrv) thobAnimateNumber_(elTotalSrv, Number(sum.totalServices || 0), { decimals: 0, forceFromZero: true, duration: 1350 });
+      if (elTotalBills) thobAnimateNumber_(elTotalBills, Number(sum.totalBills || 0), { decimals: 0, forceFromZero: true, duration: 1400 });
+      if (elTotalRev) thobAnimateNumber_(elTotalRev, Number(sum.totalRevenue || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1550 });
+      if (elAvgBill) thobAnimateNumber_(elAvgBill, Number(sum.averageBillValue || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1500 });
+    },
+    function() {
+      thobResetNumZero_(elTotalSrv, '', 0);
+      thobResetNumZero_(elTotalBills, '', 0);
+      thobResetNumZero_(elTotalRev, '₹', 2);
+      thobResetNumZero_(elAvgBill, '₹', 2);
+    }
+  );
 
   const staffTbody = document.getElementById('staffReportSummaryTableBody');
   if (staffTbody) {
@@ -17156,10 +17265,21 @@ function renderServiceReportResult_(result, selectedServiceId) {
   const elUniq = document.getElementById('srvRepUniqueServices');
   const elRev = document.getElementById('srvRepTotalRevenue');
   const elTop = document.getElementById('srvRepTopService');
-  if (elQty) elQty.textContent = String(sum.totalQty || 0);
-  if (elUniq) elUniq.textContent = String(sum.uniqueServices || 0);
-  if (elRev) elRev.textContent = formatSummaryCurrency_(sum.totalRevenue || 0);
+  const srvSecEl = document.getElementById('billSummaryServiceReportSection');
   if (elTop) elTop.textContent = sum.topServiceName || '-';
+  thobScrollOrRunKpi_(
+    srvSecEl,
+    function() {
+      if (elQty) thobAnimateNumber_(elQty, Number(sum.totalQty || 0), { decimals: 0, forceFromZero: true, duration: 1350 });
+      if (elUniq) thobAnimateNumber_(elUniq, Number(sum.uniqueServices || 0), { decimals: 0, forceFromZero: true, duration: 1400 });
+      if (elRev) thobAnimateNumber_(elRev, Number(sum.totalRevenue || 0), { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1550 });
+    },
+    function() {
+      thobResetNumZero_(elQty, '', 0);
+      thobResetNumZero_(elUniq, '', 0);
+      thobResetNumZero_(elRev, '₹', 2);
+    }
+  );
 
   const srvTbody = document.getElementById('serviceReportSummaryTableBody');
   if (srvTbody) {
@@ -19184,6 +19304,11 @@ function exportServiceReportToExcel() {
 
       const top = matches.slice(0, 6);
       if (!top.length) {
+        if (pool.length === 0 && typeof billCustDirectoryLoaded !== 'undefined' && !billCustDirectoryLoaded) {
+          listEl.innerHTML = '<div class="thob-mobile-suggest-item" style="pointer-events:none; opacity:0.75;"><span class="thob-mobile-suggest-main"><span class="thob-mobile-suggest-name">Loading saved customers...</span></span></div>';
+          listEl.style.display = 'block';
+          return;
+        }
         listEl.style.display = 'none';
         listEl.innerHTML = '';
         return;
@@ -23106,22 +23231,34 @@ function renderAdminCashClosing_(data) {
   const otherVal = Number(data.otherCollected || 0);
   const totalCollected = Number(data.totalCollected || 0);
 
-  if (colEl) colEl.textContent = fmt(cashCollected);
   if (colCntEl) {
     const c = Number(data.cashPaymentsCount || 0);
     colCntEl.textContent = c === 1 ? '1 cash receipt' : (c + ' cash receipts');
   }
-  if (expEl) expEl.textContent = fmt(cashExpenses);
   if (expCntEl) {
     const e = Number(data.cashExpensesCount || 0);
     expCntEl.textContent = e === 1 ? '1 cash expense' : (e + ' cash expenses');
   }
   if (netEl) {
-    netEl.textContent = fmt(netDrawer);
     netEl.className = 'thob-cash-box-val ' + (netDrawer < 0 ? 'is-expense' : 'is-accent');
   }
-  if (digEl) digEl.textContent = fmt(upiVal + cardVal + otherVal);
   if (digSubEl) digSubEl.textContent = 'UPI ' + fmt(upiVal) + ' · Card ' + fmt(cardVal);
+
+  thobScrollOrRunKpi_(
+    'adminCashClosingSection',
+    function() {
+      if (colEl) thobAnimateNumber_(colEl, cashCollected, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+      if (expEl) thobAnimateNumber_(expEl, cashExpenses, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+      if (netEl) thobAnimateNumber_(netEl, netDrawer, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1550 });
+      if (digEl) thobAnimateNumber_(digEl, upiVal + cardVal + otherVal, { prefix: '₹', decimals: 2, forceFromZero: true, duration: 1450 });
+    },
+    function() {
+      thobResetNumZero_(colEl, '₹', 2);
+      thobResetNumZero_(expEl, '₹', 2);
+      thobResetNumZero_(netEl, '₹', 2);
+      thobResetNumZero_(digEl, '₹', 2);
+    }
+  );
 
   const isoParts = String(data.date || '').split('-');
   const displayDate = isoParts.length === 3 ? (isoParts[2] + '/' + isoParts[1] + '/' + isoParts[0]) : (data.date || '-');
